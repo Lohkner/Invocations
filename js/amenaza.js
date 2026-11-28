@@ -424,7 +424,8 @@ Object.assign(app, {
     const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
     set('sum_name_ov', cr.nombre || 'Sin nombre');
     set('sum_lvl_ov', [this._etiquetaNA(cr), this.DB.roles[cr.rol]?.name].filter(Boolean).join(' · '));
-    set('sum_bio_ov', cr.idea || '');
+    // La tarjeta pone sus propias comillas: sin las «» de la frase del bestiario
+    set('sum_bio_ov', (cr.idea || '').trim().replace(/^«\s*([\s\S]*?)\s*»$/, '$1'));
   },
 
   nombreAlAzar() {
@@ -446,9 +447,10 @@ Object.assign(app, {
     const fila = document.getElementById('id_fila'); if (!fila) return;
     fila.textContent = '';
     const badge = (cls, t) => { const s = this.h('span', 'ibadge ' + cls); s.appendChild(this.h('span', null, t)); return s; };
+    // La medalla del tipo va sin el tamaño (petición del usuario, 28-11-2026):
+    // el tamaño se ve y se cambia al editar la tarjeta.
     const tipo = this.DB.tipos[cr.tipo]?.name || '—';
-    const tam = this.DB.tamanos[cr.tam]?.name || '';
-    fila.append(badge('ib-desc', 'NA ' + S.na), badge('ib-arq', `${tipo} ${tam.toLowerCase()}`.trim()),
+    fila.append(badge('ib-desc', 'NA ' + S.na), badge('ib-arq', tipo),
       badge('ib-bg', this.DB.roles[cr.rol]?.name || 'Sin Rol'));
     // Solo las medallas: lo que cuentan el jefe, la horda o el NA al calibrar
     // se ve al editar la tarjeta y en Combate → Estadísticas («Al calibrar»).

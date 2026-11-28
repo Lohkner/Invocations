@@ -4,6 +4,16 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.4.9 — Medalla del tipo
+
+`CACHE_VERSION` es `ss-director-v31`.
+
+- **Perfil → identidad**: la medalla del tipo ya no lleva el tamaño («Gigante»
+  en lugar de «Gigante grande»). El tamaño se ve y se cambia al editar la
+  tarjeta.
+- La idea de una criatura del bestiario ya no sale con comillas dobles: la
+  tarjeta pone las suyas y quita las «» de la frase del Manual al pintarla.
+
 ## Novedades v1.4.8 — Manuales del 27-11-2026
 
 `CACHE_VERSION` es `ss-director-v30` y `RULES_DATA_VERSION`,
