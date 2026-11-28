@@ -41,3 +41,10 @@ const TIMING = {
   /** Long-press minimum repeat interval */
   LONGPRESS_MIN:      50,
 };
+
+/** La vibración solo tras el primer toque: antes, el navegador la bloquea y
+    llena la consola de avisos (pasa en el autodiagnóstico, que pulsa solo). */
+if (navigator.vibrate) {
+  const vibrar = navigator.vibrate.bind(navigator);
+  navigator.vibrate = p => (navigator.userActivation && !navigator.userActivation.hasBeenActive) ? false : vibrar(p);
+}

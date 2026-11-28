@@ -73,6 +73,12 @@ def find(L, text, start=0, exact=False):
     for i in range(start, len(L)):
         if (L[i] == text) if exact else (text in L[i]):
             return i
+    # Desde el 27-11-2026 los títulos llevan minúscula tras la primera palabra
+    # («Tabla de reacciones de PNJ»): si no está tal cual, se busca sin mayúsculas.
+    t = text.lower()
+    for i in range(start, len(L)):
+        if (L[i].lower() == t) if exact else (t in L[i].lower()):
+            return i
     raise KeyError(text)
 
 
@@ -431,7 +437,7 @@ T('trampaSenal', 'Trampa: señal (d12)', tabla1(M, 'ROW: | d12 | Disparador | Ef
 i = find(G, '#Heading3 El Dado de Riesgo (1d6)')
 rows, _ = rows_from(G, i)
 T('riesgo', 'Dado de Riesgo (d6)', [f'{r[1]} — {r[2]}' for r in rows[1:]])
-i = find(G, '#Heading3 Tabla de Reacciones PNJ (2d10)')
+i = find(G, '#Heading3 Tabla de reacciones de PNJ (2d10)')
 rows, _ = rows_from(G, i)
 T('reaccion', 'Reacción de PNJ (2d10): 2–5 · 6–10 · 11–15 · 16–19 · 20', [r[1] for r in rows[1:]])
 T('objFaccion', 'Objetivos de Facción (d8)', tabla1(G, 'ROW: | d8 | Objetivo'))

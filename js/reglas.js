@@ -2992,7 +2992,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "bloqueador",
-     "txt": "Una vez por ronda, bloquea con 1d20 + 6 contra el total del ataque."
+     "txt": "Una vez por ronda, bloquea con 1d20+6 contra el total del ataque."
     },
     {
      "id": "formacion",
@@ -4519,7 +4519,7 @@ const DEFAULT_DB = {
     },
     "enc": 8
    },
-   "idea": "«Traigo un mensaje. Si no os gusta, no lo cambiéis conmigo: cambiad lo que lo provocó.»",
+   "idea": "«Traigo un mensaje. Si no les gusta, no lo cambien conmigo: cambien lo que lo provocó.»",
    "botin": "Ninguno; si cede una pluma, es un Foco de Divinidad",
    "senal": "Una luz sin fuente en una ventana · los animales se callan a la vez · dos vecinos soñaron la misma frase.",
    "notas": "Rara · Número: 1, o un coro de 1d3 · Inteligencia: excepcional · Moral: 17\n\nDeva es una palabra antigua para «los que brillan». Son los mensajeros del orden celeste, los más bajos de su escala y los únicos que caminan con frecuencia entre mortales. Tienen forma humana sin edad ni marcas, alas de luz que solo se ven cuando quieren y una voz que se entiende en cualquier lengua. No vienen a juzgar ni a combatir: vienen a avisar, y casi siempre llegan tarde para evitar lo que anuncian.\n\nGanchos (d6):\n1 trae un mensaje para uno de los personajes, de alguien que ya está muerto\n2 el mensaje es una advertencia, y el grupo es la amenaza\n3 olvidó su mensaje y teme volver sin él\n4 lo persigue alguien que quiere que el mensaje no llegue\n5 pide escolta hasta su destinatario, que vive en territorio hostil\n6 entregó el mensaje equivocado, y ya hay consecuencias"
@@ -4639,7 +4639,7 @@ const DEFAULT_DB = {
     },
     "enc": 9
    },
-   "idea": "«Pasad. La casa es vuestra. Hace siglos que no recibo invitados.»",
+   "idea": "«Pasen. La casa es suya. Hace siglos que no recibo invitados.»",
    "botin": "Una fortuna antigua: 1.000 cr en arte y joyas, y su anillo",
    "notas": "Muy rara · Número: 1 (con 1d4 siervos y su jauría) · En su guarida: 80 % · Inteligencia: excepcional · Moral: 18\n\nUn vampiro señorial fue noble en vida y no ha dejado de serlo. Vive en la casa de su familia, rodeado de sirvientes que le temen y le adoran a partes iguales, y recibe de noche a quien considera digno. Es pálido, elegante y amable, y nunca pelea solo ni donde no quiere: encanta a quien más daño hace, se cura con quien más cerca está y se retira por el techo cuando pierde la ventaja. Lleva el Anillo de Sangre Antigua (Raro): +1 a la Guardia, ya incluido, y +1d6 Necrótico a su mordisco. Si cae, es botín.\n\nGanchos (d6):\n1 quiere casarse con alguien del grupo, y lo pide con cortesía\n2 su hijo es un vampiro joven que se le ha escapado de las manos\n3 gobierna el pueblo mejor que el señor vivo de al lado\n4 busca un remedio para dejar de serlo y pagará lo que sea\n5 otro vampiro le disputa la casa\n6 lleva un siglo esperando a que vuelva alguien, y ese alguien es un personaje"
   },
@@ -6427,7 +6427,7 @@ const DEFAULT_DB = {
     },
     "enc": 2
    },
-   "idea": "«No vino a pelear. Vino a ver cuántos sois.»",
+   "idea": "«No vino a pelear. Vino a ver cuántos son.»",
    "botin": "1d6 cr y un mapa de la zona con marcas",
    "senal": "Ramas rotas a la altura de los ojos · una hoguera apagada con tierra · un pájaro que no deja de chillar en la misma rama.",
    "notas": "Común · Número: 1d2 · Inteligencia: media · Moral: 12\n\nEl Batidor casi nunca es el combate: es lo que decide si hay combate. Viste de pardo, lleva arco corto y poca carga, y conoce la zona mejor que nadie. Ponlo antes del encuentro principal y deja que el grupo decida si lo persigue (p. 42), lo deja ir o lo espera en una emboscada. Un batidor capturado sabe mucho y dice poco, salvo que le ofrezcan algo mejor que su paga.\n\nGanchos (d6):\n1 trabaja para el enemigo del grupo y lleva su sello\n2 es un niño que hace de explorador para su aldea\n3 busca al grupo para entregarle un mensaje\n4 huye de su propio bando y quiere desertar\n5 lleva días siguiendo al grupo y sabe sus nombres\n6 es el único superviviente de una patrulla"
@@ -7378,7 +7378,7 @@ const DEFAULT_DB = {
    "d20": "20",
    "min": 20,
    "max": 20,
-   "txt": "El DJ define algo que no aparece en esta tabla, específico de la historia del objeto."
+   "txt": "El Director define algo que no aparece en esta tabla, específico de la historia del objeto."
   }
  },
  "maldiciones": {
@@ -7521,7 +7521,7 @@ const DEFAULT_DB = {
    "aliado": "Investigadora de una orden erudita que estudia la anomalía y necesita escolta.",
    "complicacion": "El área distorsiona tu Fuente: cada Axioma usado aquí tiene un 20 % de probabilidades (1–4 en 1d20) de ver alterado su alcance o su efecto.",
    "objeto": "Foco de calidad excepcional, inestable si se saca de la zona.",
-   "lugar": "El epicentro de la cicatriz — un cráter vitrificado donde el tiempo parece lento."
+   "lugar": "El epicentro de la cicatriz —un cráter vitrificado donde el tiempo parece lento."
   },
   "2": {
    "name": "Tecnología Olvidada",
@@ -7538,8 +7538,8 @@ const DEFAULT_DB = {
    "enemigo": "El Portavoz — un converso de alto rango que antes era alguien respetado.",
    "aliado": "Familiar de un miembro que quiere rescatarlo antes de que complete la iniciación final.",
    "complicacion": "El culto tiene informantes en la guardia local; cualquier investigación llega a sus oídos.",
-   "objeto": "El texto fundacional del culto — peligroso de leer, valioso de destruir o estudiar.",
-   "lugar": "El Santuario Interior — solo accesible en la luna nueva, bajo una estructura pública conocida."
+   "objeto": "El texto fundacional del culto —peligroso de leer, valioso de destruir o estudiar.",
+   "lugar": "El Santuario Interior —solo accesible en la luna nueva, bajo una estructura pública conocida."
   },
   "4": {
    "name": "Hegemonía Decadente",
@@ -7548,7 +7548,7 @@ const DEFAULT_DB = {
    "aliado": "Un reformista que tiene pruebas pero no brazo ejecutor.",
    "complicacion": "Las leyes locales favorecen al que tiene más monedas; el grupo puede ser criminalizado sin previo aviso.",
    "objeto": "Sello oficial robado que legitima órdenes falsas.",
-   "lugar": "La Cámara de Registros — donde está todo el pasado de la hegemonía, si alguien sabe buscar."
+   "lugar": "La Cámara de Registros —donde está todo el pasado de la hegemonía, si alguien sabe buscar."
   },
   "5": {
    "name": "Criatura Ancestral",
@@ -7556,8 +7556,8 @@ const DEFAULT_DB = {
    "enemigo": "Cazador de trofeos que quiere la cabeza de la criatura y no entiende lo que eso rompería.",
    "aliado": "Guardián de la tradición que conoce los términos del viejo acuerdo con la criatura.",
    "complicacion": "La criatura tiene territorio marcado; los personajes ya lo han cruzado sin saberlo.",
-   "objeto": "Una ofrenda ritual que apacigua a la criatura — escasa y difícil de conseguir.",
-   "lugar": "El Territorio Sagrado — la criatura no entra en él; tampoco los que la sirven."
+   "objeto": "Una ofrenda ritual que apacigua a la criatura —escasa y difícil de conseguir.",
+   "lugar": "El Territorio Sagrado —la criatura no entra en él; tampoco los que la sirven."
   },
   "6": {
    "name": "Tierra Maldita",
@@ -7565,26 +7565,26 @@ const DEFAULT_DB = {
    "enemigo": "El que causó la maldición, vivo o no, que no quiere que nadie descubra la verdad.",
    "aliado": "Superviviente del suceso original, marcado, que sabe lo que pasó.",
    "complicacion": "Quien pasa más de una Vigilia en la zona hace una Salvación CON CD 13 o contrae un estado persistente.",
-   "objeto": "El artefacto o acto que podría levantar la maldición — está en manos equivocadas.",
+   "objeto": "El artefacto o acto que podría levantar la maldición —está en manos equivocadas.",
    "lugar": "El punto cero de la maldición: un edificio, una tumba, un campo, irreconociblemente deformado."
   },
   "7": {
    "name": "Ruinas de una era anterior",
    "txt": "Estuvieron aquí antes que nosotros. Sus muros duran más que nuestra memoria.",
-   "enemigo": "Saqueador organizado con una empresa financiando la extracción — legal en el papel.",
+   "enemigo": "Saqueador organizado con una empresa financiando la extracción —legal en el papel.",
    "aliado": "Académico que quiere documentar antes de que los saqueadores lo destruyan todo.",
-   "complicacion": "Parte de las ruinas sigue habitada — por algo que no sabe que el mundo exterior cambió.",
+   "complicacion": "Parte de las ruinas sigue habitada —por algo que no sabe que el mundo exterior cambió.",
    "objeto": "Un registro en un idioma que nadie vivo domina del todo.",
-   "lugar": "La Cámara Sellada — los saqueadores no han llegado aún; hay razones para que esté sellada."
+   "lugar": "La Cámara Sellada —los saqueadores no han llegado aún; hay razones para que esté sellada."
   },
   "8": {
    "name": "Guerra Civil Fría",
    "txt": "Dos facciones. Una ciudad. Una economía. La tensión es tan densa que se corta.",
-   "enemigo": "El agente provocador — trabaja para escalar el conflicto porque alguien externo lo quiere.",
+   "enemigo": "El agente provocador —trabaja para escalar el conflicto porque alguien externo lo quiere.",
    "aliado": "El mediador agotado que necesita información concreta para evitar el estallido.",
    "complicacion": "El grupo es percibido como aliado de una facción en cuanto llega; su neutralidad no se cree.",
    "objeto": "La prueba de que el conflicto fue fabricado desde fuera.",
-   "lugar": "La Zona Neutral — mercado o templo donde las reglas del conflicto no aplican, todavía."
+   "lugar": "La Zona Neutral —mercado o templo donde las reglas del conflicto no aplican, todavía."
   },
   "9": {
    "name": "Comercio de Secretos",
@@ -7593,16 +7593,16 @@ const DEFAULT_DB = {
    "aliado": "Corredor de información que debe un favor al grupo o lo necesita.",
    "complicacion": "El grupo ya es mercancía: alguien ha puesto precio a información sobre ellos.",
    "objeto": "Fragmento de información que varias facciones quieren suprimir.",
-   "lugar": "La Casa de la Balanza — el mercado de secretos, neutral por norma y por violencia."
+   "lugar": "La Casa de la Balanza —el mercado de secretos, neutral por norma y por violencia."
   },
   "10": {
    "name": "Orden en Declive",
    "txt": "Fueron poderosos. Creen que todavía lo son. No todos sus miembros están equivocados.",
-   "enemigo": "El Guardián de la Pureza — purga a los que cuestionan la relevancia de la Orden.",
+   "enemigo": "El Guardián de la Pureza —purga a los que cuestionan la relevancia de la Orden.",
    "aliado": "Miembro joven que ve la realidad y quiere cambiarla desde dentro.",
    "complicacion": "La Orden tiene jurisdicción legal en esta zona; su cooperación o su hostilidad cambia todo.",
-   "objeto": "El Archivo Sellado — registros de lo que hizo la Orden cuando todavía importaba.",
-   "lugar": "La Sede Central — imponente, parcialmente abandonada, con secciones que nadie visita ya."
+   "objeto": "El Archivo Sellado —registros de lo que hizo la Orden cuando todavía importaba.",
+   "lugar": "La Sede Central —imponente, parcialmente abandonada, con secciones que nadie visita ya."
   },
   "11": {
    "name": "Refugiados del Colapso",
@@ -7610,8 +7610,8 @@ const DEFAULT_DB = {
    "enemigo": "El oficial que los persigue todavía, con papeles que lo legalizan.",
    "aliado": "Líder de la comunidad refugiada que sabe exactamente qué causó el colapso de donde vienen.",
    "complicacion": "Lo que causó el colapso original ya llegó aquí; nadie lo ha reconocido todavía.",
-   "objeto": "El registro del colapso — prueba de quién fue responsable y por qué.",
-   "lugar": "El Campamento Exterior — entre el muro y el mundo; ni dentro ni fuera."
+   "objeto": "El registro del colapso —prueba de quién fue responsable y por qué.",
+   "lugar": "El Campamento Exterior —entre el muro y el mundo; ni dentro ni fuera."
   },
   "12": {
    "name": "Frontera en Disputa",
@@ -7619,7 +7619,7 @@ const DEFAULT_DB = {
    "enemigo": "El comandante de frontera que tiene órdenes de «estabilizar» y las interpreta liberalmente.",
    "aliado": "Habitante local que solo quiere que su granja siga en pie y conoce cada piedra del terreno.",
    "complicacion": "Cualquier acción del grupo será interpretada como toma de partido por alguien.",
-   "objeto": "El tratado original — interpretado de forma incompatible por ambas partes, con razón.",
+   "objeto": "El tratado original —interpretado de forma incompatible por ambas partes, con razón.",
    "lugar": "El Paso — el único acceso práctico entre los dos lados, actualmente cerrado y vigilado."
   },
   "13": {
@@ -7627,27 +7627,27 @@ const DEFAULT_DB = {
    "txt": "Los síntomas aún no son evidentes para todos. Los que los tienen intentan ocultarlos.",
    "enemigo": "El curandero charlatán que vende curas falsas y suprime las reales para mantener el negocio.",
    "aliado": "Médica que tiene el diagnóstico correcto pero no los medios para tratarlo a escala.",
-   "complicacion": "El grupo puede ser portador sin saberlo — la incubación es larga; la propagación, silenciosa.",
-   "objeto": "Muestra del agente original — cura potencial o arma biológica dependiendo de quién la tenga.",
-   "lugar": "El Hospital Provisional — hacinado, con pacientes que no se atreven a decir sus síntomas reales."
+   "complicacion": "El grupo puede ser portador sin saberlo —la incubación es larga; la propagación, silenciosa.",
+   "objeto": "Muestra del agente original —cura potencial o arma biológica dependiendo de quién la tenga.",
+   "lugar": "El Hospital Provisional —hacinado, con pacientes que no se atreven a decir sus síntomas reales."
   },
   "14": {
    "name": "Recurso Codiciado",
    "txt": "Hay algo aquí que el mundo necesita. Eso significa que el mundo viene a buscarlo, con o sin permiso.",
-   "enemigo": "El representante de la empresa extractora — legal, bien financiado, dispuesto a ser flexible en ética.",
+   "enemigo": "El representante de la empresa extractora —legal, bien financiado, dispuesto a ser flexible en ética.",
    "aliado": "Comunidad local que vive del recurso y lo gestiona desde hace generaciones.",
    "complicacion": "El recurso tiene una propiedad no documentada que lo hace más peligroso de lo que nadie calculó.",
-   "objeto": "El contrato de explotación — tiene una cláusula que nadie leyó bien.",
-   "lugar": "La Veta Principal — el acceso está disputado; llegar requiere pasar por territorio de al menos dos partes."
+   "objeto": "El contrato de explotación —tiene una cláusula que nadie leyó bien.",
+   "lugar": "La Veta Principal —el acceso está disputado; llegar requiere pasar por territorio de al menos dos partes."
   },
   "15": {
    "name": "Red de Contrabando",
    "txt": "Hay cosas que la ley no permite mover. Alguien siempre las mueve de todas formas.",
    "enemigo": "El recaudador corrupto que toma su parte y elimina a los que no pagan.",
    "aliado": "Contrabandista con principios que traficó algo que no debía y ahora tiene consecuencias.",
-   "complicacion": "El grupo necesita un servicio que solo la red puede proveer — el precio es un favor.",
-   "objeto": "El cargamento problemático — lo que contiene no es lo que nadie esperaba.",
-   "lugar": "El Almacén de Tránsito — oficialmente abandonado, oficiosamente el nudo de la red."
+   "complicacion": "El grupo necesita un servicio que solo la red puede proveer —el precio es un favor.",
+   "objeto": "El cargamento problemático —lo que contiene no es lo que nadie esperaba.",
+   "lugar": "El Almacén de Tránsito —oficialmente abandonado, oficiosamente el nudo de la red."
   },
   "16": {
    "name": "Facción Fanática",
@@ -7663,9 +7663,9 @@ const DEFAULT_DB = {
    "txt": "Abre. Cierra. A veces lo que sale no debería estar aquí.",
    "enemigo": "El que quiere estabilizarlo con propósitos que no son públicos.",
    "aliado": "El que sobrevivió a lo que salió la última vez y sabe cómo sellarlo.",
-   "complicacion": "El portal tiene un ciclo — la próxima apertura es en horas o días. El grupo puede no querer estar cerca.",
+   "complicacion": "El portal tiene un ciclo —la próxima apertura es en horas o días. El grupo puede no querer estar cerca.",
    "objeto": "El Ancla — el artefacto que podría estabilizarlo o sellarlo permanentemente.",
-   "lugar": "La Zona de Exclusión — el área alrededor del portal donde las reglas físicas son sugerencias."
+   "lugar": "La Zona de Exclusión —el área alrededor del portal donde las reglas físicas son sugerencias."
   },
   "18": {
    "name": "Colonia Aislada",
@@ -7673,17 +7673,17 @@ const DEFAULT_DB = {
    "enemigo": "El Fundador o su sucesor, que no acepta que el aislamiento tiene costes que ya no pueden pagar.",
    "aliado": "La generación joven, que quiere contacto exterior y tiene buenas razones.",
    "complicacion": "La colonia tiene algo que el mundo exterior quiere; ese conocimiento llegará pronto.",
-   "objeto": "Los Registros Fundacionales — explican por qué se aislaron; la razón sigue siendo válida.",
+   "objeto": "Los Registros Fundacionales —explican por qué se aislaron; la razón sigue siendo válida.",
    "lugar": "El Límite — la frontera física o simbólica que los colonos no cruzan; los forasteros tampoco deberían."
   },
   "19": {
    "name": "Bestia de Escala",
    "txt": "Es tan grande que el terreno que ocupa es, en la práctica, su cuerpo.",
-   "enemigo": "El Cazador de Renombre — quiere la hazaña; no le importa el coste colateral.",
+   "enemigo": "El Cazador de Renombre —quiere la hazaña; no le importa el coste colateral.",
    "aliado": "El Ecólogo — ha estudiado la bestia años; sabe que matarla rompería algo.",
-   "complicacion": "La bestia no es agresiva salvo bajo una condición específica — que alguien ya cumplió sin saberlo.",
+   "complicacion": "La bestia no es agresiva salvo bajo una condición específica —que alguien ya cumplió sin saberlo.",
    "objeto": "La Escama/Garra/Fragmento — tiene propiedades alquímicas únicas; hay demanda.",
-   "lugar": "El Corazón del Territorio — donde la bestia descansa; se puede llegar allí sin provocarla si se sabe cómo."
+   "lugar": "El Corazón del Territorio —donde la bestia descansa; se puede llegar allí sin provocarla si se sabe cómo."
   },
   "20": {
    "name": "Anomalía Cósmica",
@@ -7691,8 +7691,8 @@ const DEFAULT_DB = {
    "enemigo": "El Investigador sin escrúpulos que experimenta con personas para entender la anomalía.",
    "aliado": "El Nativo — alguien nacido en la zona, adaptado a sus reglas, que las entiende instintivamente.",
    "complicacion": "Los Axiomas se comportan de forma impredecible; tu poder puede amplificarse o bloquearse sin previo aviso.",
-   "objeto": "El Artefacto de Origen — lo que causó la anomalía; activo, antiguo, y aún funcionando.",
-   "lugar": "El Centro Quieto — el único punto de la zona donde todo es completamente normal. Nadie sabe por qué."
+   "objeto": "El Artefacto de Origen —lo que causó la anomalía; activo, antiguo, y aún funcionando.",
+   "lugar": "El Centro Quieto —el único punto de la zona donde todo es completamente normal. Nadie sabe por qué."
   }
  },
  "faccionesEj": {

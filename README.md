@@ -4,6 +4,28 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.4.8 — Manuales del 27-11-2026
+
+`CACHE_VERSION` es `ss-director-v30` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r21`.
+
+- La vibración no se pide hasta el primer toque (`js/constants.js`): antes,
+  el autodiagnóstico, que pulsa solo, llenaba la consola de avisos del
+  navegador.
+
+- Pasada editorial de los manuales («ustedes», rayas pegadas, fórmulas sin
+  espacios, títulos en minúscula tras la primera palabra). Los textos que la
+  app lee de los manuales salen ya así; la copia fija del bestiario también
+  escribe las fórmulas sin espacios.
+- Los manuales de esta entrega están en
+  `Downloads\Stars_and_Sorcery_v1_pack editor\Stars_and_Sorcery_v1\`, no en
+  `Official\`: se generó con `python herramientas/gen_reglas.py "<carpeta>"`.
+  El generador busca ahora los títulos sin distinguir mayúsculas si no los
+  encuentra tal cual.
+- Bestiario, fórmulas y tablas sin cambios. Los cambios de reglas de la
+  entrega (Moral, Escena, redondeo, Aturdido, Concentración) no tocan lo que
+  calcula Director.
+
 ## Novedades v1.4.7 — Manuales del 12-11-2026
 
 `CACHE_VERSION` es `ss-director-v28` y `RULES_DATA_VERSION`,
