@@ -283,7 +283,7 @@ Visión Verdadera (especie, definitoria). Ve a través de ilusiones, invisibilid
 Vuelo. Vuela a 90 pies.
 Cambiaformas. Adopta a voluntad una forma mortal corriente (0 PA), en la que conserva sus estadísticas.
 Toque Sanador. 3 PA · Ud6: toca a una criatura y le devuelve 1 punto de Flesh; contra un no-muerto, el toque hace 4d6 Radiante (Salvación CON CD 19 mitad).
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 4: Curar Heridas Graves, Protección del Mal 30 pies y Lenguas; CD 19, Reserva 35, Esfuerzo hasta 2.
+Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 4: Sanación Mayor, Círculo Sagrado y Lengua Universal; CD 19, Reserva 35, Esfuerzo hasta 2.
 El Mensaje. Mientras no haya entregado su mensaje, no ataca primero ni abandona la escena: se defiende, cura y espera. Quien lo escucha entero, sin interrumpirlo, tiene Ventaja en su siguiente tirada relacionada con él.
 Nombre Verdadero. Quien pronuncia el nombre con que fue creado le hace una pregunta que debe responder con la verdad.
 Aversión. No puede herir a quien le ofrece hospitalidad sincera bajo su techo.
@@ -342,7 +342,7 @@ Pavor (especie). Aura de 30 pies: la primera vez que una criatura entra o empiez
 Invocar Aliados (racial mayor). 3 PA · 1/combate: al final de su turno se levantan 1d4 no-muertos de NA 5, que actúan justo después de él. Se anuncia una ronda antes.
 Toque Paralizante (especie, definitoria). Su toque obliga además a una Salvación CON CD 25 o queda Paralizado (Ud4).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla igualmente.
-Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 5 (Erudición): Relámpago, Cono de Frío, Muro de Fuerza, Detener Monstruo, Animar Muerto y Puerta Dimensional; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).
+Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 5 (Erudición): Rayo Rebotante, Cono de Escarcha, Muro de Fuerza, Parálisis, Alzar Muertos y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).
 Contraaxioma. Reacción · Ud6: anula un Axioma de Nivel 5 o menos usado a 60 pies.
 Filacteria (especie). Mientras no se destruya su filacteria, vuelve a formarse junto a ella en 1d4 días. Encontrarla y destruirla es la verdadera aventura.
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
@@ -358,7 +358,7 @@ Dragón · Colosal · Arrollador · Jefe · PV 510 · Guardia 14 · Armadura 7 �
 FUE +8 · DES −2 · CON +7 · INT +5 · SAB +2 · CAR +2 · Salvaciones fuertes: FUE +13, CON +12, INT +10
 (Visión en la Oscuridad, Telepatía; Inmune a Fuego; INT Fuerte.) Jefe: PV ×2. Ataque Masivo: derriba al impactar, una vez por ronda.
 Pavor (especie). Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 26 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
-Uso de Axiomas (especie). Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Fuego, Sugestión y Puerta Dimensional; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).
+Uso de Axiomas (especie). Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Llamas, Susurro Mental y Traslación; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).
 Cuerpo Ígneo (racial mayor). Quien lo toque o lo golpee cuerpo a cuerpo recibe 3d6 de Fuego. Los objetos inflamables a su alcance prenden.
 Aliento (especie, definitoria). 3 PA · Ud6: cono de 60 pies, Salvación DES CD 26, 9d6 de Fuego; la mitad si la supera. No lo repite en su turno siguiente.
 Vuelo. Vuela a 80 pies.
@@ -377,7 +377,7 @@ FUE +6 · DES +2 · CON +2 · INT +2 · SAB +2 · CAR +5 · Salvaciones fuertes:
 Nunca Desprevenida. Dentro de su tierra siente quién cruza sus fronteras y no puede ser sorprendido. Fuera de ella pierde esto y su Prohibición.
 Vuelo. Vuela a 60 pies.
 Prohibición (especie, definitoria). 2 PA · Ud6: declara una acción prohibida —atacar, mentir, huir o usar Axiomas de una escuela— en 60 pies, hasta el final de su próximo turno. Quien la haga recibe 4d6 Radiante (Salvación CAR CD 24 mitad). La anuncia en voz alta: siempre se sabe qué está prohibido.
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Divina, Disipar el Mal y Barrera de Cuchillas; CD 24, Reserva 55, Esfuerzo hasta 2.
+Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Sagrada, Expulsar el Mal y Muro de Espadas; CD 24, Reserva 55, Esfuerzo hasta 2.
 Nombre Verdadero. Pronunciar su nombre verdadero (2 PA) lo deja Aturdido (Ud4), una vez por combate.
 Aversión. No puede dañar a quien esté bajo su protección legítima —un ciudadano de su tierra, un huésped con salvoconducto—, aunque luche contra él.
 Encuentro. Cuenta como NA 14 al calcular el encuentro: 11, 13 por su Prohibición y 14 por sus Axiomas.
@@ -408,7 +408,7 @@ Seis Alas (racial mayor). Quien intente mirarle la cara hace Salvación CON CD 2
 Vuelo. Vuela a 120 pies.
 Fuego que Purifica (especie, definitoria). Radio de 30 pies: al inicio de su turno, cada enemigo dentro recibe 3d6 Radiante y Fuego; los no-muertos y los infernales, el doble.
 La Brasa. 3 PA · 1/combate: toca los labios de una criatura. Si es mortal, Salvación CAR CD 29; si falla, terminan sus maldiciones, posesiones y estados de Encantado, y durante un día no puede mentir. Si es un no-muerto o un infernal, recibe 10d6 Radiante, sin Salvación.
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Juicio Flamígero; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).
+Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Llama del Juicio; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla igualmente.
 Victoria Alternativa. Vino a quemar algo —un pacto, un nombre, una mentira, un objeto—. Si el grupo se lo entrega o lo destruye ante él, el combate termina y se retira.
@@ -485,7 +485,7 @@ Leer Mentes ([t_pasivo], especie): oye los pensamientos superficiales a 30 pies.
 Explosión Mental (✦, 3 PA, Ud6): cono de 60 pies. Todos en el cono hacen Salvación INT CD 19. Fallo: 5d6 de daño Psíquico y Aturdido (Ud4): la mente se apaga. Éxito: la mitad del daño, sin estado. Es su Aptitud definitoria: la usa en cuanto puede. Tras usarla, tira su Ud6 (Manual de Monstruos, Cap. 3).
 Tentáculos ([t_pasivo], especie): al impactar a una criatura Paralizada o Aturdida, la apresa sin gastar PA.
 Extracción Cerebral (✦, 1 PA): contra una criatura Paralizada o Aturdida que tenga apresada con sus tentáculos: Salvación CON CD 19 o su Flesh cae a 0 —muere— y el Azotamente recupera 20 PV; si la supera, recibe 5d6 de daño Psíquico. El cuerpo queda como esclavo (zombie) al servicio del Azotamente.
-Uso de Axiomas ([t_pasivo], especie): conoce seis Axiomas de Psiónica de hasta Nivel 4, el doble que otras criaturas: Sondear, Desvío Mental, Paralización, Miedo Profundo, Confusión y Asesino Fantasmal. CD 19, Reserva 35.
+Uso de Axiomas ([t_pasivo], especie): conoce seis Axiomas de Psiónica de hasta Nivel 4, el doble que otras criaturas: Leer la Mente, Recuerdo Falso, Parálisis Mental, Pesadilla Viviente, Locura y Asesino Fantasmal. CD 19, Reserva 35.
 Protección ([t_pasivo]): un Talento o rasgo que proteja la voluntad, un Axioma que proteja la mente o un yelmo de plomo dan Ventaja contra la Explosión Mental y contra sus Axiomas. Separarse: el cono no alcanza a todos.
 Encuentro ([t_pasivo]): su Explosión Mental le suma 3 y sus Axiomas, 1: cuenta como NA 11 al calcular el encuentro.
 Contexto táctico. El Azotamente es una amenaza de conocimiento, no de estadísticas brutas. Abre con la Explosión Mental desde la sombra, apresa con los tentáculos a quien quedó Aturdido y, en su siguiente turno, le extrae el cerebro. Un grupo que no lo esperaba puede perder a un personaje en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, lo que complica que el Audaz lo ancle.

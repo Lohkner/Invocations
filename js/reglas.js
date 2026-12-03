@@ -1789,7 +1789,7 @@ const DEFAULT_DB = {
     "name": "Uso de Axiomas",
     "tipo": "Rasgo",
     "peso": 2,
-    "txt": "Conoce hasta tres Axiomas del Catálogo de un Nivel no superior a la mitad de su NA (redondeando hacia arriba, máximo 9). Usa su CD y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno: +4 al daño, +2 a la CD (solo una vez por Axioma) o +1 objetivo. Su Límite de Esfuerzo depende de su NA: 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe suma 1. Sus ataques y Aptitudes no admiten Esfuerzo, y el Esfuerzo no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
+    "txt": "Conoce hasta tres Axiomas del Catálogo de un Nivel no superior a la mitad de su NA (redondeando hacia arriba, máximo 9). Usa su CD y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno: +4 al daño, +2 a la CD (solo una vez por Axioma), +1 objetivo o la opción de la línea «Con Esfuerzo:» de su entrada. Su Límite de Esfuerzo depende de su NA: 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe suma 1. Sus ataques y Aptitudes no admiten Esfuerzo, y el Esfuerzo no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
     "pide": "Axiomas que conoce (hasta tres)"
    },
    {
@@ -4467,7 +4467,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 4: Curar Heridas Graves, Protección del Mal 30 pies y Lenguas; CD 19, Reserva 35, Esfuerzo hasta 2.",
+     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 4: Sanación Mayor, Círculo Sagrado y Lengua Universal; CD 19, Reserva 35, Esfuerzo hasta 2.",
      "peso": 3
     },
     {
@@ -4848,7 +4848,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce seis Axiomas de hasta Nivel 5 (Erudición): Relámpago, Cono de Frío, Muro de Fuerza, Detener Monstruo, Animar Muerto y Puerta Dimensional; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).",
+     "txt": "Conoce seis Axiomas de hasta Nivel 5 (Erudición): Rayo Rebotante, Cono de Escarcha, Muro de Fuerza, Parálisis, Alzar Muertos y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).",
      "peso": 3,
      "especie": true
     },
@@ -4949,7 +4949,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Fuego, Sugestión y Puerta Dimensional; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).",
+     "txt": "Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Llamas, Susurro Mental y Traslación; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).",
      "peso": 3,
      "especie": true
     },
@@ -5065,7 +5065,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Divina, Disipar el Mal y Barrera de Cuchillas; CD 24, Reserva 55, Esfuerzo hasta 2.",
+     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Sagrada, Expulsar el Mal y Muro de Espadas; CD 24, Reserva 55, Esfuerzo hasta 2.",
      "peso": 3
     },
     {
@@ -5266,7 +5266,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Juicio Flamígero; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).",
+     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Llama del Juicio; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).",
      "peso": 3
     },
     {
@@ -5884,7 +5884,7 @@ const DEFAULT_DB = {
      "name": "Uso de Axiomas",
      "tipo": "Rasgo",
      "peso": 0,
-     "txt": "Conoce seis Axiomas de Psiónica de hasta Nivel 4, el doble que otras criaturas: Sondear, Desvío Mental, Paralización, Miedo Profundo, Confusión y Asesino Fantasmal. CD 19, Reserva 35.",
+     "txt": "Conoce seis Axiomas de Psiónica de hasta Nivel 4, el doble que otras criaturas: Leer la Mente, Recuerdo Falso, Parálisis Mental, Pesadilla Viviente, Locura y Asesino Fantasmal. CD 19, Reserva 35.",
      "especie": true,
      "axiomas": true
     }
@@ -7385,7 +7385,7 @@ const DEFAULT_DB = {
   "licantropia": {
    "name": "Licantropía",
    "txt": "Transformación forzada en luna llena (sin control). Tiradas secretas de SAB en situaciones de estrés para controlar los impulsos.",
-   "cura": "Menor: Axioma Curar Maldición Nv3 en los primeros tres días. Grave (ya transformado): sangre del licántropo original + ritual de purificación Nv5."
+   "cura": "Menor: Axioma Quitar Maldición Nv3 en los primeros tres días. Grave (ya transformado): sangre del licántropo original + ritual de purificación Nv5."
   },
   "maldicion_del_no_muerto": {
    "name": "Maldición del No-muerto",
@@ -7395,7 +7395,7 @@ const DEFAULT_DB = {
   "geas": {
    "name": "Geas",
    "txt": "Obligación compulsiva definida al usarse. Mientras la incumple: +1 escalón de Fatiga por día (efecto del Axioma Geas, Catálogo).",
-   "cura": "Axioma Romper Geas (Nv5, Divinidad), o que la entidad que la impuso la levante voluntariamente."
+   "cura": "Axioma Romper Cadenas (Nv5, Divinidad), o que la entidad que la impuso la levante voluntariamente."
   },
   "corrupcion_arcana": {
    "name": "Corrupción Arcana",

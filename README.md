@@ -4,6 +4,23 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.4.10 — Manuales del 02-12-2026
+
+`CACHE_VERSION` es `ss-director-v32` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r22`. Los manuales vuelven a estar en `Official\`.
+
+- **Axiomas con nombre nuevo** en las fichas del bestiario: Deva (Sanación
+  Mayor, Círculo Sagrado, Lengua Universal), Liche (Rayo Rebotante, Cono de
+  Escarcha, Parálisis, Alzar Muertos, Traslación), Dragón Rojo Adulto (Muro de
+  Llamas, Susurro Mental, Traslación), Arconte (Misión Sagrada, Expulsar el
+  Mal, Muro de Espadas), Seraph (Llama del Juicio) y Azotamente (Leer la
+  Mente, Recuerdo Falso, Parálisis Mental, Pesadilla Viviente, Locura).
+- **Uso de Axiomas**: el Esfuerzo admite también la opción «Con Esfuerzo:»
+  de cada Axioma.
+- Maldiciones de la Mesa: Quitar Maldición y Romper Cadenas (antes Curar
+  Maldición y Romper Geas).
+- Cifras del bestiario, fórmulas y tablas sin cambios.
+
 ## Novedades v1.4.9 — Medalla del tipo
 
 `CACHE_VERSION` es `ss-director-v31`.
