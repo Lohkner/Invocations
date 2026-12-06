@@ -24,6 +24,8 @@ Trampas de la Guarida. Su madriguera tiene 1d4 trampas de NA 1 (Cap. 7) que él 
 Táctica de Manada. Ventaja si otro kobold está adyacente al mismo objetivo.
 Esconderse. Se oculta con solo cobertura parcial o penumbra, aunque lo miren, con Ventaja en Sigilo.
 Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
+Señuelo. 2 PA · Ud6: deja un muñeco de paja con un cascabel; el primer ataque que lo impactaría golpea al muñeco y lo deshace.
+Huida en Humo. Reacción · Ud4: al recibir daño revienta una bolsa de hollín: oscuridad en 10 pies a su alrededor, y se aleja 15 pies sin provocar Ataques de Oportunidad.
 Señal. Cascabeles colgados de hilos, piedras apiladas en los cruces.
 Contexto táctico. El kobold no pelea: te hace pelear contra su casa. Si el grupo avanza con prisa, las trampas hacen el trabajo; si avanza con cuidado, los kobolds tienen tiempo de rodearlo.
 #Heading3 Dron Centinela (NA 1)
@@ -34,6 +36,8 @@ Protocolo de Amenaza (especie). Tras ser atacado por una criatura, tiene +2 al a
 Vuelo. Vuela a 30 pies.
 Arma Montada. 2 PA: ataque a distancia hasta 120 pies.
 Vulnerabilidad. Recibe ×1,5 de daño de Rayo.
+Tiro Apuntado. 1 PA: su siguiente láser de este turno ignora la cobertura parcial y 2 puntos de Armadura.
+Autodestrucción. Al llegar a 0 PV, su célula estalla al final de la ronda siguiente: radio de 20 pies, Salvación DES CD 12, 4d6 de Energía, la mitad si la supera. Desactivarla pide Tecnología CD 12 (2 PA).
 Señal. Un zumbido intermitente, luces rojas que barren el pasillo.
 Contexto táctico. Uno solo es una molestia. Tres, cubriendo el mismo pasillo desde el techo, obligan al grupo a buscar otra ruta o a asumir que alguien va a caer antes de llegar a la puerta.
 #Heading3 Cieno Gris (NA 2)
@@ -44,12 +48,16 @@ Sangre Ácida (especie). Quien le inflija daño Cortante o Perforante cuerpo a c
 Ácido Corrosivo. Su ataque añade 1d6 de Ácido y aplica Desgarro (Ud6).
 Falsa Apariencia. Inmóvil, parece un charco de agua sucia.
 Vulnerabilidad. Recibe ×1,5 de daño de Frío.
+Cuerpo Divisible. Si un solo golpe Cortante le inflige 10 o más y le quedan al menos 10 PV, se divide en dos cienos con la mitad de los PV que le queden cada uno. Las hachas lo multiplican; el frío y el fuego, no.
 Señal. Armas y armaduras corroídas en el suelo, sin dueño.
 Contexto táctico. No mata rápido: desarma. Cada golpe que recibe el Audaz le quita Armadura que tardará en recuperar, y el grupo descubre demasiado tarde que las espadas también se corroen.
 #Heading3 Mercenario Veterano (NA 2)
 Humanoide · Mediano · Guardián · PV 60 · Guardia 13 · Armadura 3 · Velocidad 20 pies · Iniciativa +0 · Ataque +4 · Daño 2d6+5 Cortante (espada larga) · PA 3 · CD 13 · Moral 12
 FUE +2 · DES +0 · CON +2 · INT +0 · SAB +0 · CAR +0 · Salvaciones fuertes: CON +4, FUE +4
 Custodia (Reacción): un ataque dirigido a un aliado adyacente pasa a dirigirse contra él.
+Escudo Vivo. 1 PA: hasta su siguiente turno, un aliado adyacente gana +2 a la Guardia y +2 de Armadura.
+Represalia. Reacción, una vez por ronda: cuando un ataque cuerpo a cuerpo le falla, devuelve el golpe.
+Dura de Matar. La primera vez en cada combate que llega a 0 PV, queda en 1 PV.
 Equipo: cota de malla y escudo (Armadura 3 con el Rol; el escudo da +1 a la Guardia y +2 al Bloqueo).
 Venganza del Grupo (especie). Cuando cae un compañero de su compañía, gana +2 al daño hasta el final del combate.
 Bloqueador. Una vez por ronda, bloquea con 1d20+6 contra el total del ataque.
@@ -67,7 +75,6 @@ Arrastrar. Arrastra a la criatura que tiene Apresada a su velocidad completa, si
 Veneno Paralizante (especie, definitoria). Al impactar a una criatura Envenenada, Salvación CON CD 16 o queda Paralizada (Ud4).
 Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
 Protección. Un antídoto bebido antes, o un Axioma que cure venenos, da Ventaja contra la parálisis. Una antorcha encendida en la mano da Ventaja contra la Telaraña y quema los hilos que toca; con luz brillante, la Tejedora pelea con Desventaja.
-Encuentro. Pasa en 3 su presupuesto de Potencial: cuenta como NA 4 al calcular el encuentro.
 Señal. Hilos pegajosos a la altura de la cabeza; ratas envueltas; ningún eco en la galería.
 Contexto táctico. No pelea: atrapa con la tela al último de la fila, lo muerde hasta paralizarlo y se lo lleva. El grupo decide entre perseguirla hacia su terreno o dejar atrás a un compañero.
 #Heading3 Sabueso Infernal (NA 3)
@@ -78,6 +85,8 @@ Olor de la Sangre (especie). Percibe a las criaturas heridas a 120 pies, aunque 
 Aliento (especie, definitoria). 3 PA · Ud6: cono de 30 pies, Salvación DES CD 15, 4d6 de Fuego; la mitad si la supera.
 Táctica de Manada. Ventaja si un aliado está adyacente al mismo objetivo.
 Aversión. No cruza una línea de sal consagrada; las armas bendecidas hacen Crítico contra él con 19–20.
+Salto Depredador. 1 PA: salta hasta su velocidad sin provocar Ataques de Oportunidad; si cae junto a un objetivo, su siguiente ataque tiene Ventaja.
+Rodear. Sus compañeros de jauría no provocan Ataques de Oportunidad al moverse entre enemigos adyacentes a él.
 Protección. Resistencia al Fuego, o separarse: el Aliento no alcanza a quien está lejos de los demás. La sal consagrada le cierra el paso.
 Encuentro. Su Aliento le suma 3: cuenta como NA 6 al calcular el encuentro.
 Señal. Hierba quemada en forma de huellas; un olor a azufre que no se va.
@@ -92,8 +101,8 @@ Carroñera. 2 PA: devora un cadáver adyacente y recupera 9 PV.
 Remate. Ventaja contra criaturas Derribadas o por debajo de la mitad de sus PV.
 Garras Desgarradoras. Dos impactos al mismo objetivo en un turno aplican Sangrado (Ud6).
 Vulnerabilidad. Recibe ×1,5 de daño Radiante.
+Emboscadora Nata. Espera enterrado en las tumbas recientes. En la primera ronda de combate, sus ataques contra criaturas Desprevenidas suman el daño base otra vez.
 Protección. Agua bendita bebida antes del combate o un amuleto consagrado: Ventaja en la Salvación. Los elfos son inmunes a la parálisis.
-Encuentro. Sus garras pasan en 2 su presupuesto de Potencial: cuenta como NA 4 al calcular el encuentro.
 Señal. Tumbas abiertas desde dentro; huesos partidos a lo largo.
 Contexto táctico. Derriba y se ceba. Un personaje en el suelo junto a un ghoul pierde un turno levantándose y sufre dos ataques con Ventaja; el grupo tiene que decidir quién se queda a su lado.
 #Heading3 Fuego Fatuo (NA 3)
@@ -104,6 +113,7 @@ Señuelo (especie). 2 PA · Ud6: crea una luz gemela; el primer ataque que lo im
 Vuelo. Flota a 30 pies.
 Voz Seductora (especie, definitoria). 2 PA · Ud6: una criatura a 30 pies, Salvación SAB CD 15 o Encantada (Ud6); la sigue hacia el pantano.
 Ligada al Lugar. No se aleja más de 300 pies de la ciénaga donde murió.
+Desplazamiento. 1 PA · Ud6: se apaga y vuelve a encenderse hasta a 30 pies, en un punto que vea. Nunca está donde apuntó la flecha.
 Protección. Atarse con una cuerda o taparse los oídos: Ventaja contra su Voz Seductora, y quien la falla así se queda quieto en lugar de caminar hacia el agua.
 Señal. Luces azules entre los juncos; viajeros que juran haber visto un farol.
 Contexto táctico. No mata: conduce. La víctima Encantada camina hacia la ciénaga más profunda (Cap. 7), y el grupo tiene que elegir entre perseguir la luz o sacar a su compañero del agua.
@@ -115,6 +125,7 @@ Garras Desgarradoras (especie). Si impacta superando la Guardia por 5 o más, o 
 Vuelo. Vuela a 40 pies.
 Voz Seductora (especie, definitoria). 2 PA · Ud6: una criatura a 30 pies, Salvación SAB CD 15 o Encantada (Ud6).
 Cobarde. Moral 9; la tira en cuanto pierde un cuarto de sus PV.
+Arrastrar. Arrastra a quien tiene Apresado a toda su velocidad, también volando, sin provocar Ataques de Oportunidad. Lo suelta sobre el agua o las rocas: 1d6 por cada 10 pies de caída.
 Protección. Cera en los oídos: Ventaja contra su canto, a cambio de quedar Ensordecido mientras la lleve.
 Señal. Un canto hermoso en los acantilados; restos de marineros al pie.
 Contexto táctico. Encanta a uno y ataca desde el aire a quien intenta despertarlo. Es frágil y huye pronto, así que la pelea no se gana matándola, sino sacando al encantado del borde.
@@ -126,6 +137,8 @@ Arrastrar (especie). Arrastra a la criatura que tiene Apresada a su velocidad co
 Falsa Apariencia. Inmóvil, es un cofre, una puerta o un taburete.
 Mordisco Tenaz. Al impactar, Apresa sin gastar PA: Salvación FUE o DES CD 16 o queda Apresado.
 Emboscadora Nata (especie, definitoria). En la primera ronda, sus ataques contra Desprevenidos suman el daño base otra vez.
+Constricción. 1 PA: contra quien tiene pegado, 3d6 sin tirada, y no puede hablar ni respirar hasta soltarse.
+Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Protección. Tantear muebles y cofres con un palo, o Percepción CD 16: descubierto, pierde su Primer Golpe. El alcohol o el fuego aflojan su adhesivo: Ventaja para escapar.
 Señal. Un cofre sin polvo en una sala abandonada; marcas de arrastre bajo él.
 Contexto táctico. El primer golpe es el peor. Después, el personaje pegado al mímico tiene que elegir entre forcejear y seguir recibiendo ácido o que sus compañeros lo golpeen de cerca y se quemen.
@@ -138,7 +151,10 @@ Golpe Aplastante (especie, definitoria). Al impactar, Salvación FUE CD 17 o Der
 Lanzar. 2 PA: en lugar de Empujar, arroja a una criatura que tenga Apresada hasta 20 pies; 3d6 para ella y para quien reciba el golpe.
 Frenesí. 1 PA · 1/combate: hasta su siguiente turno, Ventaja en sus ataques y en los ataques contra él.
 Crédula. Cae en cualquier finta: Engaño contra CD 12.
+Ataque Barrido. 3 PA: una sola tirada contra la Guardia de cada criatura a su alcance; cada una impactada recibe 3d6.
+Pisotón. 2 PA · Ud6: cada criatura a 10 pies hace Salvación FUE CD 17 o queda Derribada, y el suelo en ese radio pasa a ser terreno difícil.
 Protección. Un escudo plantado da Ventaja contra su Golpe Aplastante; una finta o un cebo lo sacan de la pelea un turno.
+Encuentro. Su barrido le suma 2: cuenta como NA 6 al calcular el encuentro.
 Señal. Árboles tronchados a la altura del pecho; cabras desaparecidas.
 Contexto táctico. Pega muchísimo y piensa muy poco. El grupo que lo engaña —una finta, un señuelo, un puente que no aguanta su peso— lo vence sin recibir un solo golpe.
 #Heading3 Bruja del Pantano (NA 5)
@@ -148,9 +164,11 @@ FUE −2 · DES +1 · CON +1 · INT +3 · SAB +3 · CAR +1 · Salvaciones fuerte
 Ilusión (especie). 2 PA · Ud6: crea una imagen convincente de sí misma o de un peligro hasta 60 pies. Descubrir el engaño: Investigación o Perspicacia CD 16.
 Maldición (especie, definitoria). 2 PA · Ud6: Salvación SAB CD 16 o Maldito (Ud8), con Desventaja en el tipo de tirada que ella elija.
 Cambiaformas. 2 PA: adopta la forma de una anciana, una niña o un cuervo.
-Pesadillas. Quien duerma a menos de una milla no descansa bien.
+Pesadillas (especie). Quien duerma a menos de una milla no descansa bien.
 Aversión. No cruza hierro frío; las armas de hierro frío hacen Crítico con 19–20.
+Uso de Axiomas. Conoce seis Axiomas del Catálogo de hasta Nivel 5: Polimorfia, Horror, Susurro Mental, Forma de Fiera, Mutación Menor y Lentitud; CD 16 (17 con Transmutación), Reserva 25, Esfuerzo hasta 1.
 Protección. Hierro frío encima: Ventaja contra su Maldición. Dormir en tierra consagrada aleja sus Pesadillas.
+Encuentro. Cuenta como NA 6 al calcular el encuentro: 5, más 1 por sus Axiomas.
 Señal. Muñecos de paja en las puertas; los niños sueñan con una casa sobre patas.
 Contexto táctico. Ataca antes de que el grupo sepa que está en guerra: con pesadillas que les quitan el descanso y maldiciones que llegan con la cena. Enfrentarla es encontrarla, y encontrarla es saber quién es.
 #Heading3 Mantícora (NA 5)
@@ -160,6 +178,8 @@ FUE +2 · DES +3 · CON −2 · INT +1 · SAB +3 · CAR +1 · Salvaciones fuerte
 Aguijón Venenoso (especie). Al impactar, Salvación CON CD 16 o queda Envenenado (Ud8).
 Vuelo. Vuela a 50 pies.
 Andanada (especie, definitoria). 3 PA · Ud6: radio de 15 pies a 60 pies, Salvación DES CD 16, 4d6; la mitad si la supera.
+Rugido Aterrador. 2 PA · Ud6: se ríe desde el aire; cada criatura hostil a 30 pies hace Salvación SAB CD 16 o queda Aterrada (Ud4).
+Marca de Presa. 0 PA: señala a una presa; hasta que caiga, sus aliados tienen +2 al ataque contra ella.
 Protección. Cobertura o separarse más de 15 pies: la Andanada no alcanza a todos, y un escudo da Ventaja en esa Salvación.
 Encuentro. Su Andanada le suma 2: cuenta como NA 7 al calcular el encuentro.
 Señal. Cadáveres erizados de púas negras; un rugido que parece una risa.
@@ -171,6 +191,8 @@ FUE +1 · DES +1 · CON +1 · INT +3 · SAB +3 · CAR −2 · Salvaciones fuerte
 Aguijón Venenoso (especie). Su mordisco: al impactar, Salvación CON CD 16 o queda Envenenado (Ud8).
 Mirada Petrificante (definitoria). 2 PA · Ud6: cada criatura a 30 pies que lo mire hace una Salvación CON CD 16 o queda Ralentizada (Ud4); si ya lo estaba, queda Petrificada, y eso no se degrada con el Ud: dura hasta que un Axioma o un remedio la cure.
 Piel Gruesa. +2 de Armadura.
+Sentido Sísmico. Percibe a toda criatura que toque el suelo a 60 pies, aunque no la vea: apartar la mirada no esconde a nadie.
+Mordisco Tenaz. Su mordisco, además, apresa: Salvación FUE o DES CD 16 o Apresado.
 Protección. Apartar la mirada cuando la usa: Ventaja en la Salvación. Quien la aparta durante todo el combate ataca con Desventaja. Un espejo pulido le devuelve la mirada: el basilisco hace la misma Salvación.
 Señal. Estatuas demasiado realistas, con cara de sorpresa; pájaros de piedra en las ramas.
 Contexto táctico. La mirada no mata al primer intento: avisa. El grupo tiene un turno para decidir si pelea con los ojos cerrados (Desventaja) o se arriesga a una segunda mirada.
@@ -183,7 +205,11 @@ Regeneración (especie, definitoria). Recupera 12 PV al inicio de su turno salvo
 Miembros que Siguen (especie). Cuando un solo golpe le quita 20 PV o más, le arranca un miembro que sigue luchando: una criatura de NA 0 (4 PV) que actúa en su turno y ataca con 2d6. Mientras no se queme, el troll puede volver a unírselo con 1 PA.
 Olor de la Sangre. Percibe a las criaturas heridas a 120 pies.
 Hambre. Con un cadáver a la vista, Salvación SAB CD 12 o se detiene a comer.
+Carga Arrolladora. 2 PA · Ud6: carga en línea recta toda su velocidad atravesando a los más pequeños; cada uno hace Salvación FUE CD 20 o recibe 2d6 y queda Derribado.
+Lanzar. 2 PA: arroja a 20 pies a quien tenga Apresado, con 4d6 para él y para quien reciba el golpe.
+Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Protección. Fuego o ácido: cortan la Regeneración y lo rematan. Sin ellos, cada vez que cae vuelve a levantarse.
+Encuentro. Su carga le suma 2: cuenta como NA 8 al calcular el encuentro.
 Señal. Huesos de caballo mordidos; un hedor que se huele a una milla.
 Contexto táctico. Se puede tumbar muchas veces y se levanta todas. La pelea contra un troll es una pelea por el fuego: quién lo lleva, cuánto queda y cómo aguantar hasta usarlo.
 #Heading3 Espectro (NA 6)
@@ -196,6 +222,8 @@ Toque Necrótico. El objetivo no recupera PV hasta el final de su siguiente turn
 Drenar Reserva. Al impactar, el objetivo pierde 1d6 de su mayor Reserva.
 Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
 Ligada al Lugar. No se aleja más de 300 pies de la casa donde murió.
+Oscuridad Viva. Aura de 30 pies: la luz no mágica baja a penumbra.
+Posesión. 3 PA · Ud4: entra en el cuerpo de una criatura adyacente, que hace Salvación SAB CD 19 o queda bajo su control; el cuerpo recibe el daño, la víctima repite la Salvación al final de cada uno de sus turnos y el espectro sale cuando el cuerpo llega a 0 PV. Un símbolo consagrado da Ventaja contra la posesión.
 Protección. Luz brillante y armas mágicas. Un símbolo consagrado da Ventaja contra su Pavor.
 Señal. Frío en una sola habitación; los espejos se empañan desde dentro.
 Contexto táctico. Sale de la pared, toca y vuelve a entrar. No se le puede acorralar, así que el grupo tiene que traer la luz a su terreno o sacarlo del lugar al que está ligado.
@@ -208,6 +236,10 @@ Resistencia Sobrenatural. Resistencia al daño no mágico.
 Piel Arcana. Los Axiomas de Nivel 1 y 2 no le afectan, salvo su daño.
 Golpe Aplastante. Al impactar, Salvación FUE CD 20 o Derribado.
 Mando Único. Sin su creador a la vista, pierde 1 PA y no puede usar Aptitudes.
+Mordisco Tenaz. Su impacto también apresa: Salvación FUE o DES CD 20 o Apresado.
+Constricción. 1 PA: aprieta a quien tiene apresado, 4d6 sin tirada, y no puede hablar ni respirar hasta soltarse.
+Lanzar. 2 PA: lo arroja a 20 pies, con 4d6 para él y para quien reciba el golpe.
+Endurecido. Los Críticos contra él son impactos normales.
 Protección. Apartar a su creador: sin él, pierde 1 PA y sus Aptitudes. Quien se mantiene a más de 10 pies no recibe su Pisotón.
 Señal. Huellas profundas y exactas, siempre a la misma distancia; runas en una puerta.
 Contexto táctico. Casi nada le hace daño y todo lo que toca cae. La verdadera pelea es contra quien lo controla: encontrarlo y apartarlo convierte al gólem en una estatua lenta.
@@ -221,6 +253,10 @@ Camuflaje. Camuflaje óptico: inmóvil, Percepción CD 19 para verlo.
 Autorreparación. Recupera 6 PV al inicio de su turno salvo si recibió Rayo.
 Salto Depredador. 1 PA: salta hasta su velocidad sin provocar Ataques de Oportunidad.
 Vulnerabilidad. Recibe ×1,5 de daño de Rayo.
+Marca de Presa. 0 PA: marca a su objetivo; sus drones tienen +2 al ataque contra él.
+Drones. 2 PA · Ud6: despliega dos drones de NA 0 (vuelo 40 pies, ataque 1d4) que actúan en su turno.
+Tiro Apuntado. 1 PA: su siguiente disparo ignora la cobertura parcial y 2 puntos de Armadura.
+Huida en Humo. Reacción · Ud4: al recibir daño suelta humo en 10 pies y se aleja 20 pies sin provocar Ataques de Oportunidad.
 Protección. Rayo, y cortarle la línea de visión: su Arma Montada necesita verte. Un pulso electromagnético le quita la Sobrecarga.
 Señal. Cámaras destruidas en orden; un objetivo marcado con un punto rojo que nadie más ve.
 Contexto táctico. Tiene un nombre en la lista y no se detiene hasta tacharlo. El grupo puede pelear, esconder a su objetivo o descubrir quién lo programó y cambiarle la lista.
@@ -232,6 +268,10 @@ Aguijón Venenoso (definitoria). Al impactar, 4d6 de Veneno (Salvación CON CD 2
 Aliento. 3 PA · Ud6: cono de 30 pies, Salvación DES CD 20, 6d6 de Ácido; la mitad si la supera. No lo repite en su turno siguiente.
 Vuelo. Vuela a 80 pies. Si queda Derribado, Aturdido o Paralizado en el aire, cae.
 Hambre. Con una presa caída a la vista, Salvación SAB CD 12 o baja a devorarla ese turno.
+Carga Arrolladora. 2 PA · Ud6: cae en picado en línea recta, atravesando a los más pequeños; cada uno hace Salvación FUE CD 20 o recibe 2d6 y queda Derribado.
+Cola Barredora. Reacción, una vez por ronda: barre con la cola a quien la flanquee: 4d6, y Salvación FUE CD 20 o Derribado.
+Olor de la Sangre. Percibe a las criaturas heridas a 120 pies.
+Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Protección. Un antídoto bebido antes da Ventaja contra el aguijón, y quien la supera con Ventaja recibe solo la mitad del veneno sin quedar Envenenado. Cobertura o dispersarse contra el Aliento.
 Encuentro. Su Aliento le suma 3: cuenta como NA 9 al calcular el encuentro.
 Edad. Una cría es Mediana (plantilla Cría: NA 4); un wyvern viejo, Enorme (plantilla Anciana: NA 8).
@@ -249,6 +289,8 @@ Curación Rápida. Recupera 7 PV al inicio de su turno.
 Pisotón. 2 PA · Ud6: cada criatura a 10 pies, Salvación FUE CD 20 o Derribada.
 Vulnerabilidad. Recibe ×1,5 de daño de Fuego.
 Lenta. −10 pies de velocidad; actúa siempre el último.
+Terreno Propio. En su bosque ignora el terreno difícil y conoce cada salida.
+Muro Elemental. 2 PA · Ud4: levanta un muro de espinos de 30 pies durante un minuto; cruzarlo cuesta 2d6 Perforante.
 Protección. Fuego. Quien empieza su turno a más de 10 pies no queda atrapado en su Zona de Control.
 Señal. Un claro donde los árboles miran hacia dentro; caminos que se cierran.
 Contexto táctico. No persigue: retiene. Mientras el guardián sujeta a dos personajes, lo que protege tiene tiempo de hacer lo que el grupo vino a impedir.
@@ -259,6 +301,9 @@ FUE +2 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR −2 · Salvaciones fuerte
 Desplazamiento (especie). 1 PA · Ud6: se vuelve relámpago y reaparece hasta 30 pies, en un punto que pueda ver.
 Vuelo. Vuela a 60 pies.
 Tormenta Personal (especie, definitoria). 3 PA · Ud6: hasta tres objetivos en 30 pies reciben 5d6 de Rayo (Salvación DES CD 19, la mitad); el viento convierte el radio en terreno difícil.
+Clima Hostil. En 60 pies a su alrededor el viento y la lluvia hacen terreno difícil y reducen la visibilidad a 30 pies para todos salvo él.
+Toque Eléctrico. Su descarga añade 1d6 de Rayo y tiene Ventaja contra quien lleve armadura Media o Pesada de metal.
+Estallido al Morir. Al llegar a 0 PV estalla: radio de 10 pies, Salvación DES CD 19, 2d6 de Rayo.
 Protección. Resistencia al Rayo: Ventaja contra su Tormenta y la mitad de su daño. Una barra de hierro clavada en tierra le impide fundirse con las nubes.
 Encuentro. Su Tormenta Personal le suma 3: cuenta como NA 10 al calcular el encuentro.
 Señal. Nubes que se mueven contra el viento; el pelo se eriza.
@@ -272,7 +317,9 @@ Voz Seductora. 2 PA · Ud6: una criatura a 30 pies, Salvación SAB CD 19 o Encan
 Dominar (especie, definitoria). 3 PA · Ud4: una criatura Encantada, Salvación SAB CD 19 o actúa como él decida.
 Leer Mentes. Una vez por ronda, pregunta a un jugador qué hará su personaje.
 Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
+Uso de Axiomas. Conoce cinco Axiomas de Psiónica de hasta Nivel 7: Asesino Fantasmal, Sugestión Masiva, Sugestión Eterna, Laberinto y Parálisis Mental; CD 19, Reserva 35, Esfuerzo hasta 2.
 Protección. Luz brillante, y un Talento o rasgo que proteja la voluntad o un Axioma de protección mental: Ventaja contra su Voz y su Dominar; quien falla con Ventaja queda solo Encantado.
+Encuentro. Cuenta como NA 8 al calcular el encuentro: 7, más 1 por sus Axiomas.
 Señal. Gente que repite frases que no son suyas; dibujos idénticos hechos por desconocidos.
 Contexto táctico. Pelea con el grupo contra el grupo. Sabe lo que van a hacer y usa a uno de ellos para impedirlo. La luz y la distancia son las únicas armas que no puede volver en su contra.
 #Heading3 Deva (NA 7)
@@ -283,10 +330,13 @@ Visión Verdadera (especie, definitoria). Ve a través de ilusiones, invisibilid
 Vuelo. Vuela a 90 pies.
 Cambiaformas. Adopta a voluntad una forma mortal corriente (0 PA), en la que conserva sus estadísticas.
 Toque Sanador. 3 PA · Ud6: toca a una criatura y le devuelve 1 punto de Flesh; contra un no-muerto, el toque hace 4d6 Radiante (Salvación CON CD 19 mitad).
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 4: Sanación Mayor, Círculo Sagrado y Lengua Universal; CD 19, Reserva 35, Esfuerzo hasta 2.
+Uso de Axiomas. Conoce cinco Axiomas del Catálogo de hasta Nivel 7: Sanación Mayor, Círculo Sagrado, Lengua Universal, Restauración y Renacer de la Carne; CD 19 (20 los de Divinidad, por su Símbolo), Reserva 35, Esfuerzo hasta 2.
 El Mensaje. Mientras no haya entregado su mensaje, no ataca primero ni abandona la escena: se defiende, cura y espera. Quien lo escucha entero, sin interrumpirlo, tiene Ventaja en su siguiente tirada relacionada con él.
 Nombre Verdadero. Quien pronuncia el nombre con que fue creado le hace una pregunta que debe responder con la verdad.
 Aversión. No puede herir a quien le ofrece hospitalidad sincera bajo su techo.
+Presencia Consagrada. Aura de 30 pies: sus aliados tienen +1 a las Salvaciones, y los no-muertos y los infernales atacan con Desventaja.
+Escudo Vivo. 1 PA: un aliado adyacente gana +2 a la Guardia y +2 de Armadura hasta su siguiente turno.
+Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies, y de dónde viene.
 Encuentro. Cuenta como NA 8 al calcular el encuentro: 7, más 1 por sus Axiomas.
 Contexto táctico. No viene a pelear: viene a avisar. Si el grupo lo ataca antes de escucharlo, se defiende y cura a quien proteja, pero el mensaje sigue sin entregarse.
 #Heading3 Vampiro Señorial (NA 8)
@@ -303,9 +353,10 @@ Curación Rápida. Recupera 8 PV al inicio de su turno mientras le quede al meno
 Trepadora. Trepa a su velocidad por muros y techos.
 Aversión (especie). No cruza un umbral sin ser invitado ni el agua corriente; los símbolos sagrados presentados con fe lo frenan. Bajo la luz del sol directa recibe 3d6 de Radiante al inicio de su turno y no se cura.
 Vulnerabilidad. Recibe ×1,5 de daño Radiante.
+Oscuridad Viva. Aura de 30 pies: la luz no mágica baja a penumbra.
+Paso de Sombra. 1 PA: en penumbra u oscuridad pasa de una sombra a otra hasta 60 pies.
 Equipo. Anillo de Sangre Antigua (Raro): +1 a la Guardia (ya incluido: Guardia 17) y +1d6 Necrótico a su mordisco. Si cae, es botín.
 Protección. Un símbolo sagrado presentado con fe, o un Axioma de protección mental: Ventaja contra su Voz y su Mirada, y quien falla con Ventaja queda solo Encantado. De día, en su ataúd, está indefenso.
-Encuentro. Pasa en 3 su presupuesto de Potencial: cuenta como NA 9 al calcular el encuentro.
 Señal. Una familia noble que solo recibe de noche; sirvientes pálidos que no comen.
 Contexto táctico. Nunca pelea solo y nunca pelea donde no quiere. Encanta a quien más daño hace, se cura con quien más cerca está y se retira por el techo cuando pierde la ventaja.
 #Heading3 Hidra (NA 8)
@@ -316,6 +367,8 @@ Aguijón Venenoso (especie). Sus mordiscos: al impactar, Salvación CON CD 22 o 
 Varias Cabezas (especie, definitoria). +1 PA por turno (ya incluido): un mordisco más, de 3d6+6. Cada Crítico o golpe de 40 o más le arranca una cabeza y le quita ese PA hasta que crezca otra; si no recibe Fuego esa ronda, al final de su turno le crecen dos.
 Anfibia. Nada a su velocidad y respira bajo el agua.
 Ataque Barrido. 3 PA: una tirada contra cada criatura a su alcance; daño base a cada impactada.
+Olor de la Sangre. Percibe a las criaturas heridas a 120 pies.
+Sacudirse. Al inicio de su turno se sacude el estado más reciente: siempre hay una cabeza despierta.
 Protección. Fuego tras cada cabeza cortada. Pelear de dos en dos: uno corta, otro quema.
 Encuentro. Su Ataque Barrido le suma 2 y su tamaño, 1: cuenta como NA 11 al calcular el encuentro.
 Señal. Un lago donde ya no beben los animales; dientes del tamaño de un puñal en la orilla.
@@ -330,8 +383,11 @@ Cuerpo Ígneo (especie, definitoria). Quien lo toque o golpee cuerpo a cuerpo re
 Presencia Consagrada. Radio de 30 pies: sus aliados +1 a las Salvaciones; los no-muertos y los infernales atacan con Desventaja.
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
 Palabra Atada. No puede mentir ni romper un juramento; si se le hace jurar, lo cumple.
+Uso de Axiomas. Conoce cinco Axiomas de Divinidad de hasta Nivel 9: Llama del Juicio, Muro de Espadas, Palabra Sagrada, Expulsar el Mal y Misión Sagrada; CD 23 (24 con su Símbolo), Reserva 45, Esfuerzo hasta 2.
+Represalia. Reacción, una vez por ronda: ataca a quien le falle cuerpo a cuerpo. 1 PA: un aliado adyacente gana +2 a la Guardia y +2 de Armadura hasta su siguiente turno.
 Equipo. Espada de la Sentencia (Muy Raro): +2 al ataque (ya incluido: Ataque +13) y +1d8 Radiante. Quien la empuñe no puede mentir.
 Protección. Saber qué juró y hacérselo cumplir. Resistencia al Fuego contra su Cuerpo Ígneo.
+Encuentro. Cuenta como NA 10 al calcular el encuentro: 9, más 1 por sus Axiomas.
 Señal. Ceniza que cae de un cielo despejado; cánticos en una lengua que todos entienden.
 Contexto táctico. Viene a cumplir una sentencia, no a pelear. Se le puede vencer, pero también se le puede hacer jurar: el grupo que entiende qué juró antes de llegar tiene una salida que no pasa por la espada.
 #Heading3 Liche (NA 10)
@@ -339,18 +395,22 @@ No-muerto · Mediano · Represor · Jefe · PV 360 · Guardia 17 · Armadura 5 �
 FUE −2 · DES +2 · CON +2 · INT +5 · SAB +5 · CAR +2 · Salvaciones fuertes: INT +10, SAB +10
 (Vigor Inagotable; Inmune a Envenenado y Aterrado.) Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).
 Pavor (especie). Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 25 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
-Invocar Aliados (racial mayor). 3 PA · 1/combate: al final de su turno se levantan 1d4 no-muertos de NA 5, que actúan justo después de él. Se anuncia una ronda antes.
 Toque Paralizante (especie, definitoria). Su toque obliga además a una Salvación CON CD 25 o queda Paralizado (Ud4).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla igualmente.
-Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 5 (Erudición): Rayo Rebotante, Cono de Escarcha, Muro de Fuerza, Parálisis, Alzar Muertos y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).
-Contraaxioma. Reacción · Ud6: anula un Axioma de Nivel 5 o menos usado a 60 pies.
+Uso de Axiomas (especie). Conoce nueve Axiomas de hasta Nivel 9: Parálisis en Masa, Círculo de Muerte, Dedo de la Muerte, Sifón de Vida, Desintegración, Mente Rota, Alzar Muertos, Rayo de Sombra y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).
 Filacteria (especie). Mientras no se destruya su filacteria, vuelve a formarse junto a ella en 1d4 días. Encontrarla y destruirla es la verdadera aventura.
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Nombre Verdadero. Pronunciar su nombre de vivo (2 PA) lo deja Aturdido (Ud4), una vez por combate.
 Vulnerabilidad. Recibe ×1,5 de daño Radiante.
+Oscuridad Viva. Aura de 30 pies: la luz no mágica baja a penumbra.
+Drenar Mente. 2 PA · Ud6: le arranca la mente a una criatura a 30 pies, 3d6 Psíquico y 1d6 de Ingenio.
+Visión Verdadera. Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies.
+Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies.
+Guarida. En su cripta elige una Acción de Guarida al final de cada ronda.
+Trampas de la Guarida. La cripta tiene 1d4 trampas de NA 10.
 Equipo de jefe. Báculo de la Filacteria (Muy Raro): +2 a su CD (ya incluido: CD 25) y +1d8 Necrótico a su toque. Si cae, el báculo es botín.
 Protección. Destruir la filacteria antes. un Talento o rasgo que proteja la voluntad o un Axioma contra la muerte: Ventaja contra su Toque Paralizante y su Pavor.
-Encuentro. Pasa en 2 su presupuesto de Potencial: cuenta como NA 11; como jefe, 15, y por sus Axiomas, 16.
+Encuentro. Cuenta como NA 15 al calcular el encuentro: 14 como jefe y 15 por sus Axiomas.
 Señal. Una biblioteca prohibida saqueada; un pueblo que dejó de envejecer.
 Contexto táctico. Matarlo no es vencerlo. La pelea contra el liche es un paso del camino: el grupo que no sabe dónde está la filacteria solo consigue unos días.
 #Heading3 Dragón Rojo Adulto (NA 10)
@@ -358,16 +418,21 @@ Dragón · Colosal · Arrollador · Jefe · PV 510 · Guardia 14 · Armadura 7 �
 FUE +8 · DES −2 · CON +7 · INT +5 · SAB +2 · CAR +2 · Salvaciones fuertes: FUE +13, CON +12, INT +10
 (Visión en la Oscuridad, Telepatía; Inmune a Fuego; INT Fuerte.) Jefe: PV ×2. Ataque Masivo: derriba al impactar, una vez por ronda.
 Pavor (especie). Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 26 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
-Uso de Axiomas (especie). Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Llamas, Susurro Mental y Traslación; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).
+Uso de Axiomas (especie). Conoce once Axiomas de Erudición de hasta Nivel 9: Lluvia de Meteoros, Nube de Ceniza Ardiente, Desintegración, Pirofusión, Telequinesis, Muro de Llamas, Polimorfia, Horror, Traslación, Orbe Ígneo y Susurro Mental; CD 26 (27 con Evocación), Reserva 50, Esfuerzo hasta 3 (jefe).
 Cuerpo Ígneo (racial mayor). Quien lo toque o lo golpee cuerpo a cuerpo recibe 3d6 de Fuego. Los objetos inflamables a su alcance prenden.
 Aliento (especie, definitoria). 3 PA · Ud6: cono de 60 pies, Salvación DES CD 26, 9d6 de Fuego; la mitad si la supera. No lo repite en su turno siguiente.
 Vuelo. Vuela a 80 pies.
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Represalia. Reacción, 1/ronda: cuando falla un ataque cuerpo a cuerpo contra él, ataca a quien lo hizo.
 Aversión. No puede rechazar un trato sobre su tesoro; las armas forjadas con escamas de su madre ignoran su Resistencia.
+Clima Hostil. En 60 pies a su alrededor el humo y el calor hacen terreno difícil y reducen la visibilidad a 30 pies para todos salvo él.
+Ataque Barrido. 3 PA: barre con la cola y las alas; una sola tirada contra la Guardia de cada criatura a su alcance, 6d6 a cada una impactada.
+Lanzar. 2 PA: arroja a 20 pies a quien tenga Apresado.
+Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
+Guarida. En su guarida elige una Acción de Guarida al final de cada ronda.
 Equipo de jefe. Coraza del Tesoro (Muy Raro): gemas y monedas fundidas en las escamas del pecho; +2 de Armadura (ya incluido: Armadura 7) y +1 a la Guardia (ya incluido: Guardia 14). Arrancarlas del cadáver lleva una hora.
 Protección. Resistencia al Fuego: Ventaja contra su Aliento y la mitad de su daño. un Talento o rasgo que proteja la voluntad contra su Pavor. Nunca pelear en su guarida.
-Encuentro. Pasa en 2 su presupuesto de Potencial: cuenta como NA 11; como jefe, 15; con su Aliento, 17; por su tamaño, 18, y por sus Axiomas, 19.
+Encuentro. Cuenta como NA 18 al calcular el encuentro: 14 como jefe, 16 por su aliento, 17 por su tamaño y 18 por sus Axiomas.
 Señal. Una montaña que humea sin ser volcán; pueblos que pagan un tributo que nadie nombra.
 Contexto táctico. Aliento, vuelo y acciones entre turnos: el dragón no deja al grupo quedarse quieto ni juntarse. Nadie debería pelear contra él sin haber pensado antes cómo bajarlo del cielo. Es más listo que el grupo: negocia, miente y usa sus Axiomas para que nadie llegue entero a su guarida.
 #Heading3 Arconte (NA 11)
@@ -377,9 +442,12 @@ FUE +6 · DES +2 · CON +2 · INT +2 · SAB +2 · CAR +5 · Salvaciones fuertes:
 Nunca Desprevenida. Dentro de su tierra siente quién cruza sus fronteras y no puede ser sorprendido. Fuera de ella pierde esto y su Prohibición.
 Vuelo. Vuela a 60 pies.
 Prohibición (especie, definitoria). 2 PA · Ud6: declara una acción prohibida —atacar, mentir, huir o usar Axiomas de una escuela— en 60 pies, hasta el final de su próximo turno. Quien la haga recibe 4d6 Radiante (Salvación CAR CD 24 mitad). La anuncia en voz alta: siempre se sabe qué está prohibido.
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Sagrada, Expulsar el Mal y Muro de Espadas; CD 24, Reserva 55, Esfuerzo hasta 2.
+Uso de Axiomas. Conoce seis Axiomas de Divinidad de hasta Nivel 9: Misión Sagrada, Expulsar el Mal, Muro de Espadas, Llama del Juicio, Sello Sagrado y Palabra Sagrada; CD 24 (25 con su Símbolo), Reserva 55, Esfuerzo hasta 2.
 Nombre Verdadero. Pronunciar su nombre verdadero (2 PA) lo deja Aturdido (Ud4), una vez por combate.
 Aversión. No puede dañar a quien esté bajo su protección legítima —un ciudadano de su tierra, un huésped con salvoconducto—, aunque luche contra él.
+Visión Verdadera. Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies.
+Represalia. Reacción, una vez por ronda: ataca a quien le falle cuerpo a cuerpo.
+Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
 Encuentro. Cuenta como NA 14 al calcular el encuentro: 11, 13 por su Prohibición y 14 por sus Axiomas.
 Contexto táctico. Pelear en su tierra es pelear con sus leyes: cada Prohibición cambia lo que el grupo puede hacer esa ronda. Sacarlo de su jurisdicción, o ponerse bajo su protección, desarma la mitad de su poder.
 #Heading3 Titán Mecánico (NA 13)
@@ -392,14 +460,20 @@ Turno Doble. Tira dos veces la Iniciativa y reparte sus PA entre ambos turnos.
 Pisotón. 2 PA · Ud6: cada criatura a 10 pies, Salvación FUE CD 29 o Derribada.
 Escudo de Energía. Absorbe los primeros 39 puntos de daño de cada combate.
 Arma Montada. 2 PA: ataque a distancia hasta 120 pies con el daño base.
-Fases. Por debajo de la mitad de sus PV, el blindaje cae (+1 PA, −2 de Armadura) y se abre su núcleo (Cap. 5).
 Autodestrucción. Al llegar a 0 PV, explota al final de la ronda siguiente en 20 pies; desactivarlo: Tecnología CD 29.
 Vulnerabilidad. Recibe ×1,5 de daño de Rayo.
+Drones. 2 PA · Ud6: suelta dos drones de NA 0.
+Pulso Electromagnético. 3 PA · Ud4: pulso en 30 pies; el equipo tecnológico se apaga Ud4 rondas, y las máquinas hacen Salvación CON CD 29 o quedan Aturdidas.
+Adaptación. Reacción · Ud6: tras recibir daño de un tipo gana Resistencia a ese tipo hasta el final del combate.
+Autorreparación. Recupera 13 PV al inicio de su turno, salvo si recibió Rayo.
+Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
+Gigantismo. Ventaja al apresar y al empujar a los más pequeños, y atraviesa su espacio.
+Clima Hostil. En 60 pies a su alrededor, el vapor y las chispas hacen terreno difícil y reducen la visibilidad a 30 pies, salvo para él.
 Equipo de jefe. Núcleo del Primer Titán (Legendario): +3 de Armadura (ya incluido: Armadura 10). Único: la primera vez que baja de la mitad de sus PV, su Escudo de Energía se recarga entero. Si cae, el núcleo sigue latiendo.
 Protección. Subir hasta el núcleo; Rayo; dispersarse contra su Tormenta.
 Encuentro. Como jefe cuenta como NA 17; con su Tormenta, 19, y por su tamaño, 20.
 Señal. El suelo tiembla a intervalos regulares; una ciudad entera evacuada sin explicación.
-Contexto táctico. No se puede vencer desde fuera. El grupo tiene que subir, encontrar el núcleo que la fase deja al descubierto y salir antes de que la autodestrucción los alcance.
+Contexto táctico. No se puede vencer desde fuera. El grupo tiene que subir por su cuerpo hasta el núcleo, o esperar a que la Sobrecarga lo deje a la vista, y salir antes de que la autodestrucción lo alcance.
 #Heading3 Seraph (NA 15)
 Extraplanar · Enorme · Represor · Jefe · PV 600 · Guardia 19 · Armadura 7 · Velocidad 30 pies, vuelo 120 pies · Iniciativa +2 · Ataque +12 · Daño 5d6+10 y 4d6+10 Radiante y Fuego (llama) · PA 6 · CD 29 · Moral 25
 FUE +5 · DES +2 · CON +4 · INT +3 · SAB +7 · CAR +7 · Salvaciones fuertes: SAB +14, CAR +14
@@ -408,10 +482,16 @@ Seis Alas (racial mayor). Quien intente mirarle la cara hace Salvación CON CD 2
 Vuelo. Vuela a 120 pies.
 Fuego que Purifica (especie, definitoria). Radio de 30 pies: al inicio de su turno, cada enemigo dentro recibe 3d6 Radiante y Fuego; los no-muertos y los infernales, el doble.
 La Brasa. 3 PA · 1/combate: toca los labios de una criatura. Si es mortal, Salvación CAR CD 29; si falla, terminan sus maldiciones, posesiones y estados de Encantado, y durante un día no puede mentir. Si es un no-muerto o un infernal, recibe 10d6 Radiante, sin Salvación.
-Uso de Axiomas. Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Llama del Juicio; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).
+Uso de Axiomas. Conoce catorce Axiomas de Divinidad de hasta Nivel 9: Palabra Sagrada, Aura Sagrada, Llama del Juicio, Tormenta de la Ira, Intervención Divina, Suelo Sagrado, Sello Sagrado, Muro de Espadas, Plegaria Imparable, Exorcismo, Golpe Flamígero, Curación, Resurrección y Vínculo Vital; CD 29 (30 con su Símbolo), Reserva 75, Esfuerzo hasta 4 (jefe).
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla igualmente.
 Victoria Alternativa. Vino a quemar algo —un pacto, un nombre, una mentira, un objeto—. Si el grupo se lo entrega o lo destruye ante él, el combate termina y se retira.
+Visión Verdadera. Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies.
+Nunca Desprevenida. Nunca está Desprevenido.
+Pavor. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 29 o queda Aterrada mientras siga dentro.
+Presencia Consagrada. En esa misma aura sus aliados tienen +1 a las Salvaciones, y los no-muertos y los infernales atacan con Desventaja.
+Reflejar Axiomas. Reacción · Ud6: devuelve contra quien lo usó un Axioma con tirada de ataque que le falle.
+Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Encuentro. Cuenta como NA 23 al calcular el encuentro: 15, 19 como jefe, 21 por su aura, 22 por su tamaño y 23 por sus Axiomas.
 Contexto táctico. Ningún grupo de Nivel 10 puede vencerlo en combate: es una amenaza del Horizonte de Leyenda, o una escena que se resuelve descubriendo qué vino a quemar.
 #Heading2 Hordas y enjambres
@@ -424,6 +504,10 @@ Olor de la Sangre (especie). Perciben a las criaturas heridas a 120 pies, aunque
 Trepadora. Trepan a su velocidad por muros y techos.
 Sangre Ácida (especie, definitoria). Quien les hace daño Cortante o Perforante cuerpo a cuerpo recibe 1d6 de Ácido.
 Horda: un solo turno; el doble de daño de los efectos de área; a mitad de vida se divide en dos hordas de NA 5, con la mitad de los PV y de los dados que le queden; su daño baja un dado por cada cuarto de PV perdido.
+Emboscadora Nata. En la primera ronda, sus ataques contra criaturas Desprevenidas suman el daño base otra vez.
+Rodear. Se cuelan entre el grupo sin provocar Ataques de Oportunidad.
+Aguijón Venenoso. Su cola envenena: Salvación CON CD 19 o Envenenado (Ud8).
+Arrastrar. Arrastran a quien tienen Apresado a toda su velocidad, hacia el nido.
 Protección. Armas a distancia o armas que no importe perder, por su Sangre Ácida. Matar a la reina.
 Señal. Conductos de ventilación con marcas de ácido; los sensores de movimiento marcan una sola señal muy grande.
 Contexto táctico. Parece un enemigo y son ocho. Llegan por el techo, rodean y se separan en dos cuando se les hiere. Matar a la reina es la única forma de que dejen de coordinarse.
@@ -434,6 +518,8 @@ FUE −2 · DES +1 · CON +2 · INT +3 · SAB +0 · CAR +0 · Salvaciones fuerte
 (Vigor Inagotable, Sistemas Redundantes; Enjambre: ocupa el espacio de otras criaturas, Resistencia a ataques contra un solo objetivo, doble daño de área.)
 Autorreparación (especie). Recupera 3 PV al inicio de su turno, salvo si recibió daño de Rayo desde su turno anterior.
 Ácido Corrosivo (especie, definitoria). Su ataque añade 1d6 de Ácido y aplica Desgarro (Ud6): se comen la armadura.
+Adaptación. Reacción · Ud6: tras recibir daño de un tipo ganan Resistencia a ese tipo hasta el final del combate: el segundo pulso ya no hace lo mismo.
+Excavadora. Excavan metal y piedra a la mitad de su velocidad, y quien no los esperaba está Desprevenido cuando emergen.
 Protección. Rayo o cualquier área. Una puerta estanca lo frena.
 Señal. Un brillo metálico en el aire; puertas de acero con agujeros como encaje.
 Contexto táctico. No se le puede cortar ni golpear con eficacia. El grupo necesita un área —fuego, un pulso, una descarga— o una puerta que el enjambre no pueda atravesar a tiempo.

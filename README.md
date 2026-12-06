@@ -1,8 +1,34 @@
-# S&S Director — v1.4
+# S&S Director — v1.5
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.5 — Manuales del 06-12-2026
+
+`CACHE_VERSION` es `ss-director-v33` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r23`.
+
+- **Potencial = NA + 3** (antes, de 2 a 8 según la tabla); el de un jefe, el
+  doble (antes, +2). Las criaturas tienen más piezas: varias que antes se
+  pasaban (Tejedora, Ghoul, Vampiro, Liche, Dragón) ya caben y su NA de
+  encuentro baja como dice el Manual.
+- **Plan de combate**: desde NA 5, toda criatura que no sea esbirro lleva su
+  estrategia (objetivo, apertura, si va ganando, si va perdiendo, última
+  carta). Va en Notas → Señal y contexto, con un dado de «Giros de
+  estrategia»; el asistente lo pide en su último paso y la revisión final lo
+  comprueba. Sustituye a las Fases del jefe (lo escrito en Fases pasa al plan
+  al abrir la amenaza); el Rasgo Fases queda para las Anomalías.
+- **Uso de Axiomas**: Axiomas de hasta el Nivel de su NA (antes, la mitad), y
+  uno más por cada punto extra de Potencial. Contraaxioma, también hasta su NA.
+- **Jefes y PNJ importantes** tienen Talentos y PD como un personaje de su NA,
+  sin gastar Potencial. En el bestiario van como una pieza «Talentos», tal
+  como los escribe el Manual.
+- **Bestiario**: las 31 criaturas del Manual traen sus Rasgos nuevos (el
+  señuelo del kobold, el barrido del ogro, la carga del troll, los nueve
+  Axiomas del liche…), su Plan de combate desde NA 5 y sus Talentos. Las
+  piezas se añadieron a `herramientas/bestiario_piezas.txt` con los Rasgos de
+  la Biblioteca que hacen cuadrar su línea «Encuentro».
 
 ## Novedades v1.4.10 — Manuales del 02-12-2026
 

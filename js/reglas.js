@@ -29,7 +29,7 @@ const DEFAULT_DB = {
    "ajuste": 1,
    "a": 0,
    "pa": 3,
-   "peso": 2,
+   "peso": 4,
    "etiqueta": "Novato"
   },
   "2": {
@@ -42,7 +42,7 @@ const DEFAULT_DB = {
    "ajuste": 3,
    "a": 1,
    "pa": 3,
-   "peso": 2
+   "peso": 5
   },
   "3": {
    "name": "NA 3",
@@ -54,7 +54,7 @@ const DEFAULT_DB = {
    "ajuste": -2,
    "a": 1,
    "pa": 3,
-   "peso": 3,
+   "peso": 6,
    "etiqueta": "Veterano"
   },
   "4": {
@@ -67,7 +67,7 @@ const DEFAULT_DB = {
    "ajuste": 0,
    "a": 2,
    "pa": 3,
-   "peso": 3
+   "peso": 7
   },
   "5": {
    "name": "NA 5",
@@ -79,7 +79,7 @@ const DEFAULT_DB = {
    "ajuste": 0,
    "a": 2,
    "pa": 3,
-   "peso": 4
+   "peso": 8
   },
   "6": {
    "name": "NA 6",
@@ -91,7 +91,7 @@ const DEFAULT_DB = {
    "ajuste": -3,
    "a": 3,
    "pa": 3,
-   "peso": 4
+   "peso": 9
   },
   "7": {
    "name": "NA 7",
@@ -103,7 +103,7 @@ const DEFAULT_DB = {
    "ajuste": -1,
    "a": 3,
    "pa": 4,
-   "peso": 5
+   "peso": 10
   },
   "8": {
    "name": "NA 8",
@@ -115,7 +115,7 @@ const DEFAULT_DB = {
    "ajuste": 0,
    "a": 4,
    "pa": 4,
-   "peso": 5
+   "peso": 11
   },
   "9": {
    "name": "NA 9",
@@ -127,7 +127,7 @@ const DEFAULT_DB = {
    "ajuste": -2,
    "a": 4,
    "pa": 4,
-   "peso": 6
+   "peso": 12
   },
   "10": {
    "name": "NA 10",
@@ -139,7 +139,7 @@ const DEFAULT_DB = {
    "ajuste": 0,
    "a": 5,
    "pa": 4,
-   "peso": 6,
+   "peso": 13,
    "etiqueta": "Élite"
   },
   "11": {
@@ -152,7 +152,7 @@ const DEFAULT_DB = {
    "ajuste": 2,
    "a": 5,
    "pa": 5,
-   "peso": 7
+   "peso": 14
   },
   "12": {
    "name": "NA 12",
@@ -164,7 +164,7 @@ const DEFAULT_DB = {
    "ajuste": 0,
    "a": 6,
    "pa": 5,
-   "peso": 7,
+   "peso": 15,
    "etiqueta": "Legendario"
   },
   "13": {
@@ -177,7 +177,7 @@ const DEFAULT_DB = {
    "ajuste": 3,
    "a": 6,
    "pa": 5,
-   "peso": 8
+   "peso": 16
   },
   "14": {
    "name": "NA 14",
@@ -189,7 +189,7 @@ const DEFAULT_DB = {
    "ajuste": 7,
    "a": 7,
    "pa": 5,
-   "peso": 8
+   "peso": 17
   },
   "15": {
    "name": "NA 15",
@@ -201,7 +201,7 @@ const DEFAULT_DB = {
    "ajuste": 5,
    "a": 7,
    "pa": 6,
-   "peso": 8
+   "peso": 18
   }
  },
  "roles": {
@@ -1198,7 +1198,7 @@ const DEFAULT_DB = {
     "name": "Escudo Vivo",
     "tipo": "Aptitud",
     "peso": 1,
-    "txt": "Hasta su siguiente turno, un aliado adyacente gana +2 a la Guardia y +2 de Armadura.",
+    "txt": "Un aliado adyacente gana +2 a la Guardia y +2 de Armadura hasta el siguiente turno de la criatura.",
     "coste": "1 PA"
    },
    {
@@ -1527,7 +1527,7 @@ const DEFAULT_DB = {
     "name": "Dominar",
     "tipo": "Aptitud",
     "peso": 3,
-    "txt": "Una criatura Encantada por ella: Salvación SAB contra la CD o, en su siguiente turno, actúa como la criatura decida (nunca contra sí misma). Repite la Salvación al final de cada turno.",
+    "txt": "Una criatura Encantada por ella: Salvación SAB contra la CD o, en su siguiente turno, actúa como la criatura decida (nunca contra sí misma). La víctima repite la Salvación al final de cada uno de sus turnos.",
     "coste": "3 PA",
     "frec": "Ud4"
    },
@@ -1789,7 +1789,7 @@ const DEFAULT_DB = {
     "name": "Uso de Axiomas",
     "tipo": "Rasgo",
     "peso": 2,
-    "txt": "Conoce hasta tres Axiomas del Catálogo de un Nivel no superior a la mitad de su NA (redondeando hacia arriba, máximo 9). Usa su CD y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno: +4 al daño, +2 a la CD (solo una vez por Axioma), +1 objetivo o la opción de la línea «Con Esfuerzo:» de su entrada. Su Límite de Esfuerzo depende de su NA: 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe suma 1. Sus ataques y Aptitudes no admiten Esfuerzo, y el Esfuerzo no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
+    "txt": "Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más. Usa su CD y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno: +4 al daño, +2 a la CD (solo una vez por Axioma), +1 objetivo o la opción de la línea «Con Esfuerzo:» de su entrada. Su Límite de Esfuerzo depende de su NA: 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe suma 1. Sus ataques y Aptitudes no admiten Esfuerzo, y el Esfuerzo no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
     "pide": "Axiomas que conoce (hasta tres)"
    },
    {
@@ -1805,7 +1805,7 @@ const DEFAULT_DB = {
     "name": "Contraaxioma",
     "tipo": "Reacción",
     "peso": 2,
-    "txt": "Anula un Axioma de Nivel no superior a la mitad de su NA que se use a 60 pies.",
+    "txt": "Anula un Axioma de Nivel no superior a su NA que se use a 60 pies.",
     "frec": "Ud6"
    },
    {
@@ -1823,7 +1823,7 @@ const DEFAULT_DB = {
     "name": "Toque Necrótico",
     "tipo": "Modificador",
     "peso": 1,
-    "txt": "Su daño pasa a ser Necrótico, y el objetivo no recupera PV hasta el final de su siguiente turno."
+    "txt": "Su daño pasa a ser Necrótico, y el objetivo no recupera PV hasta el final de su propio turno siguiente."
    },
    {
     "id": "invocar_aliados",
@@ -2219,7 +2219,7 @@ const DEFAULT_DB = {
     "name": "Fases",
     "tipo": "Rasgo",
     "peso": 2,
-    "txt": "Al bajar de la mitad de sus PV cambia: termina sus estados, gana una Aptitud nueva y el campo de batalla se transforma (tabla de Fases, Cap. 5)."
+    "txt": "Solo para Anomalías (Cap. 8). Al bajar de la mitad de sus PV cambia: termina sus estados, gana una Aptitud nueva y el campo de batalla se transforma. Las demás criaturas cambian de plan, no de fase (Cap. 5)."
    },
    {
     "id": "voz_de_mando",
@@ -2796,6 +2796,14 @@ const DEFAULT_DB = {
     {
      "id": "fotosensible",
      "txt": "En luz brillante, Desventaja en ataques y Percepción."
+    },
+    {
+     "id": "senuelo",
+     "txt": "2 PA · Ud6: deja un muñeco de paja con un cascabel; el primer ataque que lo impactaría golpea al muñeco y lo deshace."
+    },
+    {
+     "id": "huida_en_humo",
+     "txt": "Reacción · Ud4: al recibir daño revienta una bolsa de hollín: oscuridad en 10 pies a su alrededor, y se aleja 15 pies sin provocar Ataques de Oportunidad."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -2866,6 +2874,14 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño de Rayo.",
      "nota": "Rayo"
+    },
+    {
+     "id": "tiro_apuntado",
+     "txt": "1 PA: su siguiente láser de este turno ignora la cobertura parcial y 2 puntos de Armadura."
+    },
+    {
+     "id": "autodestruccion",
+     "txt": "Al llegar a 0 PV, su célula estalla al final de la ronda siguiente: radio de 20 pies, Salvación DES CD 12, 4d6 de Energía, la mitad si la supera. Desactivarla pide Tecnología CD 12 (2 PA)."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -2938,6 +2954,10 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño de Frío.",
      "nota": "Frío"
+    },
+    {
+     "id": "cuerpo_divisible",
+     "txt": "Si un solo golpe Cortante le inflige 10 o más y le quedan al menos 10 PV, se divide en dos cienos con la mitad de los PV que le queden cada uno. Las hachas lo multiplican; el frío y el fuego, no."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -2985,6 +3005,18 @@ const DEFAULT_DB = {
    "rol": "guardian",
    "estructura": "normal",
    "rasgos": [
+    {
+     "id": "escudo_vivo",
+     "txt": "1 PA: hasta su siguiente turno, un aliado adyacente gana +2 a la Guardia y +2 de Armadura."
+    },
+    {
+     "id": "represalia",
+     "txt": "Reacción, una vez por ronda: cuando un ataque cuerpo a cuerpo le falla, devuelve el golpe."
+    },
+    {
+     "id": "dura_de_matar",
+     "txt": "La primera vez en cada combate que llega a 0 PV, queda en 1 PV."
+    },
     {
      "id": "venganza_del_grupo",
      "txt": "Cuando cae un compañero de su compañía, gana +2 al daño hasta el final del combate.",
@@ -3092,7 +3124,6 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Primer Golpe: su primer impacto contra una criatura Desprevenida suma el daño base otra vez.",
    "proteccion": "Un antídoto bebido antes, o un Axioma que cure venenos, da Ventaja contra la parálisis. Una antorcha encendida en la mano da Ventaja contra la Telaraña y quema los hilos que toca; con luz brillante, la Tejedora pelea con Desventaja.",
-   "encuentroTxt": "Pasa en 3 su presupuesto de Potencial: cuenta como NA 4 al calcular el encuentro.",
    "senal": "Hilos pegajosos a la altura de la cabeza · ratas envueltas como regalos · ningún eco en la galería.",
    "contexto": "No pelea: atrapa con la tela al último de la fila, lo muerde hasta paralizarlo y se lo lleva. El grupo decide entre perseguirla hacia su terreno o dejar atrás a un compañero.",
    "impreso": {
@@ -3113,7 +3144,7 @@ const DEFAULT_DB = {
      "SAB": 0,
      "CAR": -2
     },
-    "enc": 4
+    "enc": 3
    },
    "idea": "«En esta galería no hay eco. Lo que suena, lo oye ella.»",
    "botin": "Lo que llevaban sus presas; su seda vale 50 cr la vara",
@@ -3155,6 +3186,14 @@ const DEFAULT_DB = {
     {
      "id": "aversion",
      "txt": "No cruza una línea de sal consagrada; las armas bendecidas hacen Crítico contra él con 19–20."
+    },
+    {
+     "id": "salto_depredador",
+     "txt": "1 PA: salta hasta su velocidad sin provocar Ataques de Oportunidad; si cae junto a un objetivo, su siguiente ataque tiene Ventaja."
+    },
+    {
+     "id": "rodear",
+     "txt": "Sus compañeros de jauría no provocan Ataques de Oportunidad al moverse entre enemigos adyacentes a él."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3243,6 +3282,10 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño Radiante.",
      "nota": "Radiante"
+    },
+    {
+     "id": "emboscadora_nata",
+     "txt": "Espera enterrado en las tumbas recientes. En la primera ronda de combate, sus ataques contra criaturas Desprevenidas suman el daño base otra vez."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3258,7 +3301,6 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Ataque Masivo: derriba al impactar, una vez por ronda.",
    "proteccion": "Agua bendita bebida antes del combate o un amuleto consagrado: Ventaja en la Salvación. Los elfos son inmunes a la parálisis.",
-   "encuentroTxt": "Sus garras pasan en 2 su presupuesto de Potencial: cuenta como NA 4 al calcular el encuentro.",
    "senal": "Tumbas abiertas desde dentro · huesos partidos a lo largo · tierra removida en el cementerio, sin pala.",
    "contexto": "Derriba y se ceba. Un personaje en el suelo junto a un ghoul pierde un turno levantándose y sufre dos ataques con Ventaja; el grupo tiene que decidir quién se queda a su lado.",
    "impreso": {
@@ -3279,7 +3321,7 @@ const DEFAULT_DB = {
      "SAB": 0,
      "CAR": -2
     },
-    "enc": 4
+    "enc": 3
    },
    "idea": "«Tiene paciencia. Todo el mundo acaba bajo tierra.»",
    "botin": "Ajuares funerarios: 3d6 × 10 cr en anillos y monedas de difunto",
@@ -3316,6 +3358,10 @@ const DEFAULT_DB = {
     {
      "id": "ligada_al_lugar",
      "txt": "No se aleja más de 300 pies de la ciénaga donde murió."
+    },
+    {
+     "id": "desplazamiento",
+     "txt": "1 PA · Ud6: se apaga y vuelve a encenderse hasta a 30 pies, en un punto que vea. Nunca está donde apuntó la flecha."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3386,6 +3432,10 @@ const DEFAULT_DB = {
     {
      "id": "cobarde",
      "txt": "Moral 9; la tira en cuanto pierde un cuarto de sus PV."
+    },
+    {
+     "id": "arrastrar",
+     "txt": "Arrastra a quien tiene Apresado a toda su velocidad, también volando, sin provocar Ataques de Oportunidad. Lo suelta sobre el agua o las rocas: 1d6 por cada 10 pies de caída."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3455,6 +3505,14 @@ const DEFAULT_DB = {
      "txt": "En la primera ronda, sus ataques contra Desprevenidos suman el daño base otra vez.",
      "especie": true,
      "definitoria": true
+    },
+    {
+     "id": "constriccion",
+     "txt": "1 PA: contra quien tiene pegado, 3d6 sin tirada, y no puede hablar ni respirar hasta soltarse."
+    },
+    {
+     "id": "sacudirse",
+     "txt": "Al inicio de su turno se sacude el estado más reciente."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3529,6 +3587,14 @@ const DEFAULT_DB = {
     {
      "id": "credula",
      "txt": "Cae en cualquier finta: Engaño contra CD 12."
+    },
+    {
+     "id": "ataque_barrido",
+     "txt": "3 PA: una sola tirada contra la Guardia de cada criatura a su alcance; cada una impactada recibe 3d6."
+    },
+    {
+     "id": "pisoton",
+     "txt": "2 PA · Ud6: cada criatura a 10 pies hace Salvación FUE CD 17 o queda Derribada, y el suelo en ese radio pasa a ser terreno difícil."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3544,6 +3610,7 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Ataque Masivo: derriba al impactar, una vez por ronda.",
    "proteccion": "Un escudo plantado da Ventaja contra su Golpe Aplastante; una finta o un cebo lo sacan de la pelea un turno.",
+   "encuentroTxt": "Su barrido le suma 2: cuenta como NA 6 al calcular el encuentro.",
    "senal": "Árboles tronchados a la altura del pecho · cabras desaparecidas · huellas del tamaño de un escudo.",
    "contexto": "Pega muchísimo y piensa muy poco. El grupo que lo engaña —una finta, un señuelo, un puente que no aguanta su peso— lo vence sin recibir un solo golpe.",
    "impreso": {
@@ -3564,7 +3631,7 @@ const DEFAULT_DB = {
      "SAB": 1,
      "CAR": 1
     },
-    "enc": 4
+    "enc": 6
    },
    "idea": "«Pega como una avalancha. Piensa como una cabra.»",
    "botin": "2d6 × 10 cr en un saco, y algo que robó sin saber lo que vale",
@@ -3599,11 +3666,24 @@ const DEFAULT_DB = {
     },
     {
      "id": "pesadillas",
-     "txt": "Quien duerma a menos de una milla no descansa bien."
+     "txt": "Quien duerma a menos de una milla no descansa bien.",
+     "especie": true
     },
     {
      "id": "aversion",
      "txt": "No cruza hierro frío; las armas de hierro frío hacen Crítico con 19–20."
+    },
+    {
+     "id": "uso_de_axiomas",
+     "txt": "Conoce seis Axiomas del Catálogo de hasta Nivel 5: Polimorfia, Horror, Susurro Mental, Forma de Fiera, Mutación Menor y Lentitud; CD 16 (17 con Transmutación), Reserva 25, Esfuerzo hasta 1.",
+     "peso": 6
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Doble Vida, Mente Criminal (Grado 2), Decadencia (Grado 2), Especialista de escuela: Transmutación (Grado 2) y Lo Prohibido; le sobra 1 PD. Lo que toca, o alcanza con un Axioma, queda Marchito (2 de Reserva) y el mal salta a quien esté al lado. Al entrar en cualquier sitio cerrado sabe quién hay, quién va armado y por dónde se sale."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3618,6 +3698,7 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Represión (3 PA): Ralentizado (Salvación FUE, Ud4).",
    "proteccion": "Hierro frío encima: Ventaja contra su Maldición. Dormir en tierra consagrada aleja sus Pesadillas.",
+   "encuentroTxt": "Cuenta como NA 6 al calcular el encuentro: 5, más 1 por sus Axiomas.",
    "senal": "Muñecos de paja en las puertas · los niños sueñan con una casa sobre patas · la leche se corta en toda la aldea.",
    "contexto": "Ataca antes de que el grupo sepa que está en guerra: con pesadillas que les quitan el descanso y maldiciones que llegan con la cena. Enfrentarla es encontrarla, y encontrarla es saber quién es.",
    "impreso": {
@@ -3638,10 +3719,11 @@ const DEFAULT_DB = {
      "SAB": 3,
      "CAR": 1
     },
-    "enc": 5
+    "enc": 6
    },
    "idea": "«No la busques. Ella ya sabe dónde duermes.»",
    "botin": "Frascos, huesos y deudas: 4d6 × 10 cr y un objeto maldito",
+   "plan": "Objetivo: quien lleva hierro frío, y después quien le debe algo. Apertura: no pelea en campo abierto; recibe al grupo en su casa con otra cara y, cuando alguien se distrae, lanza Polimorfia sobre el más fuerte: un sapo no levanta una espada. Si va ganando: maldice a quien aún le planta cara y deja que el pantano haga el resto. Si va perdiendo: se convierte en cuervo y huye; vuelve semanas después, cuando el grupo duerme. Última carta: ofrece un trato que el grupo no puede rechazar del todo.",
    "notas": "Rara · Número: 1 (a veces un aquelarre de 3) · En su guarida: 70 % · Inteligencia: excepcional · Moral: 15\n\nLas brujas del pantano son feéricas viejas que se quedaron en este mundo cuando las demás se fueron, y se han vuelto amargas en el agua quieta. Viven en casas torcidas al borde de las ciénagas, llenas de frascos, raíces colgadas y muñecos de paja con pelo de verdad. Comercian: un remedio por un recuerdo, un niño sano por el próximo que nazca. Siempre cumplen la letra de un trato y nunca su espíritu. Su forma verdadera es la de una mujer muy alta, de piel verdosa y dedos largos como ramas, con los ojos del color del agua estancada.\n\nGanchos (d6):\n1 tiene un trato antiguo con la familia de uno de los personajes\n2 busca a dos hermanas para formar un aquelarre\n3 ha robado la voz de alguien y la guarda en un frasco\n4 ofrece curar a un aliado moribundo, y el precio parece barato\n5 está enferma y quiere que alguien le traiga un remedio de la ciudad\n6 su casa se mueve cada noche y nadie la encuentra dos veces"
   },
   "manticora": {
@@ -3672,6 +3754,14 @@ const DEFAULT_DB = {
      "txt": "3 PA · Ud6: radio de 15 pies a 60 pies, Salvación DES CD 16, 4d6; la mitad si la supera.",
      "especie": true,
      "definitoria": true
+    },
+    {
+     "id": "rugido_aterrador",
+     "txt": "2 PA · Ud6: se ríe desde el aire; cada criatura hostil a 30 pies hace Salvación SAB CD 16 o queda Aterrada (Ud4)."
+    },
+    {
+     "id": "marca_de_presa",
+     "txt": "0 PA: señala a una presa; hasta que caiga, sus aliados tienen +2 al ataque contra ella."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3711,6 +3801,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Se ríe cuando dispara. Nadie sabe de qué.»",
    "botin": "Restos de viajeros: 4d6 × 10 cr y equipo roto",
+   "plan": "Objetivo: el que dispara o usa Axiomas desde atrás; al del escudo lo deja para el final. Apertura: nunca baja. Abre con la andanada desde 60 pies sobre el grupo agrupado, y después se ríe. Si va ganando: marca al herido y lo remata desde el aire. Si va perdiendo: sube fuera de alcance y espera a que el grupo se separe para volver. Última carta: baja en picado sobre el más débil con la cola por delante.",
    "notas": "Infrecuente · Número: 1d2 · En su guarida: 25 % · Inteligencia: baja, pero cruel · Moral: 15\n\nLa mantícora tiene cuerpo de león, alas de murciélago, una cola cubierta de púas negras y una cara casi humana, con tres filas de dientes. Habla, aunque solo para burlarse, y disfruta del miedo tanto como de la carne. Anida en riscos sobre los caminos de montaña y caza a los viajeros desde el aire, siempre de lejos, hasta que uno se queda solo. Sus púas vuelven a crecer en una noche; las caídas se venden en los mercados como agujas de veneno.\n\nGanchos (d6):\n1 caza en el único paso de montaña hacia donde va el grupo\n2 una caravana entera está atrapada bajo su risco\n3 un señor ofrece una fortuna por una mantícora viva\n4 está vieja y le quedan pocas púas: negocia\n5 tiene una cría en el nido y no se aleja de él\n6 alguien la ha marcado con un hierro: tuvo dueño"
   },
   "basilisco": {
@@ -3739,6 +3830,14 @@ const DEFAULT_DB = {
     {
      "id": "piel_gruesa",
      "txt": "+2 de Armadura."
+    },
+    {
+     "id": "sentido_sismico",
+     "txt": "Percibe a toda criatura que toque el suelo a 60 pies, aunque no la vea: apartar la mirada no esconde a nadie."
+    },
+    {
+     "id": "mordisco_tenaz",
+     "txt": "Su mordisco, además, apresa: Salvación FUE o DES CD 16 o Apresado."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3777,6 +3876,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Las estatuas del jardín tenían cara de sorpresa.»",
    "botin": "Lo que llevaban las estatuas: 5d6 × 10 cr en piedra y metal",
+   "plan": "Objetivo: quien lo mira de frente. Apertura: espera inmóvil entre sus estatuas y usa la mirada cuando el grupo entra en el jardín. Si va ganando: muerde y retiene al Ralentizado para que vuelva a mirarlo. Si va perdiendo: se mete entre las estatuas y sisea; no persigue a nadie. Última carta: se queda quieto y mira hasta el final, aunque eso lo mate.",
    "notas": "Rara · Número: 1 · En su guarida: 60 % · Inteligencia: media · Moral: 15\n\nEl basilisco es un lagarto de ocho patas del tamaño de un perro grande, de escamas verde oscuro y ojos amarillos y redondos como monedas. Es lento y paciente, y no necesita perseguir a nadie: su comida se queda quieta. Roe las estatuas que hace, piedra incluida, y sus guaridas son jardines de figuras rotas a medio comer. Los alquimistas pagan bien por su sangre, que en un frasco devuelve la carne a la piedra si se aplica a tiempo.\n\nGanchos (d6):\n1 una de las estatuas es alguien a quien el grupo busca\n2 un noble lo tiene encadenado en su jardín como guardia\n3 su sangre es lo único que puede salvar a un petrificado\n4 está ciego de un ojo: su mirada solo cubre un lado\n5 son una pareja con huevos a punto de abrirse\n6 un escultor vende como suyas las estatuas que hace"
   },
   "troll": {
@@ -3817,6 +3917,18 @@ const DEFAULT_DB = {
     {
      "id": "hambre",
      "txt": "Con un cadáver a la vista, Salvación SAB CD 12 o se detiene a comer."
+    },
+    {
+     "id": "carga_arrolladora",
+     "txt": "2 PA · Ud6: carga en línea recta toda su velocidad atravesando a los más pequeños; cada uno hace Salvación FUE CD 20 o recibe 2d6 y queda Derribado."
+    },
+    {
+     "id": "lanzar",
+     "txt": "2 PA: arroja a 20 pies a quien tenga Apresado, con 4d6 para él y para quien reciba el golpe."
+    },
+    {
+     "id": "sacudirse",
+     "txt": "Al inicio de su turno se sacude el estado más reciente."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3832,6 +3944,7 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Ataque Masivo: Sangrado al impactar, una vez por ronda.",
    "proteccion": "Fuego o ácido: cortan la Regeneración y lo rematan. Sin ellos, cada vez que cae vuelve a levantarse.",
+   "encuentroTxt": "Su carga le suma 2: cuenta como NA 8 al calcular el encuentro.",
    "senal": "Huesos de caballo mordidos · un hedor que se huele a una milla · una mano verde que se arrastra sola por el camino.",
    "contexto": "Se puede tumbar muchas veces y se levanta todas. La pelea contra un troll es una pelea por el fuego: quién lo lleva, cuánto queda y cómo aguantar hasta usarlo.",
    "impreso": {
@@ -3852,10 +3965,11 @@ const DEFAULT_DB = {
      "SAB": 1,
      "CAR": 1
     },
-    "enc": 6
+    "enc": 8
    },
    "idea": "«Lo matamos tres veces. A la cuarta trajimos aceite.»",
    "botin": "Lo que no se pudo comer: 5d6 × 10 cr y armaduras abolladas",
+   "plan": "Objetivo: el que sangra. Apertura: carga contra la línea y se queda en medio, donde todos puedan pegarle: quiere que lo hieran sin fuego. Si va ganando: arroja al herido contra quien lleva la antorcha. Si va perdiendo: si ve fuego, huye al agua; si no, se deja caer y se levanta. Última carta: se come sus propios miembros caídos para seguir en pie.",
    "notas": "Infrecuente · Número: 1d3 · En su guarida: 40 % · Inteligencia: baja · Moral: No la tira\n\nLos trolls son altos, flacos y verdes como el moho, con brazos que les llegan a las rodillas y una nariz larga que lo huele todo. Comen sin parar porque se están curando sin parar: la carne les vuelve a crecer en minutos, y un troll hambriento se come sus propios miembros caídos. Viven bajo puentes, en cuevas húmedas y en las ruinas de los pueblos que vaciaron. La pelea contra un troll es una pelea por el fuego: quién lo lleva, cuánto queda y cómo aguantar hasta usarlo.\n\nGanchos (d6):\n1 vive bajo el único puente del río y cobra peaje en carne\n2 el pueblo le entrega un animal al mes y quiere que el grupo lo resuelva\n3 tiene un brazo que no es suyo: se lo cosió de otro troll\n4 un mago le ha implantado una gema que corta su Regeneración\n5 guarda la tumba de un rey que lo derrotó una vez\n6 son tres hermanos que discuten quién se come a quién"
   },
   "espectro": {
@@ -3895,6 +4009,14 @@ const DEFAULT_DB = {
     {
      "id": "ligada_al_lugar",
      "txt": "No se aleja más de 300 pies de la casa donde murió."
+    },
+    {
+     "id": "oscuridad_viva",
+     "txt": "Aura de 30 pies: la luz no mágica baja a penumbra."
+    },
+    {
+     "id": "posesion",
+     "txt": "3 PA · Ud4: entra en el cuerpo de una criatura adyacente, que hace Salvación SAB CD 19 o queda bajo su control; el cuerpo recibe el daño, la víctima repite la Salvación al final de cada uno de sus turnos y el espectro sale cuando el cuerpo llega a 0 PV. Un símbolo consagrado da Ventaja contra la posesión."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -3933,6 +4055,7 @@ const DEFAULT_DB = {
    },
    "idea": "«No ha salido de esa casa. No va a dejar que salgas tú.»",
    "botin": "Lo que guardaba en vida, escondido en la casa",
+   "plan": "Objetivo: quien enciende la luz. Apertura: apaga las lámparas con su aura y sale de la pared detrás del último. Si va ganando: posee al más fuerte y lo usa contra los suyos; al espectro no le duele el cuerpo que lleva. Si va perdiendo: se retira a la habitación donde murió. Última carta: posee a quien está más cerca de la salida y la cierra.",
    "notas": "Rara · Número: 1 · En su guarida: 100 % · Inteligencia: media · Moral: 16\n\nUn espectro es alguien que murió con algo pendiente en un lugar concreto y se quedó a vigilarlo. Tiene la forma que tenía al morir, pero gris y transparente, con los bordes deshilachados como humo. Repite las costumbres de su vida: pone la mesa, enciende chimeneas que no calientan, espera en la ventana. Se puede hablar con él, y a veces se le puede liberar terminando lo que dejó a medias; pero se enfurece con quien toca lo que era suyo.\n\nGanchos (d6):\n1 espera a un hijo que se fue a la guerra y nunca volvió\n2 guarda una carta que inculpa a alguien poderoso\n3 cree que el grupo son los ladrones que lo mataron\n4 solo quiere que alguien entierre bien su cuerpo, que sigue en el sótano\n5 son dos, marido y mujer, y no se hablan\n6 la casa se va a derribar mañana y él lo sabe"
   },
   "golem_de_arcilla": {
@@ -3973,6 +4096,22 @@ const DEFAULT_DB = {
     {
      "id": "mando_unico",
      "txt": "Sin su creador a la vista, pierde 1 PA y no puede usar Aptitudes."
+    },
+    {
+     "id": "mordisco_tenaz",
+     "txt": "Su impacto también apresa: Salvación FUE o DES CD 20 o Apresado."
+    },
+    {
+     "id": "constriccion",
+     "txt": "1 PA: aprieta a quien tiene apresado, 4d6 sin tirada, y no puede hablar ni respirar hasta soltarse."
+    },
+    {
+     "id": "lanzar",
+     "txt": "2 PA: lo arroja a 20 pies, con 4d6 para él y para quien reciba el golpe."
+    },
+    {
+     "id": "endurecido",
+     "txt": "Los Críticos contra él son impactos normales."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4013,6 +4152,7 @@ const DEFAULT_DB = {
    },
    "idea": "«No odia. No teme. Obedece.»",
    "botin": "Ninguno; la tablilla de órdenes de su pecho vale 200 cr a un erudito",
+   "plan": "No piensa: obedece, y su plan es su última orden. Objetivo: quien cruce la línea que le mandaron guardar. Apertura: avanza recto, pisotea al primero y lo apresa. Si va ganando: lo arroja contra el siguiente. Si va perdiendo: no cambia; nunca huye ni se rinde. Última carta: ninguna; si su creador cae, una orden nueva bien dada lo detiene.",
    "notas": "Muy rara · Número: 1 · En su guarida: 90 % · Inteligencia: ninguna · Moral: No la tira\n\nUn gólem de arcilla es barro de río modelado con forma de hombre grande, cocido a medias y animado con una tablilla de órdenes escrita en su pecho. No tiene cara, solo dos huecos donde irían los ojos. Cumple su última orden hasta que se deshace, y la cumple al pie de la letra: un gólem al que le dijeron «que nadie entre» no impide que nadie salga. Borrar una palabra de la tablilla —que exige estar pegado a él y una tirada de Arcano CD 20— cambia la orden, y a veces la vuelve absurda.\n\nGanchos (d6):\n1 su creador murió y sigue cumpliendo una orden de hace un siglo\n2 la orden es proteger a un niño que ya es un anciano\n3 alguien ha borrado una letra y ahora ataca a quien lleve azul\n4 hay un segundo gólem a medio hacer en el taller\n5 su tablilla tiene escrito el nombre de uno de los personajes\n6 obedece a quien sepa la palabra que su creador decía al despertarlo"
   },
   "cazador_sintetico": {
@@ -4057,6 +4197,22 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño de Rayo.",
      "nota": "Rayo"
+    },
+    {
+     "id": "marca_de_presa",
+     "txt": "0 PA: marca a su objetivo; sus drones tienen +2 al ataque contra él."
+    },
+    {
+     "id": "drones",
+     "txt": "2 PA · Ud6: despliega dos drones de NA 0 (vuelo 40 pies, ataque 1d4) que actúan en su turno."
+    },
+    {
+     "id": "tiro_apuntado",
+     "txt": "1 PA: su siguiente disparo ignora la cobertura parcial y 2 puntos de Armadura."
+    },
+    {
+     "id": "huida_en_humo",
+     "txt": "Reacción · Ud4: al recibir daño suelta humo en 10 pies y se aleja 20 pies sin provocar Ataques de Oportunidad."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4096,6 +4252,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Objetivo confirmado. Tiempo estimado: once minutos.»",
    "botin": "Rifle integrado (inutilizable sin taller) y 1d3 chips de Construido",
+   "plan": "Objetivo: el nombre de la lista; todo lo demás es un obstáculo. Apertura: dispara desde el camuflaje a 120 pies antes de que nadie lo vea, con el tiro fijado. Si va ganando: no se acerca; salta a otra posición y repite. Si va perdiendo: humo y drones, y se retira; volverá cuando el objetivo esté solo. Última carta: Sobrecarga y carga directa contra el objetivo, se interponga quien se interponga.",
    "notas": "Rara · Número: 1 · Inteligencia: alta, sin voluntad propia · Moral: No la tira\n\nLos cazadores sintéticos se fabricaron para una guerra que terminó, y alguien sigue vendiendo sus servicios. Tienen forma humana, demasiado delgada y demasiado quieta, con una piel de polímero gris que cambia de color para confundirse con lo que tienen detrás. No hablan salvo para confirmar un objetivo. Llevan la lista grabada en un núcleo detrás del esternón: quien lo extraiga, con Tecnología CD 19 sobre el cazador inutilizado, sabe quién pagó y por quién.\n\nGanchos (d6):\n1 el nombre de la lista es el de uno de los personajes\n2 su objetivo es un niño que el grupo escolta\n3 está averiado y lleva tres nombres que ya están muertos\n4 alguien ofrece cambiarle la lista a cambio de un favor enorme\n5 hay otro cazador con la misma lista y compiten\n6 el que lo programó quiere detenerlo y no sabe cómo"
   },
   "wyvern": {
@@ -4132,6 +4289,22 @@ const DEFAULT_DB = {
     {
      "id": "hambre",
      "txt": "Con una presa caída a la vista, Salvación SAB CD 12 o baja a devorarla ese turno."
+    },
+    {
+     "id": "carga_arrolladora",
+     "txt": "2 PA · Ud6: cae en picado en línea recta, atravesando a los más pequeños; cada uno hace Salvación FUE CD 20 o recibe 2d6 y queda Derribado."
+    },
+    {
+     "id": "cola_barredora",
+     "txt": "Reacción, una vez por ronda: barre con la cola a quien la flanquee: 4d6, y Salvación FUE CD 20 o Derribado."
+    },
+    {
+     "id": "olor_de_la_sangre",
+     "txt": "Percibe a las criaturas heridas a 120 pies."
+    },
+    {
+     "id": "sacudirse",
+     "txt": "Al inicio de su turno se sacude el estado más reciente."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4176,7 +4349,8 @@ const DEFAULT_DB = {
     "enc": 9
    },
    "idea": "«Un dragón sin la mente de un dragón. Eso lo hace peor, no mejor.»",
-   "botin": "Ninguno: no guarda nada; en el nido, restos con 3d6 × 10 cr"
+   "botin": "Ninguno: no guarda nada; en el nido, restos con 3d6 × 10 cr",
+   "plan": "Animal. Objetivo: lo que se aleja del grupo: el explorador, la mula, el que se queda atrás. Apertura: ácido desde el aire sobre los que van juntos. Si va ganando: baja en picado sobre el que quedó en pie y lo envenena. Si va perdiendo: sube y se va; un wyvern herido no vuelve hasta curarse. Última carta: si hay una presa caída, baja a por ella aunque lo maten."
   },
   "guardian_de_raiz": {
    "nombre": "Guardián de Raíz",
@@ -4231,6 +4405,14 @@ const DEFAULT_DB = {
     {
      "id": "lenta",
      "txt": "−10 pies de velocidad; actúa siempre el último."
+    },
+    {
+     "id": "terreno_propio",
+     "txt": "En su bosque ignora el terreno difícil y conoce cada salida."
+    },
+    {
+     "id": "muro_elemental",
+     "txt": "2 PA · Ud4: levanta un muro de espinos de 30 pies durante un minuto; cruzarlo cuesta 2d6 Perforante."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4270,6 +4452,7 @@ const DEFAULT_DB = {
    },
    "idea": "«El bosque no te impide pasar. Te pide que te quedes.»",
    "botin": "Lo que guarda: un santuario, una tumba o un árbol madre",
+   "plan": "Objetivo: quien amenaza lo que guarda, nunca quien se queda quieto. Apertura: cierra el camino de vuelta con el muro de espinos y espera. Si va ganando: apresa a tres con las raíces y bebe de ellos. Si va perdiendo: se planta junto a lo que guarda y no se mueve; si llega el fuego, pide hablar. Última carta: deja que lo talen sobre la tumba, y sus raíces la sellan para siempre.",
    "notas": "Rara · Número: 1 · En su guarida: 100 % · Inteligencia: media, lenta · Moral: 17\n\nLos guardianes de raíz son árboles viejos que algo despertó para proteger un lugar: una tumba, un manantial, el árbol madre de un bosque. Tienen la forma de un tronco grueso con dos ramas como brazos y una corteza agrietada donde a veces se adivina una cara. Hablan muy despacio, en una lengua que suena a madera crujiendo, y pueden tardar una hora en decir una frase. Mientras el guardián sujeta a dos personajes, lo que protege tiene tiempo de hacer lo que el grupo vino a impedir.\n\nGanchos (d6):\n1 protege la tumba de un druida que podría volver\n2 deja pasar a quien deje una semilla plantada\n3 está enfermo: un hongo lo pudre y suplica ayuda\n4 un leñador quiere que lo talen y paga bien\n5 protege a un niño que se perdió hace cien años y no envejece\n6 hay dos guardianes y uno quiere dejar de serlo"
   },
   "elemental_de_tormenta": {
@@ -4305,6 +4488,18 @@ const DEFAULT_DB = {
      "txt": "3 PA · Ud6: hasta tres objetivos en 30 pies reciben 5d6 de Rayo (Salvación DES CD 19, la mitad); el viento convierte el radio en terreno difícil.",
      "especie": true,
      "definitoria": true
+    },
+    {
+     "id": "clima_hostil",
+     "txt": "En 60 pies a su alrededor el viento y la lluvia hacen terreno difícil y reducen la visibilidad a 30 pies para todos salvo él."
+    },
+    {
+     "id": "toque_electrico",
+     "txt": "Su descarga añade 1d6 de Rayo y tiene Ventaja contra quien lleve armadura Media o Pesada de metal."
+    },
+    {
+     "id": "estallido_al_morir",
+     "txt": "Al llegar a 0 PV estalla: radio de 10 pies, Salvación DES CD 19, 2d6 de Rayo."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4344,6 +4539,7 @@ const DEFAULT_DB = {
    },
    "idea": "«El cielo bajó a pelear, y trajo su propio clima.»",
    "botin": "Ninguno; tras la tormenta, a veces un fulgurita del tamaño de un brazo (100 cr)",
+   "plan": "Objetivo: quien lleva más metal. Apertura: llega con la tormenta por delante; nadie lo ve hasta que la visibilidad ya ha caído, y su primera tormenta cae sobre los que se agrupan. Si va ganando: salta como relámpago entre ellos y no deja que se reúnan. Si va perdiendo: sube a las nubes; vuelve si nadie clavó el hierro. Última carta: se deja caer en medio del grupo para estallar.",
    "notas": "Rara · Número: 1 · Inteligencia: alta · Moral: 17\n\nUn elemental de tormenta es una nube negra del tamaño de una casa, con forma vagamente humana y rayos que le corren por dentro como venas. Llega con el viento contrario y se va cuando se cansa, y en su camino deja tejados levantados y árboles partidos. Algunos los invocan los magos para castigar a un pueblo; otros nacen solos, en las montañas, cuando chocan dos frentes. Convierte el campo en un lugar donde nadie avanza: la decisión es cubrirse o correr hacia algo que la ancle.\n\nGanchos (d6):\n1 un mago lo tiene atado a una torre y se le escapa\n2 persigue a un barco concreto por todo el mar\n3 es la tormenta que mató a los padres de alguien del grupo\n4 está atrapado en un valle y destruye lo que hay dentro\n5 un pueblo lo venera y le ofrece metales\n6 se debilita: alguien le está robando los rayos"
   },
   "tejedor_del_vacio": {
@@ -4384,6 +4580,18 @@ const DEFAULT_DB = {
     {
      "id": "fotosensible",
      "txt": "En luz brillante, Desventaja en ataques y Percepción."
+    },
+    {
+     "id": "uso_de_axiomas",
+     "txt": "Conoce cinco Axiomas de Psiónica de hasta Nivel 7: Asesino Fantasmal, Sugestión Masiva, Sugestión Eterna, Laberinto y Parálisis Mental; CD 19, Reserva 35, Esfuerzo hasta 2.",
+     "peso": 5
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Telepatía (Grado 3), Mente Blindada (Grado 3), Contragolpe Mental (Grado 2), Mente Criminal, Especialista de escuela: Encantamiento y Amplificación Psiónica; le sobra 1 PD. Es inmune al Encantamiento, y quien intente entrar en su mente recibe 1d8 Psíquico. Cuando supera una Salvación contra Encantamiento o Lectura de Mente, quien lo intentó recibe 2d6 Psíquico y, si falla, pierde la Concentración."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4398,6 +4606,7 @@ const DEFAULT_DB = {
    ],
    "rolNota": "Represión (3 PA): Conmocionado (Salvación SAB, Ud4).",
    "proteccion": "Luz brillante, y un Talento o rasgo que proteja la voluntad o un Axioma de protección mental: Ventaja contra su Voz y su Dominar; quien falla con Ventaja queda solo Encantado.",
+   "encuentroTxt": "Cuenta como NA 8 al calcular el encuentro: 7, más 1 por sus Axiomas.",
    "senal": "Gente que repite frases que no son suyas · dibujos idénticos hechos por desconocidos · un alcalde que ya no parpadea.",
    "contexto": "Pelea con el grupo contra el grupo. Sabe lo que van a hacer y usa a uno de ellos para impedirlo. La luz y la distancia son las únicas armas que no puede volver en su contra.",
    "impreso": {
@@ -4418,10 +4627,11 @@ const DEFAULT_DB = {
      "SAB": 4,
      "CAR": 1
     },
-    "enc": 7
+    "enc": 8
    },
    "idea": "«Ya sé lo que vas a hacer. Por eso lo harás por mí.»",
    "botin": "Lo que le traen sus siervos: 6d6 × 10 cr y secretos escritos",
+   "plan": "Objetivo: quien parece mandar en el grupo, porque es quien más le conviene dominar. Apertura: no aparece; sus siervos reciben al grupo, y él lee la mente de uno y lanza Asesino Fantasmal desde otra sala. Si va ganando: domina al más fuerte y lo pone a guardar la puerta. Si va perdiendo: Laberinto sobre quien lo alcanza, y se retira por los túneles que cavaron sus siervos. Última carta: Sugestión Masiva sobre todos sus siervos a la vez, y se va mientras tanto.",
    "notas": "Muy rara · Número: 1 (con 2d4 siervos dominados) · En su guarida: 60 % · Inteligencia: genial · Moral: 17\n\nNadie sabe de dónde vienen los tejedores del vacío; ellos tampoco lo dicen. Son altos y delgados, de piel violácea y sin boca, con una cabeza alargada que palpita levemente al pensar. Se instalan bajo las ciudades y tejen una red de personas dominadas que les traen comida, noticias y otras mentes. No tienen prisa: un tejedor puede pasar años convirtiendo a un consejo entero en sus manos sin que nadie note nada salvo que todos repiten las mismas frases.\n\nGanchos (d6):\n1 domina a alguien a quien el grupo quiere\n2 busca una mente concreta: la de uno de los personajes\n3 tiene a la guardia de la ciudad bajo su red\n4 huye de otro tejedor más viejo y ofrece una alianza\n5 su red se está rompiendo y sus siervos despiertan confusos\n6 lleva siglos dormido y acaba de despertar bajo la catedral"
   },
   "deva": {
@@ -4467,8 +4677,8 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 4: Sanación Mayor, Círculo Sagrado y Lengua Universal; CD 19, Reserva 35, Esfuerzo hasta 2.",
-     "peso": 3
+     "txt": "Conoce cinco Axiomas del Catálogo de hasta Nivel 7: Sanación Mayor, Círculo Sagrado, Lengua Universal, Restauración y Renacer de la Carne; CD 19 (20 los de Divinidad, por su Símbolo), Reserva 35, Esfuerzo hasta 2.",
+     "peso": 5
     },
     {
      "custom": true,
@@ -4484,6 +4694,25 @@ const DEFAULT_DB = {
     {
      "id": "aversion",
      "txt": "No puede herir a quien le ofrece hospitalidad sincera bajo su techo."
+    },
+    {
+     "id": "presencia_consagrada",
+     "txt": "Aura de 30 pies: sus aliados tienen +1 a las Salvaciones, y los no-muertos y los infernales atacan con Desventaja."
+    },
+    {
+     "id": "escudo_vivo",
+     "txt": "1 PA: un aliado adyacente gana +2 a la Guardia y +2 de Armadura hasta su siguiente turno."
+    },
+    {
+     "id": "sentir_axiomas",
+     "txt": "Percibe el uso de cualquier Axioma a 120 pies, y de dónde viene."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Sanador de Campo, Símbolo Sagrado (Grado 3), Juicio Divino (Grado 3), Represalia Sagrada (Grado 2), Destierro e Intervención Divina; le sobra 1 PD. Sabe a simple vista si una criatura es no-muerta, extraplanar o está Encantada, y si miente. Cuando un aliado a 30 pies cae, quien lo derribó recibe 2d8 Radiante y, si falla una Salvación SAB CD 19, queda Cegado (Ud4)."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4521,6 +4750,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Traigo un mensaje. Si no les gusta, no lo cambien conmigo: cambien lo que lo provocó.»",
    "botin": "Ninguno; si cede una pluma, es un Foco de Divinidad",
+   "plan": "Objetivo: nadie, hasta entregar el mensaje; después, el no-muerto o el infernal que haya en la sala. Apertura: habla. Si lo atacan antes de terminar, protege y cura, y no responde con la maza. Si va ganando: destierra lo que no pertenece a este mundo y deja ir al resto. Si va perdiendo: Círculo Sagrado sobre quien protege, y se va volando con el mensaje sin entregar. Última carta: Intervención Divina, una vez, y nunca para sí.",
    "senal": "Una luz sin fuente en una ventana · los animales se callan a la vez · dos vecinos soñaron la misma frase.",
    "notas": "Rara · Número: 1, o un coro de 1d3 · Inteligencia: excepcional · Moral: 17\n\nDeva es una palabra antigua para «los que brillan». Son los mensajeros del orden celeste, los más bajos de su escala y los únicos que caminan con frecuencia entre mortales. Tienen forma humana sin edad ni marcas, alas de luz que solo se ven cuando quieren y una voz que se entiende en cualquier lengua. No vienen a juzgar ni a combatir: vienen a avisar, y casi siempre llegan tarde para evitar lo que anuncian.\n\nGanchos (d6):\n1 trae un mensaje para uno de los personajes, de alguien que ya está muerto\n2 el mensaje es una advertencia, y el grupo es la amenaza\n3 olvidó su mensaje y teme volver sin él\n4 lo persigue alguien que quiere que el mensaje no llegue\n5 pide escolta hasta su destinatario, que vive en territorio hostil\n6 entregó el mensaje equivocado, y ya hay consecuencias"
   },
@@ -4600,6 +4830,21 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño Radiante.",
      "nota": "Radiante"
+    },
+    {
+     "id": "oscuridad_viva",
+     "txt": "Aura de 30 pies: la luz no mágica baja a penumbra."
+    },
+    {
+     "id": "paso_de_sombra",
+     "txt": "1 PA: en penumbra u oscuridad pasa de una sombra a otra hasta 60 pies."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Grito de Mando (Grado 3), Presencia en el Campo (Grado 3), Liderazgo Táctico (Grado 2), Al Mando (Grado 2), Doble Vida y Cambiar de Bando; le sobra 1 PD. Sus siervos a 40 pies no pueden quedar Desprevenidos mientras él esté consciente y no huyen mientras lo vean, y una vez por ronda les cede su Reacción y 1 PA."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4613,7 +4858,6 @@ const DEFAULT_DB = {
    "rolNota": "Aura de Mando: +2 al ataque de sus aliados a 30 pies; un aliado ataca como Reacción.",
    "equipo": "Anillo de Sangre Antigua (Raro): +1 a la Guardia (ya incluido: Guardia 17) y +1d6 Necrótico a su mordisco. Si cae, es botín.",
    "proteccion": "Un símbolo sagrado presentado con fe, o un Axioma de protección mental: Ventaja contra su Voz y su Mirada, y quien falla con Ventaja queda solo Encantado. De día, en su ataúd, está indefenso.",
-   "encuentroTxt": "Pasa en 3 su presupuesto de Potencial: cuenta como NA 9 al calcular el encuentro.",
    "senal": "Una familia noble que solo recibe de noche · sirvientes pálidos que no comen · ningún espejo en toda la casa.",
    "contexto": "Nunca pelea solo y nunca pelea donde no quiere. Encanta a quien más daño hace, se cura con quien más cerca está y se retira por el techo cuando pierde la ventaja.",
    "manual": {
@@ -4637,10 +4881,11 @@ const DEFAULT_DB = {
      "SAB": 2,
      "CAR": 4
     },
-    "enc": 9
+    "enc": 8
    },
    "idea": "«Pasen. La casa es suya. Hace siglos que no recibo invitados.»",
    "botin": "Una fortuna antigua: 1.000 cr en arte y joyas, y su anillo",
+   "plan": "Objetivo: quien más daño hace, para encantarlo, y quien lleva el símbolo sagrado, para que sus siervos lo derriben. Apertura: recibe al grupo como anfitrión y espera a que se separen por la casa; apaga las luces con su aura y ataca al que se quedó solo. Si va ganando: pone al encantado contra los suyos y bebe del que cae. Si va perdiendo: pasa de sombra en sombra hacia la cripta y deja a sus siervos cerrando el paso. Última carta: la niebla. Hay que encontrar el ataúd antes del alba.",
    "notas": "Muy rara · Número: 1 (con 1d4 siervos y su jauría) · En su guarida: 80 % · Inteligencia: excepcional · Moral: 18\n\nUn vampiro señorial fue noble en vida y no ha dejado de serlo. Vive en la casa de su familia, rodeado de sirvientes que le temen y le adoran a partes iguales, y recibe de noche a quien considera digno. Es pálido, elegante y amable, y nunca pelea solo ni donde no quiere: encanta a quien más daño hace, se cura con quien más cerca está y se retira por el techo cuando pierde la ventaja. Lleva el Anillo de Sangre Antigua (Raro): +1 a la Guardia, ya incluido, y +1d6 Necrótico a su mordisco. Si cae, es botín.\n\nGanchos (d6):\n1 quiere casarse con alguien del grupo, y lo pide con cortesía\n2 su hijo es un vampiro joven que se le ha escapado de las manos\n3 gobierna el pueblo mejor que el señor vivo de al lado\n4 busca un remedio para dejar de serlo y pagará lo que sea\n5 otro vampiro le disputa la casa\n6 lleva un siglo esperando a que vuelva alguien, y ese alguien es un personaje"
   },
   "hidra": {
@@ -4673,6 +4918,14 @@ const DEFAULT_DB = {
     {
      "id": "ataque_barrido",
      "txt": "3 PA: una tirada contra cada criatura a su alcance; daño base a cada impactada."
+    },
+    {
+     "id": "olor_de_la_sangre",
+     "txt": "Percibe a las criaturas heridas a 120 pies."
+    },
+    {
+     "id": "sacudirse",
+     "txt": "Al inicio de su turno se sacude el estado más reciente: siempre hay una cabeza despierta."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4714,6 +4967,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Le cortamos una cabeza. Ahora tiene dos.»",
    "botin": "Lo que el lago se tragó: 8d6 × 10 cr en el fondo y huesos de héroes",
+   "plan": "Animal. Objetivo: lo más cercano a la orilla. Apertura: sale del agua con todas las cabezas y muerde a cuantos alcance. Si va ganando: arrastra al herido hacia el lago. Si va perdiendo: si nadie quema los muñones, sigue; si hay fuego, se hunde y espera a que el grupo se vaya. Última carta: barre con todas las cabezas, una y otra vez, hasta que la maten.",
    "notas": "Rara · Número: 1 · En su guarida: 60 % · Inteligencia: animal · Moral: No la tira\n\nLa hidra es una serpiente gigante de cuerpo grueso como un tonel, con cinco cuellos largos que terminan en cinco cabezas que no se ponen de acuerdo. Vive en lagos y pantanos profundos, respira bajo el agua y sale a la orilla a cazar al amanecer. Su sangre es verde y amarga, y envenena el agua donde vive: los animales dejan de beber en su lago antes de que nadie la vea. Las hidras viejas tienen tantas cicatrices en los cuellos como cabezas han perdido, y algunas tienen nueve.\n\nGanchos (d6):\n1 tiene nueve cabezas y dos de ellas hablan\n2 vive en el lago que abastece a la ciudad\n3 un héroe muerto en su guarida lleva aún su espada mágica\n4 una de sus cabezas está ciega y es la más agresiva\n5 está criando: hay tres hidras pequeñas en el pantano\n6 un alquimista paga una fortuna por una cabeza intacta"
   },
   "serafin_ceniciento": {
@@ -4763,6 +5017,22 @@ const DEFAULT_DB = {
      "tipo": "Debilidad",
      "peso": 0,
      "txt": "No puede mentir ni romper un juramento; si se le hace jurar, lo cumple."
+    },
+    {
+     "id": "uso_de_axiomas",
+     "txt": "Conoce cinco Axiomas de Divinidad de hasta Nivel 9: Llama del Juicio, Muro de Espadas, Palabra Sagrada, Expulsar el Mal y Misión Sagrada; CD 23 (24 con su Símbolo), Reserva 45, Esfuerzo hasta 2.",
+     "peso": 5
+    },
+    {
+     "id": "represalia",
+     "txt": "Reacción, una vez por ronda: ataca a quien le falle cuerpo a cuerpo. 1 PA: un aliado adyacente gana +2 a la Guardia y +2 de Armadura hasta su siguiente turno."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Grito de Mando (Grado 3), Presencia en el Campo (Grado 3), Juicio Divino (Grado 2), Símbolo Sagrado (Grado 2), Represalia Sagrada, Destierro (Grado 2) y Liderazgo Táctico. Sabe si alguien miente o trae intención hostil, y destierra hasta a dos no-muertos o extraplanares a la vez."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4776,6 +5046,7 @@ const DEFAULT_DB = {
    "rolNota": "Aura de Mando.",
    "equipo": "Espada de la Sentencia (Muy Raro): +2 al ataque (ya incluido: Ataque +13) y +1d8 Radiante. Quien la empuñe no puede mentir.",
    "proteccion": "Saber qué juró y hacérselo cumplir. Resistencia al Fuego contra su Cuerpo Ígneo.",
+   "encuentroTxt": "Cuenta como NA 10 al calcular el encuentro: 9, más 1 por sus Axiomas.",
    "senal": "Ceniza que cae de un cielo despejado · cánticos en una lengua que todos entienden · los perros de la ciudad aúllan a la vez.",
    "contexto": "Viene a cumplir una sentencia, no a pelear. Se le puede vencer, pero también se le puede hacer jurar: el grupo que entiende qué juró antes de llegar tiene una salida que no pasa por la espada.",
    "manual": {
@@ -4799,10 +5070,11 @@ const DEFAULT_DB = {
      "SAB": 2,
      "CAR": 5
     },
-    "enc": 9
+    "enc": 10
    },
    "idea": "«No vengo a pelear. Vengo a cumplir una sentencia.»",
    "botin": "La Espada de la Sentencia (Muy Raro)",
+   "plan": "Objetivo: el condenado, y solo él; los demás son obstáculos que aparta. Apertura: anuncia la sentencia en voz alta y levanta un Muro de Espadas entre el condenado y el grupo. Si va ganando: Llama del Juicio sobre quien se interpone, y cumple la sentencia. Si va perdiendo: no huye; manda delante a sus aliados y deja que el grupo le recuerde lo que juró. Última carta: Palabra Sagrada, y la espada contra el condenado aunque tenga que atravesar a otro.",
    "notas": "Muy rara · Número: 1 · Inteligencia: excepcional · Moral: 19\n\nLos serafines cenicientos son los ejecutores de una corte que no está en este mundo. Tienen forma humana alta y alada, con la piel gris como la ceniza fría y los ojos llenos de brasas; donde pisan queda una huella negra. No odian a nadie: cumplen. Llevan la Espada de la Sentencia (Muy Raro), que da +2 al ataque, ya incluido, y +1d8 Radiante; quien la empuña no puede mentir. Un serafín que termina su sentencia se va sin mirar atrás, aunque la ciudad que lo rodea esté ardiendo.\n\nGanchos (d6):\n1 su sentencia es contra uno de los personajes, por algo que hizo un antepasado\n2 viene a por un culpable que el grupo sabe inocente\n3 ha jurado proteger una ciudad y la ciudad lo ha traicionado\n4 busca a otro serafín que desertó\n5 acepta un duelo de palabras en lugar de uno de espadas\n6 su sentencia ya se cumplió, pero nadie le ha dicho que se vaya"
   },
   "liche": {
@@ -4828,12 +5100,6 @@ const DEFAULT_DB = {
      "especie": true
     },
     {
-     "id": "invocar_aliados",
-     "txt": "3 PA · 1/combate: al final de su turno se levantan 1d4 no-muertos de NA 5, que actúan justo después de él. Se anuncia una ronda antes.",
-     "racial": true,
-     "especie": true
-    },
-    {
      "custom": true,
      "name": "Toque Paralizante",
      "tipo": "Modificador",
@@ -4848,13 +5114,9 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce seis Axiomas de hasta Nivel 5 (Erudición): Rayo Rebotante, Cono de Escarcha, Muro de Fuerza, Parálisis, Alzar Muertos y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).",
-     "peso": 3,
+     "txt": "Conoce nueve Axiomas de hasta Nivel 9: Parálisis en Masa, Círculo de Muerte, Dedo de la Muerte, Sifón de Vida, Desintegración, Mente Rota, Alzar Muertos, Rayo de Sombra y Traslación; CD 25, Reserva 60, Esfuerzo hasta 3 (jefe).",
+     "peso": 9,
      "especie": true
-    },
-    {
-     "id": "contraaxioma",
-     "txt": "Reacción · Ud6: anula un Axioma de Nivel 5 o menos usado a 60 pies."
     },
     {
      "custom": true,
@@ -4876,6 +5138,37 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño Radiante.",
      "nota": "Radiante"
+    },
+    {
+     "id": "oscuridad_viva",
+     "txt": "Aura de 30 pies: la luz no mágica baja a penumbra."
+    },
+    {
+     "id": "drenar_mente",
+     "txt": "2 PA · Ud6: le arranca la mente a una criatura a 30 pies, 3d6 Psíquico y 1d6 de Ingenio."
+    },
+    {
+     "id": "vision_verdadera",
+     "txt": "Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies."
+    },
+    {
+     "id": "sentir_axiomas",
+     "txt": "Percibe el uso de cualquier Axioma a 120 pies."
+    },
+    {
+     "id": "guarida",
+     "txt": "En su cripta elige una Acción de Guarida al final de cada ronda."
+    },
+    {
+     "id": "trampas_de_la_guarida",
+     "txt": "La cripta tiene 1d4 trampas de NA 10."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Contraaxioma (Grado 3), Cosecha de Almas (Grado 3), El Osario (Grado 3), Palidez (Grado 3), Especialista de escuela: Nigromancia, Decadencia y Llamada del Sepulcro. Anula Axiomas con 1d20 + 10 contra 10 + el Nivel del Axioma, por 2 de Reserva, aunque no los vea. Cada muerte a 30 pies le devuelve 3 de Reserva. Alza no-muertos de los caídos, o de las esencias que guarda si no hay cadáveres. Es inmune al Necrótico, que lo cura, y al caer a 0 PV queda latente una hora antes de morir."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4891,7 +5184,7 @@ const DEFAULT_DB = {
    "rolNota": "Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).",
    "equipo": "Báculo de la Filacteria (Muy Raro): +2 a su CD (ya incluido: CD 25) y +1d8 Necrótico a su toque. Si cae, el báculo es botín.",
    "proteccion": "Destruir la filacteria antes. un Talento o rasgo que proteja la voluntad o un Axioma contra la muerte: Ventaja contra su Toque Paralizante y su Pavor.",
-   "encuentroTxt": "Pasa en 2 su presupuesto de Potencial: cuenta como NA 11; como jefe, 15, y por sus Axiomas, 16.",
+   "encuentroTxt": "Cuenta como NA 15 al calcular el encuentro: 14 como jefe y 15 por sus Axiomas.",
    "senal": "Una biblioteca prohibida saqueada · un pueblo que dejó de envejecer · tumbas abiertas en orden alfabético.",
    "contexto": "Matarlo no es vencerlo. La pelea contra el liche es un paso del camino: el grupo que no sabe dónde está la filacteria solo consigue unos días.",
    "manual": {
@@ -4915,10 +5208,11 @@ const DEFAULT_DB = {
      "SAB": 5,
      "CAR": 2
     },
-    "enc": 16
+    "enc": 15
    },
    "idea": "«Matarme es fácil. Lo difícil es que dure.»",
    "botin": "Una biblioteca prohibida, 2.000 cr y el Báculo de la Filacteria",
+   "plan": "Objetivo: quien usa Divinidad o hace daño Radiante, porque es lo único que de verdad le teme; después, quien sabe su nombre verdadero. Apertura: no espera a que el grupo entre: Parálisis en Masa desde la oscuridad sobre la primera línea, antes de que nadie actúe. Guarda su Reacción para anular la Divinidad. Si va ganando: Círculo de Muerte justo donde están los paralizados, y alza al caído contra sus compañeros; no remata con el toque, prefiere que el grupo vea levantarse a su amigo. Si va perdiendo: Traslación al otro extremo de la cripta, Sifón de Vida sobre el más herido y Mente Rota sobre quien usa Axiomas. Última carta: Dedo de la Muerte contra quien pronunció su nombre. Al caer, queda latente una hora; si el grupo no encuentra la filacteria en ese tiempo, se levanta allí mismo.",
    "notas": "Muy rara · Número: 1 (con sus no-muertos) · En su guarida: 90 % · Inteligencia: genial · Moral: 20\n\nUn liche fue un erudito que prefirió no morir. Encerró su vida en un objeto, la filacteria, y dejó que el cuerpo se secara alrededor de una mente que no para de estudiar. Es un esqueleto vestido con los ropajes de su orden, con dos luces frías donde tuvo los ojos. Lleva el Báculo de la Filacteria (Muy Raro): +2 a su CD, ya incluido, y +1d8 Necrótico a su toque. El grupo que no sabe dónde está la filacteria solo consigue unos días.\n\nGanchos (d6):\n1 su filacteria es el colgante que lleva uno de los personajes\n2 busca un libro que el grupo encontró sin saber qué era\n3 quiere un aprendiz, y ha elegido\n4 fue el maestro de un personaje con Fuente\n5 su filacteria está en otra ciudad, en un museo\n6 duda: lleva un siglo pensando en morir de verdad"
   },
   "dragon_rojo_adulto": {
@@ -4949,8 +5243,8 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de hasta Nivel 5 (Erudición): Muro de Llamas, Susurro Mental y Traslación; CD 26, Reserva 50, Esfuerzo hasta 3 (jefe).",
-     "peso": 3,
+     "txt": "Conoce once Axiomas de Erudición de hasta Nivel 9: Lluvia de Meteoros, Nube de Ceniza Ardiente, Desintegración, Pirofusión, Telequinesis, Muro de Llamas, Polimorfia, Horror, Traslación, Orbe Ígneo y Susurro Mental; CD 26 (27 con Evocación), Reserva 50, Esfuerzo hasta 3 (jefe).",
+     "peso": 11,
      "especie": true
     },
     {
@@ -4981,6 +5275,33 @@ const DEFAULT_DB = {
     {
      "id": "aversion",
      "txt": "No puede rechazar un trato sobre su tesoro; las armas forjadas con escamas de su madre ignoran su Resistencia."
+    },
+    {
+     "id": "clima_hostil",
+     "txt": "En 60 pies a su alrededor el humo y el calor hacen terreno difícil y reducen la visibilidad a 30 pies para todos salvo él."
+    },
+    {
+     "id": "ataque_barrido",
+     "txt": "3 PA: barre con la cola y las alas; una sola tirada contra la Guardia de cada criatura a su alcance, 6d6 a cada una impactada."
+    },
+    {
+     "id": "lanzar",
+     "txt": "2 PA: arroja a 20 pies a quien tenga Apresado."
+    },
+    {
+     "id": "resistencia_legendaria",
+     "txt": "Ud6: cuando falla una Salvación, puede superarla."
+    },
+    {
+     "id": "guarida",
+     "txt": "En su guarida elige una Acción de Guarida al final de cada ronda."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Contraaxioma (Grado 3), Dominio Elemental: Fuego (Grado 3), Especialista de escuela: Evocación (Grado 2), Torsión Arcana (Grado 2), Golpe de Gracia (Grado 2), Mente Criminal (Grado 2) y Repertorio Sobrenatural. Sus Axiomas de Fuego ignoran la Resistencia al Fuego, prenden a quien falla la Salvación y pueden cambiar la mitad de su daño a otro tipo contra quien es inmune. Contra una criatura por debajo de la mitad de sus PV pega 2d6 más, y descubre trampas y alarmas sin tirada."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -4994,7 +5315,7 @@ const DEFAULT_DB = {
    "rolNota": "Jefe: PV ×2. Ataque Masivo: derriba al impactar, una vez por ronda.",
    "equipo": "Coraza del Tesoro (Muy Raro): gemas y monedas fundidas en las escamas del pecho; +2 de Armadura (ya incluido: Armadura 7) y +1 a la Guardia (ya incluido: Guardia 14). Arrancarlas del cadáver lleva una hora.",
    "proteccion": "Resistencia al Fuego: Ventaja contra su Aliento y la mitad de su daño. un Talento o rasgo que proteja la voluntad contra su Pavor. Nunca pelear en su guarida.",
-   "encuentroTxt": "Pasa en 2 su presupuesto de Potencial: cuenta como NA 11; como jefe, 15; con su Aliento, 17; por su tamaño, 18, y por sus Axiomas, 19.",
+   "encuentroTxt": "Cuenta como NA 18 al calcular el encuentro: 14 como jefe, 16 por su aliento, 17 por su tamaño y 18 por sus Axiomas.",
    "senal": "Una montaña que humea sin ser volcán · pueblos que pagan un tributo que nadie nombra · rebaños enteros desaparecidos en una noche.",
    "contexto": "Aliento, vuelo y acciones entre turnos: el dragón no deja al grupo quedarse quieto ni juntarse. Nadie debería pelear contra él sin haber pensado antes cómo bajarlo del cielo. Es más listo que el grupo: negocia, miente y usa sus Axiomas para que nadie llegue entero a su guarida.",
    "manual": {
@@ -5019,10 +5340,11 @@ const DEFAULT_DB = {
      "SAB": 2,
      "CAR": 2
     },
-    "enc": 19
+    "enc": 18
    },
    "idea": "«Os habría quemado al entrar. Pero me aburro.»",
    "botin": "Su tesoro: 5.000 cr en monedas, 2d4 objetos mágicos y la Coraza del Tesoro",
+   "plan": "Objetivo: quien lleva algo de su tesoro, y después quien le falte al respeto. Apertura: habla primero, desde arriba, mientras el humo ya ha cegado la cueva; si la conversación no le divierte, Lluvia de Meteoros sobre la entrada. Si va ganando: baja, barre y remata al herido delante de los demás. Si va perdiendo: Traslación a otra cámara y Muro de Llamas en el pasillo, y ofrece un trato sobre su tesoro, porque no puede rechazar uno. Última carta: el aliento con todo el Esfuerzo, sobre el grupo y sobre su propio tesoro.",
    "notas": "Muy rara · Número: 1 · En su guarida: 95 % · Inteligencia: genial · Moral: 20\n\nUn dragón rojo adulto es la criatura más orgullosa del mundo y lo sabe. Mide lo que una iglesia, tiene escamas del color de la sangre seca y los cuernos negros, y huele a azufre y a monedas calientes. Es más listo que el grupo: negocia, miente y disfruta de la conversación tanto como del fuego. Duerme sobre su tesoro durante años y lo conoce moneda a moneda. Con el tiempo, las gemas y el oro se le funden en las escamas del pecho: la Coraza del Tesoro (Muy Raro) le da +2 de Armadura y +1 a la Guardia, ya incluidos, y arrancarla del cadáver lleva una hora.\n\nGanchos (d6):\n1 quiere contratar al grupo para robarle a otro dragón\n2 tiene en su tesoro la corona de un reino que la busca\n3 está viejo y busca a quién dejar su tesoro\n4 un culto le ofrece sacrificios y él los desprecia\n5 duerme, y lleva veinte años dormido\n6 su madre vive todavía, y es peor"
   },
   "arconte": {
@@ -5065,8 +5387,8 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 6: Misión Sagrada, Expulsar el Mal y Muro de Espadas; CD 24, Reserva 55, Esfuerzo hasta 2.",
-     "peso": 3
+     "txt": "Conoce seis Axiomas de Divinidad de hasta Nivel 9: Misión Sagrada, Expulsar el Mal, Muro de Espadas, Llama del Juicio, Sello Sagrado y Palabra Sagrada; CD 24 (25 con su Símbolo), Reserva 55, Esfuerzo hasta 2.",
+     "peso": 6
     },
     {
      "id": "nombre_verdadero",
@@ -5075,6 +5397,25 @@ const DEFAULT_DB = {
     {
      "id": "aversion",
      "txt": "No puede dañar a quien esté bajo su protección legítima —un ciudadano de su tierra, un huésped con salvoconducto—, aunque luche contra él."
+    },
+    {
+     "id": "vision_verdadera",
+     "txt": "Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies."
+    },
+    {
+     "id": "represalia",
+     "txt": "Reacción, una vez por ronda: ataca a quien le falle cuerpo a cuerpo."
+    },
+    {
+     "id": "resistencia_legendaria",
+     "txt": "Ud6: cuando falla una Salvación, puede superarla."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Grito de Mando (Grado 3), Presencia en el Campo (Grado 3), Leyenda Viviente, Juicio Divino (Grado 2), Símbolo Sagrado (Grado 2), Liderazgo Táctico (Grado 2), Al Mando (Grado 2) y Destierro (Grado 2). Sus aliados a 40 pies no pueden quedar Desprevenidos y no huyen mientras lo vean, y una vez por ronda les cede su Reacción y 1 PA. Sabe quién miente en su presencia."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -5110,6 +5451,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Esta tierra tiene ley. Yo soy lo que queda de ella cuando nadie mira.»",
    "botin": "El Sello de la Jurisdicción y los tributos de su tierra (3.000 cr)",
+   "plan": "Objetivo: quien rompe la ley de su tierra, y solo mientras la rompa. Apertura: proclama la Prohibición antes del primer golpe y deja que el grupo decida si la cruza. Si va ganando: Muro de Espadas para separar al culpable, y Misión Sagrada sobre quien quiera huir. Si va perdiendo: llama a sus devas y se retira al corazón de su jurisdicción, donde nadie lo sorprende. Última carta: Palabra Sagrada, y después ofrece un juicio en lugar de una ejecución.",
    "senal": "Leyes nuevas grabadas de la noche a la mañana · peajes donde nunca los hubo · todos los mendigos de la ciudad desaparecen el mismo día.",
    "notas": "Muy rara · Número: 1, con 1d3 devas · En su guarida: 60 % · Inteligencia: genial · Moral: 21\n\nLos antiguos llamaban arcontes a los que gobiernan. En el orden celeste son los príncipes de los pueblos: cada reino y cada ciudad con nombre tiene uno que vela por ella, la juzga y la defiende. Tienen forma humana de gran estatura, armadura de un metal que no existe en este mundo y un rostro que recuerda a las estatuas de los fundadores. Algunos sabios advierten que no todos son benignos: hay arcontes que confunden la ley con su voluntad y cobran tributo por dejar pasar. El Sello de la Jurisdicción (Muy Raro) es su emblema: quien lo porta es reconocido como autoridad en esa tierra por quien sepa leerlo.\n\nGanchos (d6):\n1 el grupo ha roto una ley de su tierra sin saberlo\n2 su ciudad cayó hace siglos y él sigue gobernando las ruinas\n3 dos arcontes reclaman la misma frontera\n4 exige el tributo de un pueblo que ya no puede pagarlo\n5 busca un juez mortal para un caso que él no puede juzgar\n6 ha empezado a creer que la ley es él"
   },
@@ -5158,10 +5500,6 @@ const DEFAULT_DB = {
      "txt": "2 PA: ataque a distancia hasta 120 pies con el daño base."
     },
     {
-     "id": "fases",
-     "txt": "Por debajo de la mitad de sus PV, el blindaje cae (+1 PA, −2 de Armadura) y se abre su núcleo (Cap. 5)."
-    },
-    {
      "id": "autodestruccion",
      "txt": "Al llegar a 0 PV, explota al final de la ronda siguiente en 20 pies; desactivarlo: Tecnología CD 29."
     },
@@ -5169,6 +5507,34 @@ const DEFAULT_DB = {
      "id": "vulnerabilidad",
      "txt": "Recibe ×1,5 de daño de Rayo.",
      "nota": "Rayo"
+    },
+    {
+     "id": "drones",
+     "txt": "2 PA · Ud6: suelta dos drones de NA 0."
+    },
+    {
+     "id": "pulso_electromagnetico",
+     "txt": "3 PA · Ud4: pulso en 30 pies; el equipo tecnológico se apaga Ud4 rondas, y las máquinas hacen Salvación CON CD 29 o quedan Aturdidas."
+    },
+    {
+     "id": "adaptacion",
+     "txt": "Reacción · Ud6: tras recibir daño de un tipo gana Resistencia a ese tipo hasta el final del combate."
+    },
+    {
+     "id": "autorreparacion",
+     "txt": "Recupera 13 PV al inicio de su turno, salvo si recibió Rayo."
+    },
+    {
+     "id": "resistencia_legendaria",
+     "txt": "Ud6: cuando falla una Salvación, puede superarla."
+    },
+    {
+     "id": "gigantismo",
+     "txt": "Ventaja al apresar y al empujar a los más pequeños, y atraviesa su espacio."
+    },
+    {
+     "id": "clima_hostil",
+     "txt": "En 60 pies a su alrededor, el vapor y las chispas hacen terreno difícil y reducen la visibilidad a 30 pies, salvo para él."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -5186,7 +5552,7 @@ const DEFAULT_DB = {
    "proteccion": "Subir hasta el núcleo; Rayo; dispersarse contra su Tormenta.",
    "encuentroTxt": "Como jefe cuenta como NA 17; con su Tormenta, 19, y por su tamaño, 20.",
    "senal": "El suelo tiembla a intervalos regulares · una ciudad entera evacuada sin explicación · engranajes del tamaño de una rueda de molino en el camino.",
-   "contexto": "No se puede vencer desde fuera. El grupo tiene que subir, encontrar el núcleo que la fase deja al descubierto y salir antes de que la autodestrucción los alcance.",
+   "contexto": "No se puede vencer desde fuera. El grupo tiene que subir por su cuerpo hasta el núcleo, o esperar a que la Sobrecarga lo deje a la vista, y salir antes de que la autodestrucción lo alcance.",
    "manual": {
     "armadura": 10
    },
@@ -5212,6 +5578,7 @@ const DEFAULT_DB = {
    },
    "idea": "«No se le vence desde fuera. Hay que subir.»",
    "botin": "El Núcleo del Primer Titán (Legendario)",
+   "plan": "Sin voluntad propia: su plan es su protocolo. Objetivo: lo que se acerque a las ruinas que defiende, empezando por lo más grande y lo que lleve tecnología. Apertura: pulso electromagnético y cañón sobre el grupo cuando entra en el valle. Si va ganando: pisotea y barre a los que llegan a sus pies. Si va perdiendo: protocolo de defensa: drones, adaptación y escudo, sin salir del perímetro. Última carta: Sobrecarga; abre el blindaje para disparar con todo, y el núcleo queda a la vista.",
    "notas": "Única · Número: 1 · Inteligencia: alta, sin voluntad propia · Moral: No la tira\n\nEl Titán Mecánico es una máquina de guerra del tamaño de una torre, con forma de hombre acorazado y una ciudad de engranajes por dentro. Se construyó para defender algo que ya no existe, y camina en círculos alrededor de sus ruinas. Su corazón es el Núcleo del Primer Titán (Legendario): +3 de Armadura, ya incluido, y la primera vez que baja de la mitad de sus PV, su escudo de energía se recarga entero. Si cae, el núcleo sigue latiendo, y quien lo tenga tendrá que decidir qué hacer con él.\n\nGanchos (d6):\n1 alguien vive dentro: una familia de chatarreros\n2 su núcleo es lo único que puede alimentar una ciudad\n3 camina hacia la capital y nadie sabe por qué\n4 un culto lo considera un dios y lo protege\n5 hay un segundo titán enterrado que empieza a moverse\n6 obedece a un niño que encontró su llave"
   },
   "seraph": {
@@ -5266,8 +5633,8 @@ const DEFAULT_DB = {
     },
     {
      "id": "uso_de_axiomas",
-     "txt": "Conoce tres Axiomas de Divinidad de hasta Nivel 8: Palabra Sagrada, Aura Sagrada y Llama del Juicio; CD 29, Reserva 75, Esfuerzo hasta 4 (jefe).",
-     "peso": 3
+     "txt": "Conoce catorce Axiomas de Divinidad de hasta Nivel 9: Palabra Sagrada, Aura Sagrada, Llama del Juicio, Tormenta de la Ira, Intervención Divina, Suelo Sagrado, Sello Sagrado, Muro de Espadas, Plegaria Imparable, Exorcismo, Golpe Flamígero, Curación, Resurrección y Vínculo Vital; CD 29 (30 con su Símbolo), Reserva 75, Esfuerzo hasta 4 (jefe).",
+     "peso": 14
     },
     {
      "id": "accion_de_jefe",
@@ -5280,6 +5647,37 @@ const DEFAULT_DB = {
     {
      "id": "victoria_alternativa",
      "txt": "Vino a quemar algo —un pacto, un nombre, una mentira, un objeto—. Si el grupo se lo entrega o lo destruye ante él, el combate termina y se retira."
+    },
+    {
+     "id": "vision_verdadera",
+     "txt": "Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies."
+    },
+    {
+     "id": "nunca_desprevenida",
+     "txt": "Nunca está Desprevenido."
+    },
+    {
+     "id": "pavor",
+     "txt": "Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 29 o queda Aterrada mientras siga dentro."
+    },
+    {
+     "id": "presencia_consagrada",
+     "txt": "En esa misma aura sus aliados tienen +1 a las Salvaciones, y los no-muertos y los infernales atacan con Desventaja."
+    },
+    {
+     "id": "reflejar_axiomas",
+     "txt": "Reacción · Ud6: devuelve contra quien lo usó un Axioma con tirada de ataque que le falle."
+    },
+    {
+     "id": "sacudirse",
+     "txt": "Al inicio de su turno se sacude el estado más reciente."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Juicio Divino (Grado 3), Símbolo Sagrado (Grado 3), Represalia Sagrada (Grado 3), Destierro (Grado 3), Presencia en el Campo (Grado 3), Intervención Divina, Sacrificio Sagrado, Repertorio Sobrenatural, Adepto de Fuente y Maestría de Fuente; le sobra 1 PD. Con una palabra destierra a todos los no-muertos e infernales que elija a 120 pies, y quien derriba a uno de sus aliados arde (2d8 Radiante) y queda Cegado."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -5315,6 +5713,7 @@ const DEFAULT_DB = {
    },
    "idea": "«Santo, santo, santo. Lo que no lo sea, arde.»",
    "botin": "Ninguno: lo que toca, se purifica o se consume",
+   "plan": "Objetivo: lo que vino a quemar, y nada más. Apertura: desciende cantando y descubre el rostro: todo lo que lo mira queda ciego. Si va ganando: no remata; quema el pacto, el nombre o el objeto, y se va. Si va perdiendo: no hay tal caso para un mortal; si el grupo lo hiere de verdad, Destierro Total sobre lo profano que haya cerca y Palabra Sagrada sobre el resto. Última carta: Intervención Divina, y el cielo baja con él.",
    "senal": "Las velas de todos los templos se encienden solas · el agua de las pilas hierve sin fuego · durante tres noches no hay sombras.",
    "notas": "Única · Número: 1 · Inteligencia: genial, más allá de lo mortal · Moral: 25\n\nLos serafines son el coro más alto, «los ardientes», los que están más cerca del trono y nunca se apartan de él. Casi nunca descienden, y cuando lo hacen el mundo lo recuerda durante siglos. Su forma es una figura de fuego blanco de dos veces la altura de un hombre, con seis alas que no dejan ver lo que hay debajo, y su voz canta siempre la misma palabra. No odian ni castigan: purifican, y no distinguen entre lo que debe arder y lo que solo estaba cerca. El serafín ceniciento de las cortes menores es un eco suyo, y lo sabe.\n\nGanchos (d6):\n1 viene a quemar un pacto que uno de los personajes firmó\n2 la ciudad que va a purificar es la del grupo\n3 ha descendido por error y no sabe volver\n4 un culto quiere atraerlo para usar su fuego contra sus enemigos\n5 trae de vuelta a alguien a quien purificó hace siglos\n6 su canto se ha detenido, y nadie sabe qué significa"
   },
@@ -5344,6 +5743,22 @@ const DEFAULT_DB = {
      "txt": "Quien les hace daño Cortante o Perforante cuerpo a cuerpo recibe 1d6 de Ácido.",
      "especie": true,
      "definitoria": true
+    },
+    {
+     "id": "emboscadora_nata",
+     "txt": "En la primera ronda, sus ataques contra criaturas Desprevenidas suman el daño base otra vez."
+    },
+    {
+     "id": "rodear",
+     "txt": "Se cuelan entre el grupo sin provocar Ataques de Oportunidad."
+    },
+    {
+     "id": "aguijon_venenoso",
+     "txt": "Su cola envenena: Salvación CON CD 19 o Envenenado (Ud8)."
+    },
+    {
+     "id": "arrastrar",
+     "txt": "Arrastran a quien tienen Apresado a toda su velocidad, hacia el nido."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -5382,6 +5797,7 @@ const DEFAULT_DB = {
    },
    "idea": "«En el sensor era una sola señal. Grande.»",
    "botin": "Ninguno; en el nido, el equipo de sus víctimas",
+   "plan": "Objetivo: el que se queda atrás o solo, y después el que lleva la luz. Apertura: llegan por el techo y los conductos en la primera ronda, sin aviso, y arrastran a uno hacia el nido. Si va ganando: se dividen y rodean, y nunca pelean de frente. Si va perdiendo: se retiran al nido, donde la reina los coordina; si la reina muere, se dispersan. Última carta: todo el nido sale a la vez para proteger a la reina.",
    "notas": "Muy rara · Número: Una banda de 8 xenos (NA 3) · En su guarida: 70 % · Inteligencia: animal; la reina, alta · Moral: No la tira mientras viva la reina\n\nLos xenos llegaron en algo que cayó del cielo, y no se han ido. Son negros y brillantes, alargados, con una cola segmentada que termina en una punta y una boca dentro de la boca. Construyen colmenas con lo que encuentran —metal, piedra, cuerpos— y las llenan de un calor húmedo. Llegan por el techo, rodean y se separan en dos cuando se les hiere: parece un enemigo y son ocho.\n\nGanchos (d6):\n1 la reina está poniendo huevos y la banda no se aleja\n2 alguien quiere un huevo vivo y paga por él\n3 un superviviente vive escondido en el nido\n4 la colmena está en la bodega de una nave que debe despegar\n5 hay dos colmenas y están en guerra\n6 uno de los personajes fue picado hace días y no lo sabe"
   },
   "enjambre_de_nanitos": {
@@ -5415,6 +5831,14 @@ const DEFAULT_DB = {
      "txt": "Su ataque añade 1d6 de Ácido y aplica Desgarro (Ud6): se comen la armadura.",
      "especie": true,
      "definitoria": true
+    },
+    {
+     "id": "adaptacion",
+     "txt": "Reacción · Ud6: tras recibir daño de un tipo ganan Resistencia a ese tipo hasta el final del combate: el segundo pulso ya no hace lo mismo."
+    },
+    {
+     "id": "excavadora",
+     "txt": "Excavan metal y piedra a la mitad de su velocidad, y quien no los esperaba está Desprevenido cuando emergen."
     }
    ],
    "fuente": "Manual de Monstruos",
@@ -6526,8 +6950,8 @@ const DEFAULT_DB = {
   }
  },
  "tablas": {
-  "fases": {
-   "name": "Fases de jefe (d12)",
+  "giros": {
+   "name": "Giros de estrategia (d12)",
    "filas": [
     "Se libera: rompe sus cadenas, su armadura cae, su forma real aparece. +1 PA, −2 de Armadura.",
     "Cambia de terreno: el suelo se hunde, el techo se abre, el agua entra. Todo el campo pasa a ser terreno difícil salvo donde él está.",
@@ -6987,7 +7411,8 @@ const DEFAULT_DB = {
     "¿Se puede ver venir? Tiene una señal, y sus Aptitudes más peligrosas se anuncian.",
     "¿Obliga a decidir? Si la respuesta óptima es siempre «pegarle más fuerte», le falta algo.",
     "¿Se puede descubrir su punto débil? Si tiene una Debilidad, el grupo tiene forma de averiguarla antes o durante el encuentro.",
-    "¿Sabe cuándo huir? Anota su Moral o la condición en la que abandona la pelea."
+    "¿Sabe cuándo huir? Anota su Moral o la condición en la que abandona la pelea.",
+    "¿Tiene un plan? Desde NA 5, su Plan de combate dice a quién va primero, cómo abre y qué hace cuando las cosas cambian."
    ]
   },
   "moralMods": {

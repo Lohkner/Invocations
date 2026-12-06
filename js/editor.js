@@ -28,7 +28,7 @@ Object.assign(app, {
     deb: 'Debilidad coherente', gratis: 'Rasgos gratuitos', elige: 'Rasgos a elegir', exige: 'Rasgos obligatorios', fuertesDef: 'Fuertes del tipo', fuertesTxt: 'Fuertes (texto del Manual)', clave: 'Atributo clave', claveAlt: 'Clave alternativa', afin: 'Fuerte que conserva si la clave sustituye a otro', marea: 'Registro Planetario',
     noMoral: 'No tira Moral', tamMin: 'Tamaño mínimo', gratisFam: 'Rasgo gratuito de una familia', equipo: 'Lleva equipo', naTxt: 'NA (texto)',
     na: 'NA', gana: 'Rasgos que gana', notas: 'Notas de los Rasgos', pierdeFam: 'Familias que pierde', pierdeMayor: 'Pierde su Rasgo mayor',
-    tam: 'Cambio de tamaño', rol: 'Rol', horda: 'Pasa a horda', cond: 'Condición', senal: 'Señal', cons: 'Consecuencia', filas: 'Filas',
+    tam: 'Cambio de tamaño', rol: 'Rol', horda: 'Pasa a horda', cond: 'Condición', senal: 'Señal', plan: 'Plan de combate', contexto: 'Contexto táctico', cons: 'Consecuencia', filas: 'Filas',
     f: 'Fácil / Fuerza', e: 'Estándar', p: 'Peligroso', m: 'Mortal', estandar: 'NA estándar', serio: 'NA serio', mortal: 'NA mortal',
     acum: 'Riqueza acumulada', sesion: 'Botín por sesión', sesMin: 'Botín mínimo', sesMax: 'Botín máximo', objetos: 'Objetos apropiados',
     d6: 'Resultado en 1d6', sintonia: 'Sintonía', nivel: 'Nivel apropiado', props: 'Propiedades', def: 'Guardia / Armadura', precio: 'Precio',

@@ -35,7 +35,7 @@ Object.assign(app, {
       fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '',
       rasgos: [], moralNoTira: false, pvAct: null,
       senal: '', contexto: '', proteccion: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
-      jefe: { fases: '', guarida: '', victoria: '' }, revision: [false, false, false, false],
+      plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
     this._ponerRasgosDeTipo(cr);
     Object.assign(cr, this._atributosDe(cr));
@@ -76,13 +76,13 @@ Object.assign(app, {
       v: 2, nombre: '', idea: '', retrato: '', na: 1, tipo: 'bestia', tam: 'mediano', rol: '', estructura: 'normal',
       miembros: 6, fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '', rasgos: [], moralNoTira: false, pvAct: null,
       senal: '', contexto: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
-      jefe: { fases: '', guarida: '', victoria: '' }, revision: [false, false, false, false],
+      plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
     d = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
     const txt = v => this._sanitize(typeof v === 'string' ? v : '').slice(0, 6000);
     const cr = { ...base };
     ['nombre', 'idea', 'ataqueNombre', 'danoTipo', 'senal', 'contexto', 'proteccion', 'habitat', 'quiere', 'pelea', 'botin', 'notas',
-     'fuente', 'equipo', 'rolNota', 'salvTxt', 'encuentroTxt'].forEach(k => { if (d[k] != null) cr[k] = txt(d[k]); });
+     'fuente', 'equipo', 'rolNota', 'salvTxt', 'encuentroTxt', 'plan'].forEach(k => { if (d[k] != null) cr[k] = txt(d[k]); });
     cr.nombre = cr.nombre.slice(0, 80);
     cr.retrato = this._retratoOk(d.retrato) ? d.retrato : '';
     const na = parseInt(d.na, 10);
@@ -121,8 +121,10 @@ Object.assign(app, {
     }
     cr.rasgos = (Array.isArray(d.rasgos) ? d.rasgos : []).slice(0, 60).map(r => this._normalizarRasgo(r)).filter(Boolean);
     const j = d.jefe && typeof d.jefe === 'object' ? d.jefe : {};
-    cr.jefe = { fases: txt(j.fases), guarida: txt(j.guarida), victoria: txt(j.victoria) };
-    cr.revision = [0, 1, 2, 3].map(i => !!(Array.isArray(d.revision) && d.revision[i]));
+    cr.jefe = { guarida: txt(j.guarida), victoria: txt(j.victoria) };
+    // Las Fases del jefe pasan al Plan de combate (Manual de Monstruos, 06-12-2026)
+    if (!cr.plan && txt(j.fases).trim()) cr.plan = txt(j.fases);
+    cr.revision = [0, 1, 2, 3, 4].map(i => !!(Array.isArray(d.revision) && d.revision[i]));
     if (d.impreso && typeof d.impreso === 'object') cr.impreso = d.impreso;
     return cr;
   },
@@ -150,7 +152,9 @@ Object.assign(app, {
     } else {
       o.id = String(r.id).slice(0, 60);
       const pz = parseInt(r.peso, 10);
-      if (Number.isFinite(pz)) o.peso = Math.max(-1, Math.min(3, pz));   // Uso de Axiomas de Nivel 4 o más: 3
+      // Uso de Axiomas: 3 si alguno es de Nivel 4 o más, y +1 por cada Axioma pasado
+      // del tercero (06-12-2026); el resto de piezas, como mucho 3
+      if (Number.isFinite(pz)) o.peso = Math.max(-1, Math.min(o.id === 'uso_de_axiomas' ? 20 : 3, pz));
       if (this.RASGO_ANTES[o.id] && !this._libIdx()[o.id]) o.id = this.RASGO_ANTES[o.id];
       if (r.txt) o.txt = s(r.txt);
     }
@@ -307,7 +311,7 @@ Object.assign(app, {
 
     // Potencial (Cap. 3): presupuesto por NA, +2 el jefe; cada Debilidad devuelve 1, hasta 2
     const debs = infos.filter(x => !esGratis(x) && (x.i.tipo === 'Debilidad' || x.i.peso < 0));
-    S.pesoBase = esbirro ? 0 : B.peso + (jefe ? 2 : 0);
+    S.pesoBase = esbirro ? 0 : B.peso * (jefe ? 2 : 1);
     S.devuelto = Math.min(2, debs.length);
     S.pesoMax = S.pesoBase + S.devuelto;
     S.pesoGastado = infos.reduce((a, x) => a + (!esGratis(x) && x.i.peso > 0 ? x.i.peso : 0), 0);
@@ -563,7 +567,7 @@ Object.assign(app, {
     // Estructura
     v.appendChild(this._campo('Estructura', this._seg([['normal', 'Normal'], ['jefe', 'Jefe'], ['horda', 'Horda']], cr.estructura,
       k => { cr.estructura = k; cr.pvAct = null; repintar(); }, 'Estructura')));
-    if (cr.estructura === 'jefe') v.appendChild(this._info('PV ×2 y +2 de Potencial, un Rasgo racial mayor gratis y un objeto mágico de la rareza de su NA. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Sus Aptitudes de Potencial 3 se anuncian; la definitoria, no. Al calibrar el encuentro suma 3 (4 desde NA 6).'));
+    if (cr.estructura === 'jefe') v.appendChild(this._info('PV ×2 y el doble de Potencial, Talentos y PD como un personaje de su NA, un Rasgo racial mayor gratis y un objeto mágico de la rareza de su NA. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Sus Aptitudes de Potencial 3 se anuncian; la definitoria, no. Al calibrar el encuentro suma 3 (4 desde NA 6).'));
     if (cr.estructura === 'horda') {
       const inp = document.createElement('input');
       inp.type = 'number'; inp.min = 2; inp.max = 999; inp.value = cr.miembros; inp.inputMode = 'numeric';
@@ -623,7 +627,7 @@ Object.assign(app, {
     }
     if (S.esbirro) t.push(`Esbirro: a 0 PV queda derrotado (muerto, inconsciente, huido o rendido, a elección de quien lo derribó); no se desangra. Refriega: quien sea de Nivel ${S.na} o más tira cada turno en que ataca su Dado de Refriega (Audaz 1d8, Versátil 1d6, Sagaz 1d4) como daño a un esbirro a su alcance, sin tirada ni Armadura.`);
     if (act === 0) t.push(S.esbirro ? 'A 0 PV: derrotado.' : 'A 0 PV.');
-    else if (!S.esbirro && act <= S.pv / 2) t.push('Por debajo de la mitad: comprueba la Moral' + (cr.rasgos.some(r => r.id === 'fases') ? ' y cambia de Fase' : '') + '.');
+    else if (!S.esbirro && act <= S.pv / 2) t.push('Por debajo de la mitad: comprueba la Moral' + ((cr.plan || '').trim() ? ' y mira su Plan de combate' : '') + '.');
     el.textContent = t.join(' ');
     el.hidden = !t.length;
   },
@@ -1000,7 +1004,7 @@ Object.assign(app, {
     const cifras = this._concretar(i.txt, S);
     if (cifras.length) dcb.appendChild(this.h('div', 'js-grade-block grade-on', cifras.join(' · ')));
     if (r.id === 'uso_de_axiomas') dcb.appendChild(this.h('div', 'js-grade-block grade-on',
-      `Axiomas de hasta Nivel ${Math.min(9, Math.ceil(S.na / 2))} · CD ${S.cd} · Reserva ${S.na * 5} puntos · Esfuerzo hasta ${(S.na <= 6 ? 1 : S.na <= 12 ? 2 : 3) + (S.jefe ? 1 : 0)} (3 puntos cada uno)`));
+      `Tres Axiomas (uno más por cada punto extra de Potencial) de hasta Nivel ${Math.min(9, S.na)} · CD ${S.cd} · Reserva ${S.na * 5} puntos · Esfuerzo hasta ${(S.na <= 6 ? 1 : S.na <= 12 ? 2 : 3) + (S.jefe ? 1 : 0)} (3 puntos cada uno)`));
     if (r.fijo) { card.append(dch, dcb); return card; }
 
     if (i.pide || r.nota) {
@@ -1094,6 +1098,7 @@ Object.assign(app, {
   CAMPOS_SENAL: [
     ['senal', 'La señal', 'senal', 'Lo que el grupo percibe antes de verla: huellas, olor, un silencio, restos.'],
     ['contexto', 'Contexto táctico', '', '¿Qué problema le plantea al grupo? Una o dos frases.'],
+    ['plan', 'Plan de combate', 'giros', 'Desde NA 5: a quién va primero, cómo abre, qué hace si va ganando, si va perdiendo y su última carta.'],
     ['proteccion', 'Protección', '', 'Qué rebaja su Aptitud definitoria: da Ventaja o baja un escalón, nunca la anula.'],
     ['quiere', 'Qué quiere', 'quiere', ''],
     ['pelea', 'Cómo pelea', 'pelea', ''],
@@ -1122,7 +1127,7 @@ Object.assign(app, {
     this.CAMPOS_SENAL.forEach(([k, rot, tabla, ayuda]) => {
       const ta = document.createElement('textarea');
       ta.value = cr[k] || '';
-      ta.style.minHeight = (k === 'contexto' || k === 'senal') ? '64px' : '44px';
+      ta.style.minHeight = (k === 'contexto' || k === 'senal' || k === 'plan') ? '64px' : '44px';
       ta.setAttribute('aria-label', rot);
       if (ayuda) ta.placeholder = ayuda;
       ta.addEventListener('input', () => { cr[k] = ta.value; this._markUnsaved(); this._pintarRevision(this._S); });
@@ -1131,6 +1136,8 @@ Object.assign(app, {
       if (tabla) caja.appendChild(this._botonDado(`Tirar ${rot.toLowerCase()} al azar`, () => {
         let t = this._azar(this.DB.tablas[tabla].filas);
         if (k === 'botin') t = t.replace(/NA × (\d+)/g, (_, n) => String(cr.na * parseInt(n, 10)));
+        // Un giro de estrategia se añade al plan; no lo sustituye
+        if (k === 'plan') t = ((cr.plan || '').trim() ? cr.plan.trim() + '\n' : '') + 'Giro: ' + t;
         ta.value = cr[k] = t;
         this._markUnsaved(); this._pintarRevision(this._S);
       }));
@@ -1139,7 +1146,7 @@ Object.assign(app, {
     v.appendChild(this._pieEdicion('senal'));
   },
 
-  /* ── Notas: jefe, fases y guarida ─────────────────────────────── */
+  /* ── Notas: jefe y guarida ──────────────────────────────────── */
   _esJefe(S) { return S.jefe || this.cr.rasgos.some(r => ['fases', 'guarida', 'victoria_alternativa', 'accion_de_jefe', 'turno_doble'].includes(r.id)); },
   _pintarJefe(S) {
     const card = document.getElementById('fold_jefe'); if (!card) return;
@@ -1154,7 +1161,7 @@ Object.assign(app, {
     v.appendChild(this.h('p', S.jefe && !eco ? 'dir-aviso' : 'dir-nota', eco
       ? `Economía de acciones: ${eco}.`
       : 'Economía de acciones: sin Acción de Jefe ni Turno Doble, necesita un séquito que le compre tiempo.'));
-    [['fases', 'Fases'], ['victoria', 'Victoria alternativa'], ['guarida', 'Su guarida']].forEach(([k, rot]) => {
+    [['victoria', 'Victoria alternativa'], ['guarida', 'Su guarida']].forEach(([k, rot]) => {
       if (!(cr.jefe[k] || '').trim()) return;
       const b = this.h('div', 'dir-bloque');
       b.append(this.h('span', 'fl', rot), this.h('div', 'u-pre-wrap dir-texto', cr.jefe[k]));
@@ -1172,8 +1179,7 @@ Object.assign(app, {
     const cr = this.cr;
     const v = this._vista('jefe', 'edit');
     v.textContent = '';
-    [['fases', 'Fases', 'fases', 'Qué cambia al bajar de la mitad de sus PV.'],
-     ['victoria', 'Victoria alternativa', 'victoria', 'El combate termina si el grupo…'],
+    [['victoria', 'Victoria alternativa', 'victoria', 'El combate termina si el grupo…'],
      ['guarida', 'Su guarida', '', 'Cómo es el lugar y qué hace cuando actúa.']].forEach(([k, rot, tabla, ayuda]) => {
       const ta = document.createElement('textarea');
       ta.value = cr.jefe[k] || ''; ta.placeholder = ayuda; ta.style.minHeight = '56px';
@@ -1202,6 +1208,7 @@ Object.assign(app, {
       (cr.contexto || '').trim() ? 'Contexto táctico escrito.' : 'Falta el contexto táctico.',
       S.nDebs ? `Tiene ${S.nDebs} Debilidad${S.nDebs > 1 ? 'es' : ''}: ¿cómo puede averiguarla${S.nDebs > 1 ? 's' : ''} el grupo?` : 'Sin Debilidades: nada que descubrir.',
       S.noMoral ? 'No tira Moral: anota cuándo deja de pelear.' : `Moral ${S.moral}.`,
+      S.na < 5 || S.esbirro ? 'Por debajo de NA 5 (o esbirro), no lo necesita.' : (cr.plan || '').trim() ? 'Plan de combate escrito.' : 'Falta el Plan de combate.',
     ];
     this.DB.tablas.revision.filas.forEach((q, n) => {
       const fila = this.h('label', 'dir-check');
@@ -1230,6 +1237,7 @@ Object.assign(app, {
     if (def.length && !(cr.proteccion || '').trim()) av.push('Su Aptitud definitoria necesita una línea «Protección» (Notas).');
     if (S.jefe && !S.infos.some(x => x.r.racial)) av.push('Un jefe tiene un Rasgo racial mayor gratuito: márcalo en sus Rasgos.');
     if (S.jefe && !(cr.equipo || '').trim()) av.push('Un jefe lleva un objeto mágico de la rareza de su NA: anótalo en su equipo, con sus bonos sumados a mano.');
+    if (S.na >= 5 && !S.esbirro && !(cr.plan || '').trim()) av.push('Desde NA 5 lleva un Plan de combate (Notas → Señal y contexto).');
     if (S.naEnc !== S.na) av.push(`Encuentro: cuenta como NA ${S.naEnc} al calcular el encuentro.`);
     this._avisosCurva(S).forEach(a => av.push(a));
     if (av.length) av.forEach(a => host.appendChild(this.h('p', 'dir-aviso', a)));

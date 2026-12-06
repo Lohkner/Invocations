@@ -120,7 +120,7 @@
     b.appendChild(el('p', 'wiz-hint', 'Uno o ninguno: cómo se comporta en escena. Su atributo clave es siempre Fuerte: si el tipo no lo tiene, sustituye a uno de los suyos. Algunos marcan también uno Débil.'));
     b.appendChild(app._campo('Estructura', app._seg([['normal', 'Normal'], ['jefe', 'Jefe'], ['horda', 'Horda']], cr().estructura,
       k => { cr().estructura = k; cr().pvAct = null; pintar(); }, 'Estructura')));
-    if (cr().estructura === 'jefe') b.appendChild(app._info('PV ×2 y +2 de Potencial. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Al calibrar el encuentro sube 2 NA.'));
+    if (cr().estructura === 'jefe') b.appendChild(app._info('PV ×2 y el doble de Potencial. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Al calibrar el encuentro sube 2 NA.'));
     if (cr().estructura === 'horda') {
       const inp = document.createElement('input');
       inp.type = 'number'; inp.min = 2; inp.max = 999; inp.value = cr().miembros; inp.inputMode = 'numeric';
@@ -267,7 +267,7 @@
   const RAREZA = na => na <= 5 ? 'Infrecuente, con 1 propiedad' : na <= 8 ? 'Raro, con 2' : na <= 11 ? 'Muy Raro, con 3' : 'Legendario, con 4';
   function pasoJefe(b) {
     const S = app.calcCr(cr());
-    b.appendChild(el('p', 'wiz-hint', 'PV ×2 y +2 de Potencial (ya aplicados). Además: Acción de Jefe, Turno Doble o un séquito; un Rasgo racial mayor gratuito; y un objeto mágico de la rareza de su NA, con sus bonos ya sumados.'));
+    b.appendChild(el('p', 'wiz-hint', 'PV ×2 y el doble de Potencial (ya aplicados), y Talentos y PD como un personaje de su NA, sin gastar Potencial. Además: Acción de Jefe, Turno Doble o un séquito; un Rasgo racial mayor gratuito; y un objeto mágico de la rareza de su NA, con sus bonos ya sumados.'));
     const ids = cr().rasgos.map(r => r.id);
     const eco = ids.includes('accion_de_jefe') ? 'Acción de Jefe' : ids.includes('turno_doble') ? 'Turno Doble' : '';
     b.appendChild(el('p', eco ? 'dir-nota dir-ok' : 'dir-aviso', eco ? `Responde entre los turnos del grupo con ${eco}.` : 'Sin Acción de Jefe ni Turno Doble: añade una en la Biblioteca (Mando y jefes) o dale un séquito.'));
@@ -312,6 +312,18 @@
     ctx.setAttribute('aria-label', 'Contexto táctico');
     ctx.addEventListener('input', () => { cr().contexto = ctx.value; pie(); });
     b.appendChild(app._campo('Contexto táctico', ctx, 'una o dos frases; si no salen, vuelve a sus Rasgos'));
+    if (S.na >= 5 && !S.esbirro) {
+      const plan = document.createElement('textarea');
+      plan.value = cr().plan || ''; plan.style.minHeight = '84px';
+      plan.placeholder = 'Objetivo: a quién va primero. Apertura: qué hace antes de que el grupo reaccione. Si va ganando… Si va perdiendo… Última carta…';
+      plan.setAttribute('aria-label', 'Plan de combate');
+      plan.addEventListener('input', () => { cr().plan = plan.value; pie(); });
+      const cp = el('div', 'dir-con-dado');
+      cp.append(plan, app._botonDado('Giro de estrategia al azar', () => {
+        plan.value = cr().plan = ((cr().plan || '').trim() ? cr().plan.trim() + '\n' : '') + 'Giro: ' + app._azar(app.DB.tablas.giros.filas); pie();
+      }));
+      b.appendChild(app._campo('Plan de combate', cp, 'desde NA 5: objetivo, apertura, si va ganando, si va perdiendo y última carta'));
+    }
     b.appendChild(el('p', 'dir-nota', S.noMoral ? 'Cuándo huye: no tira Moral; anótalo en el contexto.' : `Cuándo huye: Moral ${S.moral} (2d10 por encima, rompe).`));
     const sub = el('div', 'wiz-sub');
     [['habitat', 'Hábitat', 'habitat'], ['quiere', 'Qué quiere', 'quiere'], ['pelea', 'Cómo pelea', 'pelea'], ['botin', 'Lo que deja al caer', 'botinCae']].forEach(([k, rot, tabla]) => {
@@ -343,7 +355,8 @@
       case 4: return c.fuertes.length === 2 ? '' : 'Elige dos atributos Fuertes';
       case 9:
         if (!c.senal.trim()) return 'Toda amenaza tiene señal';
-        return c.contexto.trim() ? '' : 'Escribe el contexto táctico';
+        if (!c.contexto.trim()) return 'Escribe el contexto táctico';
+        return (c.na >= 5 && !app.calcCr(c).esbirro && !(c.plan || '').trim()) ? 'Desde NA 5, escribe su Plan de combate' : '';
     }
     return '';
   }

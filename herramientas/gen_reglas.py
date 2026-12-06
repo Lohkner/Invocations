@@ -325,7 +325,10 @@ POR_NOMBRE = {e['name']: e for _, e in POR_ID.values()}
 print('piezas de biblioteca:', len(POR_ID))
 assert NARRATIVA <= set(POR_ID) and AREA <= set(POR_ID), (NARRATIVA - set(POR_ID), AREA - set(POR_ID))
 for frase in ['De narrativa. Los que solo actúan fuera del combate o sobre la historia: Resurgir, Pesadillas, Corrupción del Lugar, Rastro Falso, Imitación, Mente Colmena, Silenciosa',
-              'si su Potencial no pasa de 1 hasta NA 4, de 2 entre NA 5 y 9, ni de 3 desde NA 10',
+              'es gratuito si la pieza cuesta 1 o menos hasta NA 4, 2 o menos entre NA 5 y 9, o 3 o menos desde NA 10',
+              # 06-12-2026: Potencial = NA + 3 (lo trae la tabla) y el de un jefe, el doble
+              'Cada criatura tiene un presupuesto de Potencial igual a su NA + 3, salvo a NA 0, que no tiene (tabla del Cap. 1); un jefe, el doble',
+              'Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más',
               'Tiene una Aptitud que hace daño a varios a la vez | +3 si es de Potencial 3 y +2 si es de menos; en un jefe, uno menos']:
     find(M, frase)
 
@@ -413,7 +416,7 @@ TABLAS = {}
 def T(k, nombre, filas):
     TABLAS[k] = {'name': nombre, 'filas': filas}
 
-T('fases', 'Fases de jefe (d12)', tabla1(M, 'ROW: | d12 | La transformación'))
+T('giros', 'Giros de estrategia (d12)', tabla1(M, 'ROW: | d12 | El giro'))
 T('guarida', 'Acciones de Guarida (d12)', tabla1(M, 'ROW: | d12 | Acción de Guarida'))
 T('victoria', 'Victoria alternativa (d10): el combate termina si el grupo…', tabla1(M, 'ROW: | d10 | El combate termina si el grupo'))
 T('bandas', 'Composición de bandas (d12)', tabla1(M, 'ROW: | d12 | Composición'))
@@ -449,7 +452,9 @@ T('objHistoria', 'Objeto mágico: las tres preguntas', ['¿Quién lo creó y con
 T('revision', 'Revisión final de una criatura', ['¿Se puede ver venir? Tiene una señal, y sus Aptitudes más peligrosas se anuncian.',
    '¿Obliga a decidir? Si la respuesta óptima es siempre «pegarle más fuerte», le falta algo.',
    '¿Se puede descubrir su punto débil? Si tiene una Debilidad, el grupo tiene forma de averiguarla antes o durante el encuentro.',
-   '¿Sabe cuándo huir? Anota su Moral o la condición en la que abandona la pelea.'])
+   '¿Sabe cuándo huir? Anota su Moral o la condición en la que abandona la pelea.',
+   '¿Tiene un plan? Desde NA 5, su Plan de combate dice a quién va primero, cómo abre y qué hace cuando las cosas cambian.'])
+find(M, '¿Tiene un plan? Desde NA 5, su Plan de combate dice a quién va primero, cómo abre y qué hace cuando las cosas cambian.')
 T('moralMods', 'Modificadores de Moral', ['+2 · Líder especialmente carismático o intimidante', '+3 · Defienden algo que no pueden abandonar',
    '−2 · Han sufrido un Golpe Crítico devastador', '−2 · Su líder acaba de caer', '−1 · El terreno ofrece una huida fácil y visible'])
 T('moralCuando', 'Cuándo comprobar la Moral', ['Cae el líder visible del grupo enemigo.', 'La mitad o más del grupo ha sido incapacitada o muerta.',
@@ -587,7 +592,7 @@ def pesos(c, na):
         if cand: libre = infos[max(cand)[1]][0]
     gratis = lambda r, e: r.get('gratis') or r is auto or r is libre or r.get('racial') or (r.get('especie') and e.get('narrativa'))
     debs = [1 for r, e in infos if not gratis(r, e) and (e.get('tipo') == 'Debilidad' or e['peso'] < 0)]
-    base = 0 if rol.get('esbirro') else NA[str(na)]['peso'] + (2 if c['estructura'] == 'jefe' else 0)
+    base = 0 if rol.get('esbirro') else NA[str(na)]['peso'] * (2 if c['estructura'] == 'jefe' else 1)
     gasto = sum(e['peso'] for r, e in infos if not gratis(r, e) and e['peso'] > 0)
     return gasto, base + min(2, len(debs))
 
@@ -752,6 +757,10 @@ def poner_flags(r, flags):
     if 'racial mayor' in f: r['racial'] = True; r['especie'] = True
 
 
+NUM_PAL = {'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6, 'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10,
+           'once': 11, 'doce': 12, 'trece': 13, 'catorce': 14, 'quince': 15}
+
+
 def leer_encuentro(c, imp, txt):
     """«… cuenta como NA 11; como jefe, 15, y por sus Axiomas, 16.» → el último número."""
     c['encuentroTxt'] = txt
@@ -815,7 +824,13 @@ while j < i1:
                     if nm in POR_NOMBRE:
                         r = rasgo_de(nm, txt=txt)
                         mx = re.search(r'de hasta Nivel (\d)', txt)
-                        if r['id'] == 'uso_de_axiomas' and mx and int(mx.group(1)) >= 4: r['peso'] = 3
+                        if r['id'] == 'uso_de_axiomas':
+                            # 3 si alguno es de Nivel 4 o más, y +1 por cada Axioma pasado del
+                            # tercero (06-12-2026: «cada punto más de Potencial le da uno más»)
+                            mn = re.match(r'Conoce (\w+) Axiomas', txt)
+                            n_ax = NUM_PAL.get(mn.group(1), 3) if mn else 3
+                            pe = (3 if mx and int(mx.group(1)) >= 4 else 2) + max(0, n_ax - 3)
+                            if pe != 2: r['peso'] = pe
                         if r['id'] == 'vulnerabilidad':
                             mm = re.search(r'daño (?:de )?(\w+)', txt)
                             r['nota'] = mm.group(1)
@@ -983,6 +998,13 @@ def leer_actual(L, i0, i1, nivel, fuente):
             errores.append((nombre, 'atributos impresos cambian', imp['attrs'], attrs))
         # Después de los Rasgos: la descripción, «Encuentro.» y «Señales.»
         resto = [x for x in B[ic + 2:] if not x.startswith('ROW: |')]
+        # Desde el 06-12-2026: Plan de combate (desde NA 5) y Talentos (jefes y PNJ
+        # importantes; no gastan Potencial), tal como los escribe el Manual
+        for x in resto:
+            if x.startswith('Plan de combate. '): c['plan'] = x[len('Plan de combate. '):]
+            elif x.startswith('Talentos. '):
+                c['rasgos'] = [r for r in c['rasgos'] if r.get('name') != 'Talentos']
+                c['rasgos'].append({'custom': True, 'name': 'Talentos', 'tipo': 'Rasgo', 'peso': 0, 'txt': x[len('Talentos. '):]})
         isen = next(i for i, x in enumerate(resto) if x.startswith('Señales. '))
         c['senal'] = resto[isen][9:]
         ienc = next((i for i, x in enumerate(resto) if x.startswith('Encuentro. ')), None)
