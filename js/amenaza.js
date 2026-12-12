@@ -1147,6 +1147,9 @@ Object.assign(app, {
   },
 
   /* ── Notas: jefe y guarida ──────────────────────────────────── */
+  /** Tipos sin Rasgos de linaje (el Humanoide): su jefe toma un Talento más en
+      lugar del Rasgo racial mayor (Manual de Monstruos, 12-12-2026). */
+  _sinLinaje(tipo) { return !(tipo.gratis || []).length && !(tipo.elige || []).length && !tipo.gratisFam; },
   _esJefe(S) { return S.jefe || this.cr.rasgos.some(r => ['fases', 'guarida', 'victoria_alternativa', 'accion_de_jefe', 'turno_doble'].includes(r.id)); },
   _pintarJefe(S) {
     const card = document.getElementById('fold_jefe'); if (!card) return;
@@ -1235,7 +1238,7 @@ Object.assign(app, {
     const def = S.infos.filter(x => x.r.definitoria);
     if (S.na >= 3 && !def.length && !S.esbirro) av.push('Desde NA 3 necesita una Aptitud definitoria: marca su Rasgo de especie más fuerte.');
     if (def.length && !(cr.proteccion || '').trim()) av.push('Su Aptitud definitoria necesita una línea «Protección» (Notas).');
-    if (S.jefe && !S.infos.some(x => x.r.racial)) av.push('Un jefe tiene un Rasgo racial mayor gratuito: márcalo en sus Rasgos.');
+    if (S.jefe && !S.infos.some(x => x.r.racial) && !this._sinLinaje(S.tipo)) av.push('Un jefe tiene un Rasgo racial mayor gratuito: márcalo en sus Rasgos.');
     if (S.jefe && !(cr.equipo || '').trim()) av.push('Un jefe lleva un objeto mágico de la rareza de su NA: anótalo en su equipo, con sus bonos sumados a mano.');
     if (S.na >= 5 && !S.esbirro && !(cr.plan || '').trim()) av.push('Desde NA 5 lleva un Plan de combate (Notas → Señal y contexto).');
     if (S.naEnc !== S.na) av.push(`Encuentro: cuenta como NA ${S.naEnc} al calcular el encuentro.`);

@@ -331,6 +331,8 @@ for frase in ['De narrativa. Los que solo actúan fuera del combate o sobre la h
               'Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más',
               'Tiene una Aptitud que hace daño a varios a la vez | +3 si es de Potencial 3 y +2 si es de menos; en un jefe, uno menos']:
     find(M, frase)
+# La app lo aplica en la revisión y en el asistente (amenaza.js → _sinLinaje)
+find(M, 'Si su tipo no tiene Rasgos de linaje, como el Humanoide, toma en su lugar un Talento más.')
 
 # dado de cada familia en la tabla aleatoria
 i = find(M, 'ROW: | d20 | Familia | Dado')

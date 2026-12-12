@@ -272,6 +272,7 @@
     const eco = ids.includes('accion_de_jefe') ? 'Acción de Jefe' : ids.includes('turno_doble') ? 'Turno Doble' : '';
     b.appendChild(el('p', eco ? 'dir-nota dir-ok' : 'dir-aviso', eco ? `Responde entre los turnos del grupo con ${eco}.` : 'Sin Acción de Jefe ni Turno Doble: añade una en la Biblioteca (Mando y jefes) o dale un séquito.'));
     const sub = el('div', 'wiz-sub');
+    if (app._sinLinaje(S.tipo)) sub.appendChild(el('p', 'dir-nota', `${S.tipo.name}: no tiene Rasgos de linaje. En lugar del Rasgo racial mayor, toma un Talento más.`));
     sub.appendChild(el('span', 'fl', 'Rasgo racial mayor — de Potencial 3, o 2 si ninguno encaja'));
     tarjetasRasgos(sub, S, { sel: x => x.r.racial, fn: x => { S.infos.forEach(y => { delete y.r.racial; }); if (!x.r.racial) { x.r.racial = true; x.r.especie = true; } pintar(); } },
       x => x.r.racial ? 'racial mayor ✓' : `Potencial ${x.i.peso}`);

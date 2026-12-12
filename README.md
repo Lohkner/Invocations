@@ -4,6 +4,19 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.5.1 — Manuales del 12-12-2026
+
+`CACHE_VERSION` es `ss-director-v34` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r24`.
+
+- **Jefes sin linaje**: un jefe cuyo tipo no tiene Rasgos de linaje (el
+  Humanoide) toma un Talento más en lugar del Rasgo racial mayor. La revisión
+  final ya no le pide el racial y el asistente lo explica.
+- **Liche**: Cosecha de Almas le da PV temporales por cada muerte cercana, en
+  lugar de Reserva.
+- Pendiente de proponer: la tabla «Efectos improvisados» (Cap. 4), con el daño
+  y la CD de la criatura ya calculados.
+
 ## Novedades v1.5 — Manuales del 06-12-2026
 
 `CACHE_VERSION` es `ss-director-v33` y `RULES_DATA_VERSION`,

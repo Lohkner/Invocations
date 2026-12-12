@@ -5168,7 +5168,7 @@ const DEFAULT_DB = {
      "name": "Talentos",
      "tipo": "Rasgo",
      "peso": 0,
-     "txt": "Contraaxioma (Grado 3), Cosecha de Almas (Grado 3), El Osario (Grado 3), Palidez (Grado 3), Especialista de escuela: Nigromancia, Decadencia y Llamada del Sepulcro. Anula Axiomas con 1d20 + 10 contra 10 + el Nivel del Axioma, por 2 de Reserva, aunque no los vea. Cada muerte a 30 pies le devuelve 3 de Reserva. Alza no-muertos de los caídos, o de las esencias que guarda si no hay cadáveres. Es inmune al Necrótico, que lo cura, y al caer a 0 PV queda latente una hora antes de morir."
+     "txt": "Contraaxioma (Grado 3), Cosecha de Almas (Grado 3), El Osario (Grado 3), Palidez (Grado 3), Especialista de escuela: Nigromancia, Decadencia y Llamada del Sepulcro. Anula Axiomas con 1d20 + 10 contra 10 + el Nivel del Axioma, por 2 de Reserva, aunque no los vea. Cada muerte a 30 pies le da PV temporales iguales al doble del NA de quien muere más su MOD INT. Alza no-muertos de los caídos, o de las esencias que guarda si no hay cadáveres. Es inmune al Necrótico, que lo cura, y al caer a 0 PV queda latente una hora antes de morir."
     }
    ],
    "fuente": "Manual de Monstruos",
