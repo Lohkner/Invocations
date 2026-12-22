@@ -5875,7 +5875,7 @@ const DEFAULT_DB = {
    },
    "idea": "«La puerta era de acero. Ahora es de encaje.»",
    "botin": "Ninguno; un frasco de nanitos inertes vale 100 cr a un ingeniero",
-   "notas": "Rara; común en ruinas tecnológicas · Número: Un grupo de 6 nubes diminutas (NA 1) · Inteligencia: alta, colectiva · Moral: No la tira\n\nLos nanitos se hicieron para reparar: máquinas del tamaño de un grano de polvo que desmontan lo roto y lo vuelven a montar. Sin órdenes, desmontan todo y no montan nada. Se mueven como una nube de humo plateado que zumbea muy bajo, y dejan las superficies perforadas con un dibujo que parece encaje. Siguen buscando a su operador, y a veces obedecen a quien lleva una pieza de su antiguo equipo.\n\nGanchos (d6):\n1 están reparando algo enorme sin que nadie se lo pida\n2 obedecen a quien lleve la placa de su ingeniero muerto\n3 se han comido la única llave de la cámara\n4 han empezado a construir otro enjambre\n5 un mercader quiere un frasco lleno, vivos\n6 uno de los personajes tiene un implante que reconocen como suyo"
+   "notas": "Rara; común en ruinas tecnológicas · Número: Un grupo de 6 nubes diminutas (NA 1) · Inteligencia: alta, colectiva · Moral: No la tira\n\nLos nanitos se hicieron para reparar: máquinas del tamaño de un grano de polvo que desmontan lo roto y lo vuelven a montar. Sin órdenes, desmontan todo y no montan nada. Se mueven como una nube de humo plateado que zumba muy bajo, y dejan las superficies perforadas con un dibujo que parece encaje. Siguen buscando a su operador, y a veces obedecen a quien lleva una pieza de su antiguo equipo.\n\nGanchos (d6):\n1 están reparando algo enorme sin que nadie se lo pida\n2 obedecen a quien lleve la placa de su ingeniero muerto\n3 se han comido la única llave de la cámara\n4 han empezado a construir otro enjambre\n5 un mercader quiere un frasco lleno, vivos\n6 uno de los personajes tiene un implante que reconocen como suyo"
   },
   "lobo": {
    "nombre": "Lobo",
@@ -6022,8 +6022,8 @@ const DEFAULT_DB = {
    "senal": "Nichos vacíos en la cripta · huesos con armadura alineados en el suelo · un tintineo seco en la oscuridad.",
    "notas": "Común en criptas · Número: 2d6 · En su guarida: 80 % · Inteligencia: ninguna · Moral: No la tira\n\nLos esqueletos son los muertos de una cripta que alguien despertó para guardarla, y la siguen guardando cuando ese alguien ya no está. Conservan restos de lo que llevaron en vida —un yelmo, una hebilla, un anillo en un dedo de hueso— y repiten gestos viejos: forman en fila, saludan a una puerta, vuelven a su nicho al terminar. Son un obstáculo de desgaste, no una amenaza individual.\n\nGanchos (d6):\n1 uno de ellos lleva el anillo familiar de alguien del grupo\n2 están en fila ante una puerta y no atacan si nadie la toca\n3 repiten cada noche la batalla en la que murieron\n4 un nigromante los usa de obreros en una mina\n5 solo se mueven cuando suena una campana\n6 uno conserva la voz y pide que lo entierren"
   },
-  "zombie": {
-   "nombre": "Zombie",
+  "zombi": {
+   "nombre": "Zombi",
    "na": 1,
    "tipo": "no_muerto",
    "tam": "mediano",
@@ -6065,7 +6065,7 @@ const DEFAULT_DB = {
     "INT",
     "CAR"
    ],
-   "contexto": "Los zombies son lentos, fáciles de golpear y difíciles de matar definitivamente en el primer intento. Su amenaza es el desgaste numérico y la imprevisibilidad de Obstinación No-muerta: el grupo que cree haber eliminado una amenaza puede encontrarla de pie al inicio del siguiente turno.\n\nEn grupos de 6–10 en un espacio cerrado —como esbirros o como una Horda, no como zombies sueltos—, los zombies convierten el combate en gestión de recursos más que en táctica individual. Útiles para enseñar al grupo la lección contraria a la que enseña un enemigo acorazado: con Guardia 10 y Armadura 0, el zombie es el objetivo ideal para los ataques ligeros y repetidos, que aquí rinden más que un único golpe pesado. Un grupo que aprende a leer Guardia y Armadura antes de elegir cómo pegar acierta el doble de veces.",
+   "contexto": "Los zombis son lentos, fáciles de golpear y difíciles de matar definitivamente en el primer intento. Su amenaza es el desgaste numérico y la imprevisibilidad de Obstinación No-muerta: el grupo que cree haber eliminado una amenaza puede encontrarla de pie al inicio del siguiente turno.\n\nEn grupos de 6–10 en un espacio cerrado —como esbirros o como una Horda, no como zombis sueltos—, los zombis convierten el combate en gestión de recursos más que en táctica individual. Útiles para enseñar al grupo la lección contraria a la que enseña un enemigo acorazado: con Guardia 10 y Armadura 0, el zombie es el objetivo ideal para los ataques ligeros y repetidos, que aquí rinden más que un único golpe pesado. Un grupo que aprende a leer Guardia y Armadura antes de elegir cómo pegar acierta el doble de veces.",
    "manual": {
     "vel": 20
    },
@@ -6092,7 +6092,7 @@ const DEFAULT_DB = {
    "idea": "«Lento. Torpe. Y vuelve a levantarse.»",
    "botin": "Lo que llevaban en vida",
    "senal": "Puertas arañadas por fuera · un olor a tierra mojada · pisadas que arrastran un pie.",
-   "notas": "Común · Número: 1d6 (horda de 6–10 en espacios cerrados) · Inteligencia: ninguna · Moral: No la tira\n\nLos zombies son cuerpos que se niegan a quedarse quietos: por una maldición, un Axioma o algo en el agua. Caminan arrastrando los pies, con la boca abierta y los ojos blancos, y huelen a tierra mojada mucho antes de verse. Con Guardia 10 y Armadura 0 son el blanco ideal para los ataques ligeros y repetidos, que aquí rinden más que un golpe pesado. En grupos de 6 a 10 en un espacio cerrado se juegan como esbirros o como una Horda, no como zombies sueltos, y convierten el combate en gestión de recursos.\n\nGanchos (d6):\n1 la plaga empezó en un pozo y sigue en el agua\n2 uno de ellos lleva una carta que nunca llegó a entregar\n3 un pueblo entero se levantó a la vez a medianoche\n4 alguien los alimenta para que no salgan del sótano\n5 obedecen al sonido de un silbato que alguien tiene\n6 uno camina hacia su casa cada noche, y su familia le abre"
+   "notas": "Común · Número: 1d6 (horda de 6–10 en espacios cerrados) · Inteligencia: ninguna · Moral: No la tira\n\nLos zombis son cuerpos que se niegan a quedarse quietos: por una maldición, un Axioma o algo en el agua. Caminan arrastrando los pies, con la boca abierta y los ojos blancos, y huelen a tierra mojada mucho antes de verse. Con Guardia 10 y Armadura 0 son el blanco ideal para los ataques ligeros y repetidos, que aquí rinden más que un golpe pesado. En grupos de 6 a 10 en un espacio cerrado se juegan como esbirros o como una Horda, no como zombis sueltos, y convierten el combate en gestión de recursos.\n\nGanchos (d6):\n1 la plaga empezó en un pozo y sigue en el agua\n2 uno de ellos lleva una carta que nunca llegó a entregar\n3 un pueblo entero se levantó a la vez a medianoche\n4 alguien los alimenta para que no salgan del sótano\n5 obedecen al sonido de un silbato que alguien tiene\n6 uno camina hacia su casa cada noche, y su familia le abre"
   },
   "orco": {
    "nombre": "Orco",

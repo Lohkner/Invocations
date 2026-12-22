@@ -4,6 +4,18 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.5.2 — Manuales del 21-12-2026
+
+`CACHE_VERSION` es `ss-director-v35` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r25`.
+
+- Los manuales llevan ahora su versión en el nombre (Manual de Monstruos v2,
+  Guía v3, Manual Básico v5…). El generador busca cada libro por su nombre y
+  toma la versión más alta que encuentre en la carpeta.
+- El Zombie de la Guía pasa a llamarse Zombi.
+- Lo demás (Paquetes de concepto en lugar de Vocaciones, Pacto, ortografía)
+  no afecta a Director.
+
 ## Novedades v1.5.1 — Manuales del 12-12-2026
 
 `CACHE_VERSION` es `ss-director-v34` y `RULES_DATA_VERSION`,

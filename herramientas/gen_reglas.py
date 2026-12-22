@@ -49,9 +49,21 @@ def extraer(nombre):
     return txt.split('\n')
 
 
-M = extraer('Stars_and_Sorcery_Manual_de_Monstruos_v1.docx')
-G = extraer('Stars_and_Sorcery_Guia_del_Director_v1.docx')
-MB = extraer('Stars_and_Sorcery_Manual_Basico_v1.docx')
+def libro(nombre):
+    """El docx de un libro, sea cual sea su número de versión: desde el
+    21-12-2026 se llaman «…_Manual_de_Monstruos_v2.docx», «…_Guia_del_Director_v3.docx»…
+    Si hay varios, el de versión más alta."""
+    pref = 'Stars_and_Sorcery_' + nombre + '_v'
+    cand = [f for f in os.listdir(FUENTE) if f.startswith(pref) and f.endswith('.docx') and f[len(pref):-5].isdigit()]
+    assert cand, 'no encuentro ' + pref + '*.docx en ' + FUENTE
+    elegido = max(cand, key=lambda f: int(f[len(pref):-5]))
+    print('libro:', elegido)
+    return elegido
+
+
+M = extraer(libro('Manual_de_Monstruos'))
+G = extraer(libro('Guia_del_Director'))
+MB = extraer(libro('Manual_Basico'))
 # Las piezas del bestiario (Rasgos separados) salen de una copia fija: ver
 # la cabecera de herramientas/bestiario_piezas.txt
 with open(os.path.join(RAIZ, 'herramientas', 'bestiario_piezas.txt'), encoding='utf-8') as f:
@@ -875,7 +887,7 @@ for k, (rid, nota) in VEL_NOTA.items():
 
 # ───────────────────────── Bestiario básico de la Guía ─────────────────────────
 GUIA_TT = {  # el tipo no viene en la Guía: se asigna por lo que la criatura es (el tamaño, sí, y se comprueba)
-    'Lobo': ('bestia', 'mediano'), 'Esqueleto': ('no_muerto', 'mediano'), 'Zombie': ('no_muerto', 'mediano'),
+    'Lobo': ('bestia', 'mediano'), 'Esqueleto': ('no_muerto', 'mediano'), 'Zombi': ('no_muerto', 'mediano'),
     'Orco': ('humanoide', 'mediano'), 'Oso Pardo': ('bestia', 'grande'), 'Azotamente / Mente Devoradora': ('aberracion', 'mediano'),
     'Gigante de la Tormenta': ('gigante', 'enorme'), 'Licántropo / Hombre Lobo': ('monstruosidad', 'mediano'),
     'Caballero de la Muerte': ('no_muerto', 'mediano'), 'Jefe de Tribu': ('humanoide', 'mediano'),
