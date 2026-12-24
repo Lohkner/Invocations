@@ -13,7 +13,7 @@
 /* REGLA DE DESPLIEGUE: sube SIEMPRE esta versión al publicar cualquier
    cambio. El navegador solo detecta actualizaciones si sw.js cambia en
    bytes — con la misma versión, la app queda congelada para siempre. */
-const CACHE_VERSION = 'ss-director-v37';
+const CACHE_VERSION = 'ss-director-v39';
 const FONT_CACHE    = 'ss-director-fonts-v1';
 
 const APP_SHELL = [
@@ -53,6 +53,7 @@ const APP_SHELL = [
   './js/respaldo.js',
   './js/historial.js',
   './js/autocheck.js',
+  './js/capas.js',
   './js/boot.js',
   './Bone_Chill_Icon.webp',
   './icono-192.png',

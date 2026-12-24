@@ -206,7 +206,7 @@ const app = {
 
     // ══ TOUCH ══
     w.addEventListener('touchstart', e => {
-      if (e.touches.length > 1) return;
+      if (e.touches.length > 1 || document.documentElement.classList.contains('con-zoom')) return;
       // Never hijack touches that begin on a text field
       if (e.target.closest('input,textarea,select')) return;
       const t = e.touches[0];

@@ -459,12 +459,12 @@ body{
 .home-footer{display:flex;justify-content:center;align-items:center;padding:4px 0 0;gap:2px}
 .home-footer-btn{
   font-family:var(--fm);font-size:var(--fs-xs);letter-spacing:.02em;text-transform:uppercase;
-  color:var(--border);cursor:pointer;background:transparent;border:none;
+  color:var(--muted);cursor:pointer;background:transparent;border:none;
   display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:var(--r);
   transition:color .15s,background .15s;-webkit-tap-highlight-color:transparent;
   touch-action:manipulation;min-height:44px;
 }
-@media(hover:hover){.home-footer-btn:hover{color:var(--muted);background:rgba(var(--border-rgb),.25)}}
+@media(hover:hover){.home-footer-btn:hover{color:var(--dim);background:rgba(var(--border-rgb),.25)}}
 .home-footer-btn:active{color:var(--dim);background:rgba(var(--border-rgb),.3)}
 .home-footer-sep{width:1px;background:var(--rim);align-self:stretch;margin:6px 0}
 
@@ -618,7 +618,7 @@ body{
 @media(hover:hover){.sdial-danger:hover{border-color:rgba(var(--sangre-rgb),.7);color:#f08090;background:var(--panel);box-shadow:0 4px 18px rgba(0,0,0,.65),0 0 14px rgba(var(--sangre-rgb),.18),inset 0 1px 0 rgba(255,255,255,.04)}}
 
 /* PAGES + NAV */
-.pages-wrapper{flex:1;overflow:hidden;position:relative;min-height:0;touch-action:pan-y}
+.pages-wrapper{flex:1;overflow:hidden;position:relative;min-height:0;touch-action:pan-y pinch-zoom}
 .pages-track{display:flex;height:100%;will-change:transform;-webkit-backface-visibility:hidden}
 .page{
   min-width:100%;width:100%;flex-shrink:0;height:100%;min-height:100%;
@@ -1447,7 +1447,7 @@ input[type=radio]:checked::after{transform:scale(1)}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .set-row-txt{min-width:0}
 .set-lbl{font-family:var(--fd);font-size:var(--fs-md);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.set-hint{display:block;font-family:var(--fm);font-size:var(--fs-xs);color:var(--border);margin-top:2px;line-height:1.45}
+.set-hint{display:block;font-family:var(--fm);font-size:var(--fs-xs);color:var(--muted);margin-top:2px;line-height:1.45}
 
 /* ── Ajustes — legibilidad (el panel se describe en «PANEL DE AJUSTES»,
    al final de la hoja) ── */
@@ -1659,9 +1659,9 @@ dialog::backdrop{background:rgba(var(--void-rgb),.88);backdrop-filter:blur(18px)
 
 /* Swipe drag suppression */
 .pages-track.is-dragging * { pointer-events: none !important; }
-.pages-track button:focus, .pages-track button:focus-visible,
-.pages-track .sbox:focus, .pages-track .svsbox:focus,
-.pages-track .aopt:focus, .pages-track .aopt:focus-visible { outline: none !important; box-shadow: none !important; }
+.pages-track button:focus:not(:focus-visible),
+.pages-track .sbox:focus:not(:focus-visible), .pages-track .svsbox:focus:not(:focus-visible),
+.pages-track .aopt:focus:not(:focus-visible) { outline: none !important; box-shadow: none !important; }
 .pages-track.is-dragging *:focus, .pages-track.is-dragging *:focus-visible { outline: none !important; box-shadow: none !important; }
 
 /* Focus visible */
@@ -1914,9 +1914,9 @@ details[open]>summary::before{content:'▾'}
 
 /* Swipe drag suppression */
 .pages-track.is-dragging *{pointer-events:none!important}
-.pages-track button:focus,.pages-track button:focus-visible,
-.pages-track .sbox:focus,.pages-track .svsbox:focus,
-.pages-track .aopt:focus,.pages-track .aopt:focus-visible{outline:none!important;box-shadow:none!important}
+.pages-track button:focus:not(:focus-visible),
+.pages-track .sbox:focus:not(:focus-visible),.pages-track .svsbox:focus:not(:focus-visible),
+.pages-track .aopt:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 .pages-track.is-dragging *:focus,.pages-track.is-dragging *:focus-visible{outline:none!important;box-shadow:none!important}
 
 /* Focus visible */
@@ -3112,7 +3112,7 @@ input.pillar-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--g
   text-align:right;font-weight:600;color:var(--bright);
   font-variant-numeric:tabular-nums;line-height:1;
 }
-.est4 .e4-sep{color:var(--rim);margin:0 4px;font-size:var(--fs-md)}
+.est4 .e4-sep{color:var(--muted);margin:0 4px;font-size:var(--fs-md)}
 .est4 .e4-max{color:var(--muted);font-size:var(--fs-md);font-variant-numeric:tabular-nums}
 .est4 .e4-row-pv .e4-fin{font-size:1.3125rem !important;font-weight:700}
 .est4 .e4-row-pv .e4-sep{font-size:var(--fs-lg);margin:0 5px}

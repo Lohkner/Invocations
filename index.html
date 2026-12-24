@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <!-- CRITICAL: this inline style fires before any stylesheet and kills the iOS white flash -->
 <style>html,body{background:#06080a!important}*{box-sizing:border-box}</style>
-<!-- maximum-scale=1 evita el auto-zoom de iOS al enfocar inputs pequeños sin
-     bloquear el pellizco (iOS lo permite siempre); user-scalable=no se retira
-     por accesibilidad (WCAG 1.4.4). interactive-widget hace que el teclado en
+<!-- Sin maximum-scale ni user-scalable=no: la página se puede ampliar (WCAG
+     1.4.4). js/capas.js pone maximum-scale=1 solo en iOS, donde evita el salto
+     al enfocar un campo y no impide el pellizco. interactive-widget hace que el teclado en
      pantalla de Android encoja el layout en vez de tapar los controles. -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#06080a">
 <meta name="background-color" content="#06080a">
 <title>S&amp;S Director</title>
@@ -306,7 +306,7 @@
             <summary class="ph">
               <span class="pt">Rasgos y Aptitudes</span>
               <div class="pill-badge" title="Potencial gastado / presupuesto">
-                <span id="peso_gastado" style="color:var(--gold);font-weight:700">0</span><span id="peso_max" style="color:var(--rim)">/0</span>
+                <span id="peso_gastado" style="color:var(--gold);font-weight:700">0</span><span id="peso_max" style="color:var(--muted)">/0</span>
               </div>
             </summary>
             <div class="dir-load">
@@ -329,7 +329,7 @@
           </details>
 
           <details class="panel fold" id="fold_jefe" data-fold="jefe" open hidden>
-            <summary class="ph"><span class="pt">Jefe: fases y guarida</span></summary>
+            <summary class="ph"><span class="pt">Jefe y guarida</span></summary>
             <div id="jefe_summary_view"></div>
             <div id="jefe_edit_view" style="display:none"></div>
           </details>
@@ -697,7 +697,7 @@
   </div>
   <div class="fs-footer">
     <div class="fs-footer-info">
-      Potencial: <span class="mft-count" id="lib_peso">0</span><span id="lib_peso_max" style="color:var(--border)">/0</span>
+      Potencial: <span class="mft-count" id="lib_peso">0</span><span id="lib_peso_max" style="color:var(--muted)">/0</span>
     </div>
     <button class="btn btn-gold" data-action="cerrarBiblioteca"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Confirmar</button>
   </div>
@@ -791,6 +791,7 @@
 <script defer src="js/respaldo.js"></script>
 <script defer src="js/historial.js"></script>
 <script defer src="js/autocheck.js"></script>
+<script defer src="js/capas.js"></script>
 <script defer src="js/boot.js"></script>
 </body>
 </html>

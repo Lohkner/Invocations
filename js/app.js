@@ -168,6 +168,7 @@ Object.assign(app, {
     const s = document.getElementById('app-screen');
     s.dataset.modo = modo;
     this.totalPages = this._paginas().length;
+    this._soloPagina(0);
     this._pageScrolls = {};
     const track = document.getElementById('pages_track');
     if (track) { track.style.transition = 'none'; track.style.transform = 'translateX(0)'; }
@@ -176,6 +177,9 @@ Object.assign(app, {
   _paginas() {
     return [...document.querySelectorAll('#pages_track .page')].filter(p => p.dataset.modo === this.modo);
   },
+  /** Las páginas que no se ven no reciben foco: si lo recibieran, el
+      navegador desplazaría el carril para enseñarlas y lo descolocaría. */
+  _soloPagina(n) { this._paginas().forEach((p, i) => { p.inert = i !== n; }); },
   _nav() { return document.querySelector(`.bnav[data-modo="${this.modo}"]`); },
 
   goToPage(n, snapMs) {
@@ -191,10 +195,14 @@ Object.assign(app, {
     track.style.transform = `translateX(-${n * pageW}px)`;
     const nav = this._nav();
     if (nav) {
-      nav.querySelectorAll('.nbtn').forEach((b, i) => b.classList.toggle('active', i === n));
+      nav.querySelectorAll('.nbtn').forEach((b, i) => {
+        b.classList.toggle('active', i === n);
+        if (i === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
       const thread = nav.querySelector('.nav-thread');
       if (thread) thread.style.transform = `translateX(${n * 100}%)`;
     }
+    this._soloPagina(n);
     const dest = pags[n];
     if (dest) {
       const saved = this._pageScrolls[n];
@@ -238,7 +246,7 @@ Object.assign(app, {
     const lbl = document.getElementById('last_saved_lbl');
     if (lbl) { lbl.textContent = ''; lbl.className = 'last-saved'; }
     const ttl = document.getElementById('app_hdr_ttl');
-    if (ttl) ttl.textContent = 'Stars & Sorcery';
+    if (ttl) ttl.textContent = this.cr.nombre || 'Amenaza nueva';
     this._charLoading = false;
   },
 
@@ -283,7 +291,10 @@ Object.assign(app, {
     const tipo = this.DB.tipos[cr.tipo]?.name || '';
     const tam = this.DB.tamanos[cr.tam]?.name || '';
     const rol = this.DB.roles[cr.rol]?.name || 'Sin Rol';
-    const cuerpo = [tipo, tam && tam !== 'Mediano' ? tam.toLowerCase() : ''].filter(Boolean).join(' ');
+    // «Bestia pequeña», «Gigante enorme»: el tamaño concuerda con el tipo
+    const fem = ['bestia', 'monstruosidad', 'maquina', 'aberracion', 'planta_u_hongo'].includes(cr.tipo);
+    const t = tam.toLowerCase().replace(/o$/, fem ? 'a' : 'o');
+    const cuerpo = [tipo, tam && tam !== 'Mediano' ? t : ''].filter(Boolean).join(' ');
     return [cuerpo, rol].filter(Boolean).join(' · ');
   },
   _etiquetaNA(cr) {

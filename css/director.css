@@ -245,12 +245,13 @@
 .dir-dif-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
 .dir-dif-n{font-family:var(--fd);font-size:var(--fs-2xl);font-weight:700;color:var(--goldb);letter-spacing:.04em;min-width:0;overflow-wrap:anywhere}
 .dir-dif-va{flex:0 0 auto;font-family:var(--fm);font-size:var(--fs-md);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dir-bandas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.dir-bandas{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:4px}
+@media(max-width:350px){.dir-bandas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dir-banda{
-  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-width:0;
   border:1px solid var(--edge);border-radius:var(--r);background:var(--deep);
 }
-.dir-banda-n{font-family:var(--fd);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dir-banda-n{font-family:var(--fd);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0;color:var(--muted);white-space:nowrap}
 .dir-banda-v{font-family:var(--fm);font-size:var(--fs-sm);color:var(--dim);font-variant-numeric:tabular-nums}
 .dir-banda.on{border-color:var(--gold);background:rgba(200,169,110,.12)}
 .dir-banda.on .dir-banda-n,.dir-banda.on .dir-banda-v{color:var(--goldb)}
@@ -387,5 +388,34 @@ select.dir-estado-sel{flex:1;min-width:0;min-height:38px;font-size:var(--fs-sm)}
   .carga-mano img{opacity:1}
   .carga-linea::after{width:100%}
 }
+/* Cuatro cifras en fila; si la letra es grande y no caben, dos y dos */
+#stats_summary_view{container-type:inline-size}
+.dir-stats-cifras{grid-template-columns:repeat(4,minmax(max-content,1fr))}
+.dir-stats-cifras .dir-slbl{letter-spacing:.01em}
+@container (max-width:18.6rem){.dir-stats-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* El nombre de la amenaza en la cabecera: hasta dos líneas */
+#app-screen[data-modo="ficha"] .app-hdr-ttl{
+  font-family:var(--fd);font-weight:600;
+  white-space:normal;line-height:1.15;overflow-wrap:anywhere;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+}
+
+#app-screen[data-modo="ficha"] .last-saved:empty{display:none}
+
+/* Sin imagen, el retrato se queda en un emblema: así los PV se ven al abrir
+   la ficha. Con imagen manda el tamaño elegido en Ajustes. */
+#personal_summary_view .port-card:has(img[src^="data:image/svg+xml"]){width:96px;height:96px}
+
+/* Plan de combate, por partes */
+.dir-plan-p + .dir-plan-p{margin-top:8px}
+.dir-plan-r{color:var(--goldb);font-weight:600}
+
+/* Con la tarjeta abierta, el Potencial ya sale en su barra */
+#fold_rasgos[open] > summary > .pill-badge{display:none}
+
+/* Con la página ampliada, el dedo mueve la vista en todas direcciones */
+.con-zoom .pages-wrapper{touch-action:auto}
+
 /* Zona táctil de 44 px de alto en los interruptores, sin cambiar su aspecto */
 .toggle-btn::before{content:"";position:absolute;inset:-10px -4px}

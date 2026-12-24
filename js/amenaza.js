@@ -427,6 +427,7 @@ Object.assign(app, {
     if (todo) this._editar_personal();
     const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
     set('sum_name_ov', cr.nombre || 'Sin nombre');
+    if (this.modo === 'ficha') set('app_hdr_ttl', cr.nombre || 'Amenaza nueva');
     set('sum_lvl_ov', [this._etiquetaNA(cr), this.DB.roles[cr.rol]?.name].filter(Boolean).join(' · '));
     // La tarjeta pone sus propias comillas: sin las «» de la frase del bestiario
     set('sum_bio_ov', (cr.idea || '').trim().replace(/^«\s*([\s\S]*?)\s*»$/, '$1'));
@@ -1116,9 +1117,23 @@ Object.assign(app, {
     }
     hay.forEach(([k, rot]) => {
       const b = this.h('div', 'dir-bloque');
-      b.append(this.h('span', 'fl', rot), this.h('div', 'u-pre-wrap dir-texto', cr[k]));
+      b.append(this.h('span', 'fl', rot), k === 'plan' ? this._planPorPartes(cr[k]) : this.h('div', 'u-pre-wrap dir-texto', cr[k]));
       v.appendChild(b);
     });
+  },
+  /** El Plan de combate, una línea por parte (Objetivo, Apertura…): se
+      consulta en plena partida. Solo cambia cómo se ve, no el texto. */
+  _planPorPartes(txt) {
+    const caja = this.h('div', 'dir-texto');
+    const partes = /(?=(?:Objetivo|Apertura|Si va ganando|Si va perdiendo|Última carta|Giro): )/;
+    String(txt).split(partes).map(t => t.trim()).filter(Boolean).forEach(t => {
+      const m = t.match(/^(Objetivo|Apertura|Si va ganando|Si va perdiendo|Última carta|Giro): ([\s\S]*)$/);
+      const p = this.h('div', 'u-pre-wrap dir-plan-p');
+      if (m) p.append(this.h('span', 'dir-plan-r', m[1] + ': '), document.createTextNode(m[2]));
+      else p.textContent = t;
+      caja.appendChild(p);
+    });
+    return caja;
   },
   _editar_senal() {
     const cr = this.cr;

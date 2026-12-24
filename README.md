@@ -1,8 +1,34 @@
-# S&S Director — v1.5
+# S&S Director — v1.6
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.6.1 — Retrato vacío
+
+`CACHE_VERSION` es `ss-director-v39`.
+
+- Sin imagen, el retrato de la ficha se queda en un emblema de 96 px y los PV
+  se ven al abrirla. Con imagen conserva el tamaño elegido en Ajustes.
+
+## Novedades v1.6 — Pulido de la interfaz
+
+`CACHE_VERSION` es `ss-director-v38`.
+
+- **Atrás** (el de Android o el del navegador) cierra lo que esté abierto
+  encima —aviso, Ajustes, tirada, panel— y luego vuelve al inicio; si la ficha
+  tiene cambios sin guardar, avisa (`js/capas.js`).
+- **Teclado**: el foco se ve dentro de la ficha y la Mesa, y ya no se escapa a
+  pantallas o pestañas tapadas (`inert`).
+- **Lectura**: la nota de «Jugadores que empiezan», «Importar», «Editor de
+  reglas» y el máximo de Potencial usan un tono legible. Se puede ampliar con
+  los dedos también en Android.
+- **Plan de combate** por partes: Objetivo, Apertura, Si va ganando, Si va
+  perdiendo y Última carta, una debajo de otra. El texto no cambia.
+- **Cabecera** de la ficha con el nombre de la amenaza.
+- «Peligroso» ya no se corta en la Mesa; las cifras de Estadísticas pasan a dos
+  filas si la letra es grande; el tamaño concuerda («Bestia diminuta»); el
+  Potencial sale una sola vez con la tarjeta abierta.
 
 ## Novedades v1.5.4 — La frase en el bestiario
 
@@ -528,6 +554,7 @@ al terminar.
 | `js/editor.js` | Editor de reglas |
 | `js/storage.js` | IndexedDB `ss-director` (claves `ssd_*`) |
 | `js/respaldo.js` · `historial.js` · `plegables.js` · `autocheck.js` | Copias, tiradas, tarjetas plegables, autodiagnóstico |
+| `js/capas.js` | Botón Atrás, foco del teclado en lo que se ve y zoom |
 | `herramientas/` | `gen_reglas.py` (lee los .docx), `gen_temas.py`, `gen_iconos.py`, `crlf.py`, `verify.py` |
 
 Los datos viven en el dispositivo: amenazas, Mesa, reglas editadas y fondos en
