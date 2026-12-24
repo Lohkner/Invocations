@@ -5366,7 +5366,7 @@ const DEFAULT_DB = {
     },
     {
      "id": "nunca_desprevenida",
-     "txt": "Dentro de su tierra siente quién cruza sus fronteras y no puede ser sorprendido. Fuera de ella pierde esto y su Prohibición."
+     "txt": "Dentro de su tierra siente quién cruza sus fronteras y no puede quedar Desprevenido. Fuera de ella pierde esto y su Prohibición."
     },
     {
      "id": "vuelo",
@@ -6237,7 +6237,7 @@ const DEFAULT_DB = {
    },
    "idea": "«No vino a por ti. Tú viniste a por él.»",
    "botin": "Ninguno; la piel vale 20 cr",
-   "senal": "Cortezas arañadas a dos metros de altura · colmenas destrozadas · un olor fuerte a almizcle.",
+   "senal": "Cortezas arañadas a siete pies de altura · colmenas destrozadas · un olor fuerte a almizcle.",
    "notas": "Infrecuente · Número: 1 (con 1d2 crías) · En su guarida: 25 % · Inteligencia: animal · Moral: No la tira\n\nEl oso pardo es una amenaza de territorio, no de mazmorra. Aparece porque el grupo entró en su zona, porque hay crías cerca o porque guarda, sin saberlo, algo que el grupo necesita. Es enorme, de pelo castaño con las puntas plateadas, y se levanta sobre dos patas para mirar antes de cargar. Con crías cerca, el encuentro se vuelve un dilema: matar a un animal que defiende a los suyos. No acercarse a las crías es la mejor protección.\n\nGanchos (d6):\n1 tiene una flecha vieja clavada y ataca a cualquier humano\n2 duerme en la cueva que el grupo necesita atravesar\n3 sus crías están atrapadas en una trampa de cazador\n4 es el oso de un circo que escapó y sabe hacer trucos\n5 un druida lo protege y pide que no le hagan daño\n6 está enfermo y bajó al pueblo por hambre"
   },
   "azotamente": {
@@ -6854,7 +6854,7 @@ const DEFAULT_DB = {
    "idea": "«No vino a pelear. Vino a ver cuántos son.»",
    "botin": "1d6 cr y un mapa de la zona con marcas",
    "senal": "Ramas rotas a la altura de los ojos · una hoguera apagada con tierra · un pájaro que no deja de chillar en la misma rama.",
-   "notas": "Común · Número: 1d2 · Inteligencia: media · Moral: 12\n\nEl Batidor casi nunca es el combate: es lo que decide si hay combate. Viste de pardo, lleva arco corto y poca carga, y conoce la zona mejor que nadie. Ponlo antes del encuentro principal y deja que el grupo decida si lo persigue (p. 42), lo deja ir o lo espera en una emboscada. Un batidor capturado sabe mucho y dice poco, salvo que le ofrezcan algo mejor que su paga.\n\nGanchos (d6):\n1 trabaja para el enemigo del grupo y lleva su sello\n2 es un niño que hace de explorador para su aldea\n3 busca al grupo para entregarle un mensaje\n4 huye de su propio bando y quiere desertar\n5 lleva días siguiendo al grupo y sabe sus nombres\n6 es el único superviviente de una patrulla"
+   "notas": "Común · Número: 1d2 · Inteligencia: media · Moral: 12\n\nEl Batidor casi nunca es el combate: es lo que decide si hay combate. Viste de pardo, lleva arco corto y poca carga, y conoce la zona mejor que nadie. Ponlo antes del encuentro principal y deja que el grupo decida si lo persigue (Cap. 6), lo deja ir o lo espera en una emboscada. Un batidor capturado sabe mucho y dice poco, salvo que le ofrezcan algo mejor que su paga.\n\nGanchos (d6):\n1 trabaja para el enemigo del grupo y lleva su sello\n2 es un niño que hace de explorador para su aldea\n3 busca al grupo para entregarle un mensaje\n4 huye de su propio bando y quiere desertar\n5 lleva días siguiendo al grupo y sabe sus nombres\n6 es el único superviviente de una patrulla"
   },
   "enjambre_de_ratas": {
    "nombre": "Enjambre de Ratas",
@@ -7172,7 +7172,7 @@ const DEFAULT_DB = {
    "filas": [
     "Huesos roídos y ordenados",
     "Silencio total: ni pájaros",
-    "Marcas de garras a tres metros",
+    "Marcas de garras a diez pies",
     "Un olor dulce, a fruta pasada",
     "Hilos o secreciones",
     "Ganado desaparecido",

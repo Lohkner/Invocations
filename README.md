@@ -4,6 +4,22 @@ La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
 
+## Novedades v1.5.4 — La frase en el bestiario
+
+`CACHE_VERSION` es `ss-director-v37`.
+
+- La lista del bestiario muestra la frase con la que el Manual abre cada
+  criatura, en lugar de su contexto táctico (que sigue en Notas).
+
+## Novedades v1.5.3 — Manuales del 24-12-2026
+
+`CACHE_VERSION` es `ss-director-v36` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r26`.
+
+- Solo textos: el Arconte «no puede quedar Desprevenido» en su tierra, las
+  señales que iban en metros pasan a pies y la nota del Batidor remite al
+  Cap. 6. Cifras, fórmulas y tablas sin cambios.
+
 ## Novedades v1.5.2 — Manuales del 21-12-2026
 
 `CACHE_VERSION` es `ss-director-v35` y `RULES_DATA_VERSION`,
@@ -26,8 +42,6 @@ sin build, sin dependencias, funciona sin conexión.
   final ya no le pide el racial y el asistente lo explica.
 - **Liche**: Cosecha de Almas le da PV temporales por cada muerte cercana, en
   lugar de Reserva.
-- Pendiente de proponer: la tabla «Efectos improvisados» (Cap. 4), con el daño
-  y la CD de la criatura ya calculados.
 
 ## Novedades v1.5 — Manuales del 06-12-2026
 

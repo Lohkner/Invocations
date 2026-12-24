@@ -866,7 +866,8 @@ Object.assign(app, {
           const c = this.normalizarCr(this.DB.bestiario[k]);
           const ya = !!roster[c.nombre];
           return { k, nombre: c.nombre, etiqueta: ya ? '✓ en tus amenazas' : this._etiquetaNA(c),
-            texto: (c.contexto || '').split('\n')[0], sub: this._lineaCr(c) + ' · ' + (c.fuente || ''), sel: ya };
+            // La frase con la que el Manual abre cada criatura; sin ella, su contexto
+            texto: c.idea || (c.contexto || '').split('\n')[0], sub: this._lineaCr(c) + ' · ' + (c.fuente || ''), sel: ya };
         });
       },
       alElegir: k => {

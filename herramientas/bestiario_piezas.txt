@@ -439,7 +439,7 @@ Contexto táctico. Aliento, vuelo y acciones entre turnos: el dragón no deja al
 Extraplanar · Grande · Comandante · PV 195 · Guardia 17 · Armadura 5 · Velocidad 30 pies, vuelo 60 pies · Iniciativa +2 · Ataque +11 · Daño 4d6+8 y 3d6+8 Radiante (lanza de la ley) · PA 5 · CD 24 · Moral 21
 FUE +6 · DES +2 · CON +2 · INT +2 · SAB +2 · CAR +5 · Salvaciones fuertes: CAR +10, FUE +11
 (Telepatía; Resistencia a Radiante y Fuego.) Aura de Mando.
-Nunca Desprevenida. Dentro de su tierra siente quién cruza sus fronteras y no puede ser sorprendido. Fuera de ella pierde esto y su Prohibición.
+Nunca Desprevenida. Dentro de su tierra siente quién cruza sus fronteras y no puede quedar Desprevenido. Fuera de ella pierde esto y su Prohibición.
 Vuelo. Vuela a 60 pies.
 Prohibición (especie, definitoria). 2 PA · Ud6: declara una acción prohibida —atacar, mentir, huir o usar Axiomas de una escuela— en 60 pies, hasta el final de su próximo turno. Quien la haga recibe 4d6 Radiante (Salvación CAR CD 24 mitad). La anuncia en voz alta: siempre se sabe qué está prohibido.
 Uso de Axiomas. Conoce seis Axiomas de Divinidad de hasta Nivel 9: Misión Sagrada, Expulsar el Mal, Muro de Espadas, Llama del Juicio, Sello Sagrado y Palabra Sagrada; CD 24 (25 con su Símbolo), Reserva 55, Esfuerzo hasta 2.
