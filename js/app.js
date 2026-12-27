@@ -31,7 +31,7 @@ Object.assign(app, {
     stats:    { card: 'fold_stats',    campos: ['manual', 'pvAct'] },
     defensa:  { card: 'fold_defensa',  campos: ['manual', 'resisteTodo'] },
     attack:   { card: 'fold_ataques',  campos: ['ataqueNombre', 'danoTipo', 'manual'] },
-    saves:    { card: 'fold_salv',     campos: ['fuertes', 'debiles', 'moralNoTira', 'pvAct'] },
+    saves:    { card: 'fold_salv',     campos: ['fuertes', 'debiles', 'temple', 'moralNoTira', 'manual', 'pvAct'] },
     senal:    { card: 'fold_senal',    campos: ['senal', 'contexto', 'habitat', 'quiere', 'pelea', 'botin'] },
     jefe:     { card: 'fold_jefe',     campos: ['jefe'] },
   },

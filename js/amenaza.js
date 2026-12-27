@@ -25,6 +25,8 @@ Object.assign(app, {
   /* Rasgos que cambiaron de nombre en el Manual (Estúpida → Crédula, 2-10-2026) */
   RASGO_ANTES: { estupida: 'credula' },
   ORDEN_TAM: ['diminuto', 'pequeno', 'mediano', 'grande', 'enorme', 'colosal'],
+  /* La Moral es el temple de la criatura, no su NA (Cap. 1, 27-12-2026) */
+  TEMPLES: [[9, 'Huye a la primera'], [11, 'Cobarde'], [13, 'Corriente'], [15, 'Firme'], [17, 'Feroz'], [19, 'Casi nunca cede']],
   UD: ['Ud12', 'Ud10', 'Ud8', 'Ud6', 'Ud4'],
 
   /* ── Modelo ───────────────────────────────────────────────────── */
@@ -33,7 +35,7 @@ Object.assign(app, {
       v: 2, nombre: '', idea: '', retrato: '',
       na: 1, tipo: 'bestia', tam: 'mediano', rol: '', estructura: 'normal', miembros: 6,
       fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '',
-      rasgos: [], moralNoTira: false, pvAct: null,
+      rasgos: [], temple: 13, moralNoTira: false, pvAct: null,
       senal: '', contexto: '', proteccion: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
       plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
@@ -74,7 +76,7 @@ Object.assign(app, {
   normalizarCr(d) {
     const base = {
       v: 2, nombre: '', idea: '', retrato: '', na: 1, tipo: 'bestia', tam: 'mediano', rol: '', estructura: 'normal',
-      miembros: 6, fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '', rasgos: [], moralNoTira: false, pvAct: null,
+      miembros: 6, fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '', rasgos: [], temple: 13, moralNoTira: false, pvAct: null,
       senal: '', contexto: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
       plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
@@ -107,6 +109,15 @@ Object.assign(app, {
     }
     cr.debiles = Array.isArray(d.debiles) ? lista(d.debiles).filter(a => !cr.fuertes.includes(a)) : this._debilesDe(cr, cr.fuertes);
     cr.moralNoTira = !!d.moralNoTira;
+    // Las guardadas antes del 27-12-2026 no llevan temple: el de su ficha del
+    // bestiario si vienen de él; si no, 13, el de una criatura corriente.
+    const t = parseInt(d.temple, 10);
+    if (this.TEMPLES.some(x => x[0] === t)) cr.temple = t;
+    else {
+      const f = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === d.nombre);
+      if (f && f.temple) cr.temple = f.temple;
+      if (f && f.moralNoTira) cr.moralNoTira = true;
+    }
     cr.resisteTodo = !!d.resisteTodo;
     cr.pvAct = !antigua && Number.isFinite(parseInt(d.pvAct, 10)) ? Math.max(0, parseInt(d.pvAct, 10)) : null;
     cr.manual = {};
@@ -146,8 +157,10 @@ Object.assign(app, {
         o.mod = {};
         ['a', 'g', 'vel', 'pa', 'moral'].forEach(k => { const n = parseInt(r.mod[k], 10); if (Number.isFinite(n)) o.mod[k] = n; });
       }
-      const ar = parseInt(r.area, 10);
-      if (Number.isFinite(ar) && ar > 0) o.area = Math.min(3, ar);   // Aptitud de área de la Guía: lo que suma al encuentro
+      if (r.area) o.area = true;                                     // Aptitud de daño en área
+      if (r.quita === 'uno' || r.quita === 'varios') o.quita = r.quita;   // quita turnos, a uno o a varios
+      const se = parseInt(r.sumaEnc, 10);
+      if (Number.isFinite(se) && se > 0) o.sumaEnc = Math.min(5, se);     // lo que suma al encuentro por su cuenta
       if (r.axiomas) o.axiomas = true;
     } else {
       o.id = String(r.id).slice(0, 60);
@@ -159,7 +172,7 @@ Object.assign(app, {
       if (r.txt) o.txt = s(r.txt);
     }
     if (r.nota) o.nota = s(r.nota).slice(0, 160);
-    if (r.gratis) { o.gratis = true; o.origen = r.origen === 'plantilla' ? 'plantilla' : 'tipo'; }
+    if (r.gratis) { o.gratis = true; o.origen = ['plantilla', 'manual'].includes(r.origen) ? r.origen : 'tipo'; }
     // Rasgos de especie (Cap. 2): la Aptitud definitoria es la más fuerte de ellos;
     // el racial mayor es la segunda pieza gratuita de un jefe.
     if (r.especie || r.definitoria || r.racial) o.especie = true;
@@ -184,14 +197,14 @@ Object.assign(app, {
   rasgoInfo(r) {
     if (r.custom) {
       return { name: r.name, tipo: r.tipo, peso: r.peso || 0, txt: r.txt || '', coste: r.coste || '', frec: r.frec || '',
-               fam: '', mod: r.mod || null, custom: true };
+               fam: '', mod: r.mod || null, custom: true, area: !!r.area, quita: r.quita || '' };
     }
     const hit = this._libIdx()[r.id];
     if (!hit) return { name: r.id, tipo: 'Rasgo', peso: 0, txt: r.txt || '', coste: '', frec: '', fam: '', mod: null, perdido: true };
     const e = hit.e;
     return { name: e.name, tipo: e.tipo, peso: r.peso != null ? r.peso : (e.peso || 0), txt: r.txt || e.txt || '', txtBase: e.txt || '', coste: e.coste || '',
              frec: e.frec || '', fam: hit.fam, mod: e.mod || null, pide: e.pide || '', multi: !!e.multi,
-             narrativa: !!e.narrativa, area: !!e.area };
+             narrativa: !!e.narrativa, area: !!e.area, cada: e.cada || 0, mitad: !!e.mitad, quita: e.quita || '' };
   },
 
   /** Rasgos gratuitos del tipo: fuera los del tipo anterior, dentro los nuevos. */
@@ -249,7 +262,7 @@ Object.assign(app, {
     let especieLibre = tipo.alientoGratis ? (infos.find(x => x.r.id === 'aliento') || null) : null;
     if (!especieLibre) especieLibre = infos.filter(x => x.r.especie && !x.r.gratis && !x.r.racial && !x.i.narrativa && x.i.peso > 0 && x.i.peso <= tope)
       .sort((a, b) => b.i.peso - a.i.peso)[0] || null;
-    const motivoGratis = x => x.r.gratis ? (x.r.origen === 'plantilla' ? 'plantilla' : 'de tipo') : x === autoGratis ? 'de tipo'
+    const motivoGratis = x => x.r.gratis ? (x.r.origen === 'plantilla' ? 'plantilla' : x.r.origen === 'manual' ? 'gratis' : 'de tipo') : x === autoGratis ? 'de tipo'
       : x === especieLibre || (x.r.especie && x.i.narrativa) ? 'especie' : (jefe && x.r.racial) ? 'racial mayor' : '';
     const esGratis = x => !!motivoGratis(x);
     const suma = k => infos.reduce((a, x) => a + ((x.i.mod && Number(x.i.mod[k])) || 0), 0);
@@ -292,7 +305,7 @@ Object.assign(app, {
       ataque: B.pb + pega,
       dano: ataques.map(n => this._fmtDano({ n, caras: dBase.caras, bono })).join(' y '),
       pa, vel: Math.max(0, 30 + (rol.vel || 0) + suma('vel')), ini: mod.DES + (rol.ini || 0),
-      moral: 10 + na + suma('moral'),
+      moral: (cr.temple || 13) + suma('moral'),
       cd: 8 + B.pb + Math.floor(na / 2) + Math.max(...(fuertes.length ? fuertes : this.ATTRS).map(a => mod[a])),
     };
 
@@ -306,8 +319,11 @@ Object.assign(app, {
     S.aMano = Object.keys(calc).filter(k => M[k] != null && M[k] !== '' && String(M[k]) !== String(calc[k]));
     S.danoBase = B.dano;
     S.danoAtaques = (this._parseDanos(S.dano) || []).map(d => this._fmtDano(d));
-    S.noMoral = !!cr.moralNoTira || tipo.noMoral === 'nunca' || esbirro || cat.INT === 'D' ||
+    S.noMoral = !!cr.moralNoTira || tipo.noMoral === 'nunca' || esbirro ||
       infos.some(x => x.i.mod && x.i.mod.noMoral) || (horda && cr.rasgos.some(r => r.id === 'enjambre'));
+
+    // Esfuerzo (Cap. 1): su Límite por turno. Ni los esbirros ni las de NA 0 lo usan.
+    S.esfuerzo = esbirro || na < 1 ? 0 : (na <= 6 ? 1 : na <= 12 ? 2 : 3) + (jefe ? 1 : 0);
 
     // Potencial (Cap. 3): presupuesto por NA, +2 el jefe; cada Debilidad devuelve 1, hasta 2
     const debs = infos.filter(x => !esGratis(x) && (x.i.tipo === 'Debilidad' || x.i.peso < 0));
@@ -319,15 +335,28 @@ Object.assign(app, {
     S.nDebs = debs.length;
 
     // NA de encuentro (Cap. 4): su NA (la horda, el efectivo) + 1 por cada 2 de
-    // exceso de Potencial + jefe 3 (4 desde NA 6) + su Aptitud de daño en área
-    // (3 si es de Potencial 3, 2 si es de menos; en un jefe, uno menos; solo la
-    // mayor) + 1 si es Enorme o Colosal + 1 si usa Axiomas.
-    let area = 0;
-    infos.forEach(x => { area = Math.max(area, x.i.area ? (x.i.peso >= 3 ? 3 : 2) : (Number(x.r.area) || 0)); });
-    S.area = jefe ? Math.max(0, area - 1) : area;
+    // exceso de Potencial + jefe 3 (4 desde NA 7) + su Aptitud de área o la que
+    // quita turnos, la mayor + 1 si es Enorme o Colosal + 1 si usa Axiomas.
+    //   Área: 3 (4 desde NA 6), uno menos en un jefe y uno menos si no tira más
+    //   dados que su Ataque Normal. Quitar turnos: 1 desde NA 6, y 1 si alcanza a varios.
+    S.danoArea = i => {      // los dados y el bono de una pieza de área de la Biblioteca
+      const n = i.mitad ? dBase.n / 2 : dBase.n + (i.cada ? Math.floor(na / i.cada) : 0);
+      return { n, caras: dBase.caras, bono: /más su MOD/.test(i.txtBase || '') ? pega : 0 };
+    };
+    S.area = 0; S.quita = 0;
+    infos.forEach(({ i }) => {
+      if (i.area) {
+        const m = i.custom ? String(i.txt).match(/(\d+)d\d/) : null;
+        const n = i.custom ? (m ? +m[1] : Infinity) : S.danoArea(i).n;
+        S.area = Math.max(S.area, (na >= 6 ? 4 : 3) - (jefe ? 1 : 0) - (n <= nDados ? 1 : 0));
+      }
+      if (i.quita) S.quita = Math.max(S.quita, (na >= 6 ? 1 : 0) + (i.quita === 'varios' ? 1 : 0));
+    });
+    S.jefeEnc = jefe ? (na >= 7 ? 4 : 3) : 0;
+    S.otrosEnc = infos.reduce((s, x) => s + (Number(x.r.sumaEnc) || 0), 0);
     S.axiomas = infos.some(x => x.r.id === 'uso_de_axiomas' || x.r.axiomas);
     // +1 si resiste casi todo el daño del grupo y el grupo no tiene cómo evitarlo (lo decide el Director)
-    S.naEnc = na + Math.floor(S.exceso / 2) + (jefe ? (na >= 6 ? 4 : 3) : 0) + S.area + (tam.naEnc || 0) + (S.axiomas ? 1 : 0) + (cr.resisteTodo ? 1 : 0);
+    S.naEnc = na + Math.floor(S.exceso / 2) + S.jefeEnc + Math.max(S.area, S.quita) + S.otrosEnc + (tam.naEnc || 0) + (S.axiomas ? 1 : 0) + (cr.resisteTodo ? 1 : 0);
     S.cuenta = esbirro ? .25 : 1;
     return S;
   },
@@ -809,6 +838,7 @@ Object.assign(app, {
       ? `Con ${S.pa} PA, dos Ataques Normales. Es su tope por turno: no lo supera aunque le sobren PA.`
       : 'Daño por turno: un Ataque Normal con todos los dados; el PA que sobra es para moverse o una Aptitud de 1 PA.') +
       ` Un ataque de Reacción o de 1 PA hace la mitad de los dados. Daño base de su NA: ${S.danoBase}.`));
+    if (S.esfuerzo) v.appendChild(this.h('p', 'dir-nota', `Esfuerzo ${S.esfuerzo}: una vez por turno y sin coste, en un ataque o una Aptitud; decláralo antes de tirar. Cada uno: +4 al daño, +2 a la tirada o a la CD (solo una vez), un objetivo más, el doble de alcance o un escalón más de duración.`));
     this._notasAMano(v, S, ['ataque', 'dano']);
   },
   _editar_attack() {
@@ -852,6 +882,14 @@ Object.assign(app, {
     v.appendChild(this.h('p', 'dir-nota', S.noMoral
       ? 'No tira Moral: huye o se detiene cuando la pelea deja de tener sentido para ella.'
       : 'Moral: tira 2d10; si supera la Puntuación, rompe. Compruébala al caer su líder, al perder la mitad del grupo o tras un golpe que le quite media vida.'));
+  },
+  /** El temple, del que sale su Moral. Lo usan la ficha y el asistente. */
+  _campoTemple(alCambiar) {
+    const cr = this.cr;
+    const c = this._campo('Temple', this._select(this.TEMPLES.map(([n, t]) => [String(n), `${n} · ${t}`]), String(cr.temple),
+      v => { cr.temple = parseInt(v, 10); delete cr.manual.moral; alCambiar(); }, 'Temple: su Moral'), 'su Moral');
+    c.style.marginTop = '12px';
+    return c;
   },
   tirarMoral(puntuacion, etiqueta) {
     const a = this._d(10), b = this._d(10);
@@ -898,11 +936,12 @@ Object.assign(app, {
     const S = this.calcCr(cr);
     v.appendChild(this.h('p', 'wiz-hint', `Fuerte ${this._signo(S.B.fuerte)} · Normal ${this._signo(S.B.normal)} · Débil ${this._signo(S.B.debil)}. Su tipo da como Fuertes ${S.tipo.fuertesTxt || '—'} y sugiere como Débiles ${S.tipo.atrDeb || '—'}; la clave del Rol siempre es Fuerte.`));
     this._editorAtributos(v, () => { this.cambio(); this._editar_saves(); });
-    const forzada = S.tipo.noMoral === 'nunca' || S.esbirro || S.cat.INT === 'D';
+    const forzada = S.tipo.noMoral === 'nunca' || S.esbirro;
+    if (!forzada && !cr.moralNoTira) v.appendChild(this._campoTemple(() => { this.cambio(); this._editar_saves(); }));
     const fila = this.h('div', 'set-row dir-fila-toggle');
     const txt = this.h('div', 'set-row-txt');
     txt.append(this.h('span', 'set-lbl', 'No tira Moral'),
-      this.h('span', 'set-hint', forzada ? 'Con INT Débil, por su tipo o por ser esbirro, nunca la tira.' : 'Para la que huye o se detiene sin tirada cuando la pelea deja de compensar.'));
+      this.h('span', 'set-hint', forzada ? 'Por su tipo o por ser esbirro, nunca la tira.' : 'Para la que carece de mente o de miedo.'));
     const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
     tg.setAttribute('aria-pressed', String(forzada || cr.moralNoTira));
     tg.setAttribute('aria-label', 'No tira Moral');
@@ -922,14 +961,33 @@ Object.assign(app, {
     const [sim] = this._tipoPieza(i.tipo);
     return [sim + ' ' + i.tipo, i.coste, i.frec].filter(Boolean).join(' · ');
   },
+  /** Fallo grave (Cap. 3): fallar por 5 o más la Salvación contra la Aptitud
+      definitoria o una de área. La protección adecuada lo evita. */
+  _falloGrave(r, i) {
+    const t = String(i.txt || '');
+    if (!(r.definitoria || i.area) || !/Salvación/.test(t)) return '';
+    const efectos = [];
+    if (/Domina|domina|actúa como|bajo su control|controla sus/.test(i.name + ' ' + t)) efectos.push('no repite la Salvación en su primer turno');
+    else if (/\(Ud\d+\)/.test(t)) efectos.push('el Ud del estado empieza un paso más alto');
+    if (/\dd\d|daño base/.test(t)) {
+      const E = { Fuego: 'Ignición', 'Frío': 'Ralentizado', Rayo: 'Conmocionado', 'Ácido': 'Desgarro', Veneno: 'Envenenado', Contundente: 'Trauma o Derribado', Cortante: 'Sangrado', Perforante: 'Sangrado',
+        'Sónico': 'Conmocionado', Radiante: 'Conmocionado', 'Necrótico': 'Conmocionado', 'Psíquico': 'Conmocionado', 'Energía': 'Conmocionado' };
+      const de = x => Object.keys(E).filter(k => new RegExp(k, 'i').test(x));
+      let k = de((r.nota || '') + ' ' + t);
+      if (!k.length) k = de(this.cr?.danoTipo || '');     // sin elemento propio, el de su ataque
+      efectos.push('el daño deja también ' + (k.length ? [...new Set(k.map(x => E[x]))].join(' o ') : 'el estado de su elemento'));
+    }
+    return efectos.length ? `Fallo grave (por 5 o más): ${efectos.join('; ')}. Su protección lo evita.` : '';
+  },
   /** Cifras concretas de un efecto escrito en función del NA. */
-  _concretar(txt, S) {
+  _concretar(txt, S, i) {
     const out = [];
     const t = String(txt || '');
     const menos = t.match(/su CD − (\d+)/);
     if (menos) out.push(`CD − ${menos[1]} = ${S.cd - parseInt(menos[1], 10)}`);
     else if (/contra (la|su) CD/.test(t) && !/CD \d/.test(t)) out.push('CD ' + S.cd);
-    if (/daño base/.test(t)) {
+    if (i && i.area && !i.custom) out.push(`Daño ${this._fmtDano(S.danoArea(i.mitad ? { ...i, mitad: false } : i))}${i.mitad ? ', la mitad' : ''}`);
+    else if (/daño base/.test(t)) {
       const d = this._parseDano(S.danoBase);
       out.push('Daño base ' + S.danoBase + (d && /mitad del daño base/.test(t) ? ` (la mitad ≈ ${Math.max(1, Math.floor(this._mediaDano(d) / 2))})` : ''));
     }
@@ -1002,10 +1060,12 @@ Object.assign(app, {
     if (i.perdido) dcb.appendChild(this.h('div', 'js-grade-block grade-off', 'No está en la versión actual de las reglas: se conserva su nombre y el texto guardado.'));
     const desc = this.h('div', 'u-pre-wrap', i.txt || 'Sin descripción.'); desc.style.marginBottom = '6px';
     dcb.appendChild(desc);
-    const cifras = this._concretar(i.txt, S);
+    const cifras = this._concretar(i.txt, S, r.txt ? null : i);
     if (cifras.length) dcb.appendChild(this.h('div', 'js-grade-block grade-on', cifras.join(' · ')));
+    const grave = this._falloGrave(r, i);
+    if (grave) dcb.appendChild(this.h('div', 'js-grade-block grade-on', grave));
     if (r.id === 'uso_de_axiomas') dcb.appendChild(this.h('div', 'js-grade-block grade-on',
-      `Tres Axiomas (uno más por cada punto extra de Potencial) de hasta Nivel ${Math.min(9, S.na)} · CD ${S.cd} · Reserva ${S.na * 5} puntos · Esfuerzo hasta ${(S.na <= 6 ? 1 : S.na <= 12 ? 2 : 3) + (S.jefe ? 1 : 0)} (3 puntos cada uno)`));
+      `Tres Axiomas (uno más por cada punto extra de Potencial) de hasta Nivel ${Math.min(9, S.na)} · CD ${S.cd} · Reserva ${S.na * 5} puntos · Esfuerzo hasta ${S.esfuerzo} (3 puntos cada uno, del mismo Límite que el de sus ataques)`));
     if (r.fijo) { card.append(dch, dcb); return card; }
 
     if (i.pide || r.nota) {
@@ -1255,6 +1315,9 @@ Object.assign(app, {
     if (def.length && !(cr.proteccion || '').trim()) av.push('Su Aptitud definitoria necesita una línea «Protección» (Notas).');
     if (S.jefe && !S.infos.some(x => x.r.racial) && !this._sinLinaje(S.tipo)) av.push('Un jefe tiene un Rasgo racial mayor gratuito: márcalo en sus Rasgos.');
     if (S.jefe && !(cr.equipo || '').trim()) av.push('Un jefe lleva un objeto mágico de la rareza de su NA: anótalo en su equipo, con sus bonos sumados a mano.');
+    if (S.jefe && S.na >= 9 && !S.fuertes.includes('SAB') && !ids.some(id => ['resistencia_legendaria', 'contraaxioma'].includes(id)) &&
+        !cr.rasgos.some(r => r.id === 'inmunidad_a_estados' && /encant/i.test(r.nota || '')))
+      av.push('Un jefe de NA 9 o más necesita una defensa contra perder la voluntad: Resistencia Legendaria, Contraaxioma, inmunidad a Encantado o SAB Fuerte.');
     if (S.na >= 5 && !S.esbirro && !(cr.plan || '').trim()) av.push('Desde NA 5 lleva un Plan de combate (Notas → Señal y contexto).');
     if (S.naEnc !== S.na) av.push(`Encuentro: cuenta como NA ${S.naEnc} al calcular el encuentro.`);
     this._avisosCurva(S).forEach(a => av.push(a));

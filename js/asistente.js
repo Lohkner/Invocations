@@ -58,9 +58,9 @@
 
   /* ── Paso 2 · El NA ───────────────────────────────────────────── */
   /* Si van a ser varias iguales, se resta al NA de la casilla (Cap. 4) */
-  const RESTA = n => n >= 8 ? 9 : n >= 6 ? 7 : n >= 4 ? 6 : n === 3 ? 4 : n === 2 ? 3 : 0;
+  const RESTA = n => n >= 8 ? 9 : n >= 6 ? 7 : n >= 4 ? 6 : n === 3 ? 5 : n === 2 ? 3 : 0;
   function pasoNA(b) {
-    b.appendChild(el('p', 'wiz-hint', 'El peso que debe tener en la escena. Una criatura sola del NA de la casilla da esa dificultad; si van a ser varias iguales, cada una es más baja.'));
+    b.appendChild(el('p', 'wiz-hint', 'El peso que debe tener en la escena. Una criatura sola del NA de la casilla da esa dificultad; si van a ser varias iguales, cada una es más baja. Un jefe se elige siempre en la casilla Mortal, restándole su ajuste (de 3 a 9); si dudas entre dos, el mayor.'));
     const g = app.mesa.grupo;
     const fila = el('div', 'g2 dir-g2');
     fila.append(
@@ -68,8 +68,8 @@
       app._campo('Cuántas iguales', app._paso(iguales, 1, 8, n => { iguales = n; pintar(); }, 'cuántas criaturas iguales', iguales >= 8 ? '8+' : String(iguales))));
     b.appendChild(fila);
     const U = app.umbrales(), resta = RESTA(iguales);
-    [['Fácil', U.f, ''], ['Estándar', U.e, 'Pierde en torno a una séptima parte de sus PV; alguien cae en uno de cada cinco a diez combates.'],
-     ['Peligroso', U.p, 'Pierde entre un cuarto y un tercio; alguien cae a menudo y la muerte ya es posible.'], ['Mortal', U.m, 'Casi la mitad o más; puede caer el grupo entero, y en uno de cada diez muere alguien.']].forEach(([n, casilla, t]) => {
+    [['Fácil', U.f, 'Gana casi siempre y pierde en torno a un cuarto de sus PV.'], ['Estándar', U.e, 'Gana nueve de cada diez, pero pierde cerca de la mitad de sus PV y a menudo alguien cae.'],
+     ['Peligroso', U.p, 'Gana seis o siete de cada diez, y lo normal es que caiga alguien.'], ['Mortal', U.m, 'De frente gana cuatro de cada diez o menos: hay que llegar preparado.']].forEach(([n, casilla, t]) => {
       const na = Math.max(0, casilla - resta);
       b.appendChild(app.tarjetaOpcion(n, 'NA ' + na + (n === 'Mortal' ? '+' : ''), t, resta ? `Casilla NA ${casilla}, menos ${resta} por ser ${iguales >= 8 ? 'ocho o más' : iguales}` : '',
         cr().na === na, () => { cr().na = Math.min(15, na); cr().pvAct = null; pintar(); }));
@@ -79,7 +79,7 @@
     sub.appendChild(app._campo('Nivel de Amenaza', app._paso(cr().na, 0, 15, n => { cr().na = n; cr().pvAct = null; pintar(); }, 'el Nivel de Amenaza',
       'NA ' + cr().na + (B.etiqueta ? ' · ' + B.etiqueta : ''))));
     const ajuste = B.ajuste ? ` (${app._signo(B.ajuste)})` : '';
-    sub.appendChild(app._info(`Competencia ${app._signo(B.pb)} · Fuerte ${app._signo(B.fuerte)} · Normal ${app._signo(B.normal)} · Débil ${app._signo(B.debil)}\nDado de daño ${B.dano}${ajuste} · Armadura ${B.a} · PA ${B.pa} · Potencial ${B.peso}\nCon CON Normal, ${cr().na ? Math.floor((50 + cr().na * (5 + B.normal)) * 3 / 2) : '1–4'} PV`));
+    sub.appendChild(app._info(`Competencia ${app._signo(B.pb)} · Fuerte ${app._signo(B.fuerte)} · Normal ${app._signo(B.normal)} · Débil ${app._signo(B.debil)}\nDado de daño ${B.dano}${ajuste} · Armadura ${B.a} · PA ${B.pa} · Potencial ${B.peso}\nCon CON Normal, ${cr().na ? Math.floor((20 + cr().na * (8 + B.normal)) * 3 / 2) : '1–4'} PV`));
     b.appendChild(sub);
   }
 
@@ -120,7 +120,7 @@
     b.appendChild(el('p', 'wiz-hint', 'Uno o ninguno: cómo se comporta en escena. Su atributo clave es siempre Fuerte: si el tipo no lo tiene, sustituye a uno de los suyos. Algunos marcan también uno Débil.'));
     b.appendChild(app._campo('Estructura', app._seg([['normal', 'Normal'], ['jefe', 'Jefe'], ['horda', 'Horda']], cr().estructura,
       k => { cr().estructura = k; cr().pvAct = null; pintar(); }, 'Estructura')));
-    if (cr().estructura === 'jefe') b.appendChild(app._info('PV ×2 y el doble de Potencial. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Al calibrar el encuentro sube 2 NA.'));
+    if (cr().estructura === 'jefe') b.appendChild(app._info(`PV ×2 y el doble de Potencial. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Al calibrar sube ${app.calcCr(cr()).jefeEnc} NA, más su Aptitud de área, su tamaño y sus Axiomas: ahora cuenta como NA ${app.calcCr(cr()).naEnc}, y la casilla Mortal de tu grupo empieza en NA ${app.umbrales().m}.`));
     if (cr().estructura === 'horda') {
       const inp = document.createElement('input');
       inp.type = 'number'; inp.min = 2; inp.max = 999; inp.value = cr().miembros; inp.inputMode = 'numeric';
@@ -294,8 +294,10 @@
     const S = app.calcCr(cr());
     const partes = [];
     if (S.exceso >= 2) partes.push(`exceso de Potencial +${Math.floor(S.exceso / 2)}`);
-    if (S.jefe) partes.push(`jefe +${S.na >= 6 ? 4 : 3}`);
-    if (S.area) partes.push(`Aptitud de área +${S.area}`);
+    if (S.jefe) partes.push(`jefe +${S.jefeEnc}`);
+    if (S.area && S.area >= S.quita) partes.push(`Aptitud de área +${S.area}`);
+    else if (S.quita) partes.push(`Aptitud que quita turnos +${S.quita}`);
+    if (S.otrosEnc) partes.push(`sus Rasgos +${S.otrosEnc}`);
     if (S.tam.naEnc) partes.push(`tamaño +${S.tam.naEnc}`);
     if (S.axiomas) partes.push('Axiomas +1');
     b.appendChild(app._info(S.naEnc === S.na ? `Encuentro: cuenta como NA ${S.na}, su propio NA.` : `Encuentro: cuenta como NA ${S.naEnc} (${S.na} + ${partes.join(', ')}).`));
@@ -325,6 +327,7 @@
       }));
       b.appendChild(app._campo('Plan de combate', cp, 'desde NA 5: objetivo, apertura, si va ganando, si va perdiendo y última carta'));
     }
+    if (!S.noMoral) b.appendChild(app._campoTemple(pintar));
     b.appendChild(el('p', 'dir-nota', S.noMoral ? 'Cuándo huye: no tira Moral; anótalo en el contexto.' : `Cuándo huye: Moral ${S.moral} (2d10 por encima, rompe).`));
     const sub = el('div', 'wiz-sub');
     [['habitat', 'Hábitat', 'habitat'], ['quiere', 'Qué quiere', 'quiere'], ['pelea', 'Cómo pelea', 'pelea'], ['botin', 'Lo que deja al caer', 'botinCae']].forEach(([k, rot, tabla]) => {

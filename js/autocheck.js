@@ -6,7 +6,7 @@
 
      · Los elementos que la ficha y la Mesa necesitan existen
      · El bestiario (Manual y Guía) sale de las fórmulas: atributos, PV,
-       Guardia, ataque, daño, CD, Iniciativa y Moral impresos
+       Guardia, ataque, daño, CD, Iniciativa, Moral y Esfuerzo impresos
      · El NA de encuentro de cada criatura es el de su línea «Encuentro»
      · NA del encuentro: los ejemplos de la Guía; jefe +3/+4; cuatro esbirros
      · Dificultad del encuentro por nivel y tamaño del grupo
@@ -108,6 +108,7 @@
        ['Armadura', S.armadura, imp.a], ['Velocidad', S.vel, imp.vel]].forEach(([k, sale, debe]) => { if (sale !== debe) dif.push(`${k} ${sale}/${debe}`); });
       if (imp.moral == null ? !S.noMoral : (S.noMoral || S.calc.moral !== imp.moral)) dif.push(`Moral ${S.noMoral ? '—' : S.calc.moral}/${imp.moral == null ? '—' : imp.moral}`);
       if (dif.length) malos.push(`${c.nombre}: ${dif.join(', ')}`);
+      if (imp.esf != null && S.esfuerzo !== imp.esf) dif.push(`Esfuerzo ${S.esfuerzo}/${imp.esf}`);
       // Su línea «Encuentro» (o su NA, si no la lleva): Potencial, jefe, área, tamaño y Axiomas
       if (imp.enc != null && S.naEnc !== imp.enc) malPeso.push(`${c.nombre}: NA ${S.naEnc}/${imp.enc} (Potencial ${S.pesoGastado}/${S.pesoMax})`);
     });
@@ -133,7 +134,9 @@
       '2×NA9': [enc(lin({ na: 9 }, 2)), 12],
       '2×NA10': [enc(lin({ na: 10 }, 2)), 13],
       'jefe NA3': [enc(lin({ na: 3, estructura: 'jefe' }, 1)), 6],
-      'jefe NA6': [enc(lin({ na: 6, estructura: 'jefe' }, 1)), 10],
+      '3×NA4': [enc(lin({ na: 4 }, 3)), 9],
+      'jefe NA6': [enc(lin({ na: 6, estructura: 'jefe' }, 1)), 9],
+      'jefe NA7': [enc(lin({ na: 7, estructura: 'jefe' }, 1)), 11],
       'Enorme NA5': [enc(lin({ na: 5, tam: 'enorme' }, 1)), 6],
       '4 esbirros NA2': [enc(lin({ na: 2, rol: 'esbirro' }, 4)), 2],
       'grupo de 6 NA1': [enc(lin({ na: 1, estructura: 'horda', miembros: 6 }, 1)), 3],
@@ -149,11 +152,12 @@
     app.mesa.grupo = { nivel: 3, pjs: 4 }; const p4 = app.umbrales();
     app.mesa.grupo = { nivel: 3, pjs: 6 }; const p6 = app.umbrales();
     app.mesa.grupo = { nivel: 9, pjs: 2 }; const p2 = app.umbrales();
+    app.mesa.grupo = { nivel: 9, pjs: 2, filo: true }; const pf = app.umbrales();
     app.mesa.grupo = gPrev;
     comprobar('Dificultad por nivel y tamaño del grupo',
-      p4.f === 4 && p4.e === 5 && p4.p === 7 && p4.m === 8 && p6.p === 8 && p2.p === 11 &&
-      app._dificultad(7, p4).k === 'p' && app._dificultad(8, p4).k === 'm' && app._dificultad(3, p4).k === 't',
-      `Nv 3 ×4: NA ${p4.f}/${p4.e}/${p4.p}/${p4.m}+ · ×6 Peligroso NA ${p6.p} · Nv 9 ×2 Peligroso NA ${p2.p}`);
+      p4.f === 5 && p4.e === 7 && p4.p === 8 && p4.m === 9 && p6.p === 10 && p2.p === 11 && pf.p === 14 &&
+      app._dificultad(8, p4).k === 'p' && app._dificultad(9, p4).k === 'm' && app._dificultad(4, p4).k === 't',
+      `Nv 3 ×4: NA ${p4.f}/${p4.e}/${p4.p}/${p4.m}+ · ×6 Peligroso NA ${p6.p} · Nv 9 ×2 Peligroso NA ${p2.p} (con el Filo, ${pf.p})`);
 
     // ── 5 · recorrido visual: la ficha y la Mesa ──
     app.asistenteActivo = false;

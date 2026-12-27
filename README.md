@@ -1,8 +1,36 @@
-# S&S Director — v1.6
+# S&S Director — v1.7
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.7 — Manuales del 27-12-2026
+
+`CACHE_VERSION` es `ss-director-v40` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r27`. Libros: Monstruos v18, Guía v22, Básico v35 (y, para
+los nombres de Axiomas y Talentos del bestiario, Catálogo v34 y Compendio v38).
+
+- **Moral**: ya no sale del NA, sino del temple de la criatura (9, 11, 13, 15,
+  17 o 19). Se elige en Atributos y Moral y en el cierre del asistente. INT
+  Débil deja de librar de la tirada; los cienos, como constructos y máquinas,
+  no la hacen. Las amenazas guardadas antes toman el temple de su ficha del
+  bestiario o, si son propias, 13.
+- **Esfuerzo**: la tarjeta de Ataque dice cuánto puede gastar cada turno.
+- **Fallo grave**: la Aptitud definitoria y las de área dicen qué pasa al
+  fallar su Salvación por 5 o más.
+- **Encuentros**: tabla nueva, por Nivel (Fácil +2, Estándar +4, Peligroso +5,
+  Mortal +6); tres criaturas iguales suben 5; el grupo de dos resta 3 y el de
+  seis suma 2. Con uno o dos personajes, el Filo del Protagonista se activa en
+  la Mesa y deja la tabla como para cuatro.
+- **NA de encuentro**: jefe +4 desde NA 7; área +3, +4 desde NA 6 y uno menos
+  si no tira más dados que su Ataque Normal; cuentan las Aptitudes que quitan
+  turnos.
+- **Bestiario**: 48 criaturas, con el Gigante de la Fosa. Rasgos, daños, Moral
+  y «Encuentro» al día. Pieza nueva en la Biblioteca: Consunción de Energía.
+- **Estados**: Dominado, Inconsciente e Invisible.
+- **Cifras de una pieza de área**: la ficha calcula sus dados según el NA.
+- **Corrección**: el paso «El NA» del asistente enseñaba los PV con una fórmula
+  antigua.
 
 ## Novedades v1.6.1 — Retrato vacío
 
@@ -496,7 +524,11 @@ cambiar en el Editor de Reglas):
   Toque Paralizante, Mirada Dominante, Hijos de la Noche, Forma de Niebla…):
   se traen como Rasgos propios, con el Potencial que hace cuadrar su línea
   «Encuentro». Las de la Guía no gastan Potencial, como siempre, y su Aptitud de
-  área se marca con lo que su línea «Encuentro» le suma.
+  área se cuenta por los dados que tira, como las del Manual.
+- **Consunción de Energía del Espectro y del Vampiro**: con su Potencial (3) se
+  pasan del presupuesto y sumarían 1 y 2 NA más de lo que imprime su línea
+  «Encuentro». La app respeta lo impreso y se la da gratuita; al Caballero de la
+  Muerte el Manual sí le suma 1 por ella. Posible errata del Manual.
 - **Uso de Axiomas** cuesta 3 si algún Axioma es de Nivel 4 o más (el bestiario
   lo trae así; en una amenaza tuya, ajústalo en la pieza).
 - **NA de encuentro**: el jefe, la Aptitud de área, el tamaño, los Axiomas, el
@@ -506,8 +538,8 @@ cambiar en el Editor de Reglas):
 - **Entre 1 y 1½ criaturas equivalentes** el NA no sube (el Manual empieza en
   1½). **Menos de cuatro esbirros solos**: si no llegan a sumar 1, el NA baja
   (dos esbirros, 3 menos; uno, 6).
-- **Grupo de un solo personaje**: la Guía no da ajuste; se resta 2 NA a cada
-  dificultad y se recuerda el Filo del Protagonista.
+- **Grupo de un solo personaje**: los libros no dan ajuste sin el Filo del
+  Protagonista; siguiendo la serie (−1 con tres, −3 con dos), se restan 5 NA.
 - **Anomalías Cósmicas**: aún no tienen ficha propia.
 
 ## Probar en local
@@ -521,7 +553,7 @@ pelear con la caché: da de baja el worker y borra las cachés, ejecuta
 `python herramientas/verify.py` y abre `_verify.html?v=<algo único>`. Bórralo
 al terminar.
 
-- **Autodiagnóstico**: `?check=1`. Comprueba, entre otras cosas, que las 47
+- **Autodiagnóstico**: `?check=1`. Comprueba, entre otras cosas, que las 48
   criaturas del bestiario salen de las fórmulas —atributos, PV, Guardia,
   Armadura, ataque, daño, CD, Iniciativa, velocidad y Moral, frente a lo
   impreso—, que su NA de encuentro es el de su línea «Encuentro» y que el NA

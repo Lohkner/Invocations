@@ -119,17 +119,17 @@ Object.assign(app, {
 
   /* ══════════ ENCUENTRO ══════════ */
   _filaEncuentro(nivel) {
-    const k = nivel <= 2 ? '1-2' : nivel <= 4 ? '3-4' : nivel <= 6 ? '5-6' : nivel <= 8 ? '7-8' : '9-10';
-    return this.DB.encuentros[k];
+    return this.DB.encuentros[Math.max(1, Math.min(10, nivel))];
   },
   /** NA del encuentro que corresponde a cada dificultad para este grupo: la
-      fila de su nivel, que es para cuatro personajes, ±1 según cuántos sean. */
+      fila de su nivel, que es para cuatro personajes, y lo que cambia según
+      cuántos sean. Con uno o dos, el Filo del Protagonista sustituye al ajuste. */
   umbrales() {
     const g = this.mesa.grupo;
     const f = this._filaEncuentro(g.nivel);
     // Con jugadores que empiezan, la tabla baja un escalón: su Estándar les pesa
     // como un Peligroso (Manual de Monstruos, Cap. 4; entrega del 18-10-2026).
-    const d = (Number(this.DB.grupoAjuste[g.pjs]) || 0) - (g.novatos ? 1 : 0);
+    const d = (g.pjs <= 2 && g.filo ? 0 : Number(this.DB.grupoAjuste[g.pjs]) || 0) - (g.novatos ? 1 : 0);
     return { f: f.f + d, e: f.e + d, p: f.p + d, m: f.m + d, fila: f, ajuste: d };
   },
 
@@ -142,26 +142,29 @@ Object.assign(app, {
       this._campo('Nivel', this._paso(g.nivel, 1, 10, n => { g.nivel = n; this.mesaCambio(); }, 'el nivel del grupo')),
       this._campo('Personajes', this._paso(g.pjs, 1, 6, n => { g.pjs = n; this.mesaCambio(); }, 'el número de personajes')));
     host.appendChild(fila);
-    const nov = this.h('div', 'set-row dir-fila-toggle');
-    const txt = this.h('div', 'set-row-txt');
-    txt.append(this.h('span', 'set-lbl', 'Jugadores que empiezan'),
-      this.h('span', 'set-hint', 'La tabla supone jugadores que conocen sus fichas y usan el Esfuerzo; si empiezan, −1 NA en cada dificultad.'));
-    const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
-    tg.setAttribute('aria-pressed', String(!!g.novatos));
-    tg.setAttribute('aria-label', 'Jugadores que empiezan');
-    tg.addEventListener('click', () => { g.novatos = !g.novatos; this.mesaCambio(); });
-    nov.append(txt, tg);
-    host.appendChild(nov);
-    if (g.pjs === 3 || g.pjs >= 5) host.appendChild(this.h('p', 'dir-nota',
-      `La tabla es para cuatro personajes: con ${g.pjs}, ${g.pjs > 4 ? '+1' : '−1'} NA en cada dificultad.`));
-    if (g.pjs <= 2) host.appendChild(this.h('p', 'dir-aviso', g.pjs === 1
-      ? 'Un solo personaje: el Manual no da ajuste (aquí, −2 NA en cada dificultad). Aplica el Filo del Protagonista —todo el daño enemigo a la mitad— y el Barrido de secuaces.'
-      : 'Dúo: −1 NA en cada dificultad. Aplica el Filo del Protagonista —el daño enemigo se reduce un tercio— y el Barrido de secuaces.'));
+    const interruptor = (k, rot, ayuda) => {
+      const f = this.h('div', 'set-row dir-fila-toggle');
+      const txt = this.h('div', 'set-row-txt');
+      txt.append(this.h('span', 'set-lbl', rot), this.h('span', 'set-hint', ayuda));
+      const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
+      tg.setAttribute('aria-pressed', String(!!g[k]));
+      tg.setAttribute('aria-label', rot);
+      tg.addEventListener('click', () => { g[k] = !g[k]; this.mesaCambio(); });
+      f.append(txt, tg);
+      host.appendChild(f);
+    };
+    interruptor('novatos', 'Jugadores que empiezan', 'La tabla supone jugadores que conocen sus fichas y usan el Esfuerzo; si empiezan, −1 NA en cada dificultad.');
+    if (g.pjs <= 2) interruptor('filo', 'Filo del Protagonista', `El daño enemigo se reduce ${g.pjs === 1 ? 'a la mitad' : 'un tercio'} antes de restar la Armadura, y la tabla queda como para cuatro.`);
+    const aj = Number(this.DB.grupoAjuste[g.pjs]) || 0;
+    if (g.pjs !== 4 && !(g.pjs <= 2 && g.filo)) host.appendChild(this.h('p', g.pjs <= 2 ? 'dir-aviso' : 'dir-nota',
+      `La tabla es para cuatro personajes: con ${g.pjs}, ${this._signo(aj)} NA en cada dificultad` +
+      (g.pjs === 1 ? ' (cálculo de la app: el Manual no lo da). Mejor, con el Filo del Protagonista.' : g.pjs === 2 ? ', salvo que uses el Filo del Protagonista.' : '.')));
+    if (g.pjs <= 2) host.appendChild(this.h('p', 'dir-nota', 'Usa también el Barrido de secuaces: un ataque que impacta derrota a tantos secuaces de NA inferior a su Nivel como su Bono de Competencia.'));
   },
 
   /** NA del encuentro (Manual de Monstruos, Cap. 4). Parte del NA de encuentro
       más alto: cada criatura cuenta 1 si está a 0 o 1 NA de él; ½ a 2 o 3; ¼ a 4;
-      nada a 5 o más. Sube con lo que sumen: 1½, +2; 2, +3; 3, +4; 4 o 5, +6;
+      nada a 5 o más. Sube con lo que sumen: 1½, +2; 2, +3; 3, +5; 4 o 5, +6;
       6 o 7, +7; 8 o más, +9.
       `lineas` = [{ na, cuenta }]: el jefe, la Aptitud de área, el tamaño, los
       Axiomas, la horda y el exceso de Potencial ya vienen en el NA de cada
@@ -172,7 +175,7 @@ Object.assign(app, {
     if (!lineas.length) return { na: null, max: null, suma: 0, sube: 0 };
     const max = Math.max(...lineas.map(l => l.na));
     const suma = lineas.reduce((a, l) => a + l.cuenta * this._pesoEnc(max - l.na), 0);
-    const sube = suma >= 8 ? 9 : suma >= 6 ? 7 : suma >= 4 ? 6 : suma >= 3 ? 4 : suma >= 2 ? 3 : suma >= 1.5 ? 2
+    const sube = suma >= 8 ? 9 : suma >= 6 ? 7 : suma >= 4 ? 6 : suma >= 3 ? 5 : suma >= 2 ? 3 : suma >= 1.5 ? 2
       : suma >= 1 ? 0 : suma >= .5 ? -3 : -6;
     return { na: Math.max(0, max + sube), max, suma, sube };
   },
@@ -251,7 +254,7 @@ Object.assign(app, {
     host.appendChild(caja);
     if (E.na != null) host.appendChild(this.h('p', 'dir-nota dir-centro',
       `La más fuerte es NA ${E.max} y el encuentro suma ${this._fmtSuma(E.suma)}` + (E.sube ? `: ${this._signo(E.sube)} NA.` : '.')));
-    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +4; 4 o 5, +6; 6 o 7, +7; 8 o más, +9. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor.'));
+    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +5; 4 o 5, +6; 6 o 7, +7; 8 o más, +9. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área o que quita turnos, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor. La tabla cuenta con dos o tres encuentros entre Descansos Largos, y como mucho uno Peligroso o Mortal.'));
 
     const acc = this.h('div', 'dir-acc dir-acc-centro');
     acc.append(
@@ -377,7 +380,7 @@ Object.assign(app, {
   moralCombate() {
     const c = this.mesa.combate; if (!c) return;
     const vivos = c.filas.filter(f => f.t === 'cr' && f.pv > 0 && f.moral != null);
-    if (!vivos.length) { this.toast('Ninguna de las que quedan tira Moral: huyen cuando deja de compensar', 'info'); return; }
+    if (!vivos.length) { this.toast('Ninguna de las que quedan tira Moral: los esbirros huyen al caer su líder o la mitad del grupo', 'info'); return; }
     // La del líder o, si no hay, la del miembro de NA más alto (Guía, Cap. 2)
     const jefe = vivos.filter(f => f.lider).sort((a, b) => b.na - a.na)[0] || vivos.slice().sort((a, b) => b.na - a.na)[0];
     this.tirarMoral(jefe.moral, 'Moral de ' + jefe.ref);
@@ -708,7 +711,7 @@ Object.assign(app, {
       lista.appendChild(this._dc('z' + z.id, z.nombre || 'Zona sin nombre', 'NA ' + z.na, b => {
         b.appendChild(this._campo('Nombre', this._texto(z.nombre, v => { z.nombre = v; }, 'Nombre de la zona', 'ej. El Puerto Hundido')));
         b.appendChild(this._campo('NA de la zona', this._paso(z.na, 0, 15, n => { z.na = n; this.mesaCambio(); }, 'el NA de la zona', 'NA ' + z.na),
-          `CD ${10 + z.na} · Moral ${10 + z.na}`));
+          `CD ${10 + z.na}`));
         // Etiquetas
         const dado = this._botonDado('Tirar las dos Etiquetas (2d20)', () => {
           const a = this._d(20); let c = this._d(20); if (c === a) c = (c % 20) + 1;

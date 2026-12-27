@@ -140,7 +140,12 @@ for frase in ['ROW: | Ataque | PB + el mayor de FUE o DES; a distancia, DES',
               'Un Arrollador Grande o mayor tiene al menos 4 PA desde NA 5',
               'ROW: | CD | 8 + PB + ½ NA + el MOD de su atributo Fuerte más alto',
               'ROW: | Iniciativa | MOD DES',
-              'ROW: | Moral | 10 + NA',
+              # 27-12-2026: la Moral es el temple de la criatura; Esfuerzo y fallo grave
+              'ROW: | Moral | Según su temple: 9, 11, 13, 15, 17 o 19 | 17',
+              '9 si huye a la primera, 11 si es cobarde, 13 si es corriente, 15 si es firme, 17 si es feroz y 19 si casi nunca cede',
+              'No la tira lo que carece de mente o de miedo —constructos, máquinas, cienos, no-muertos sin mente—',
+              'Su Límite es 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe, uno más. Cada uno da +4 al daño, +2 a la tirada o a la CD (solo una vez), un objetivo más si la Aptitud elige objetivos, el doble de alcance o un escalón más de duración',
+              'Fallo grave. Quien falla por 5 o más la Salvación contra una Aptitud definitoria o de área sufre algo peor',
               'Una criatura de NA 0 tiene 1–4 PV']:
     find(M, frase)
 
@@ -166,7 +171,7 @@ for r in rows:
                     '/'.join(str(10 + pb + x) for x in (F, N, D)), str(B['a']), str(B['pa'])]
     else:
         pv = '1–4/1–4/1–4' if n == 0 else '/'.join(str((20 + n * (8 + x)) * 3 // 2) for x in (F, N, D))
-        esperado = [pv, str(8 + pb + n // 2 + F), '/'.join(_sg(x) for x in (F + pb, N + n // 2, D + n // 2)), str(10 + n)]
+        esperado = [pv, str(8 + pb + n // 2 + F), '/'.join(_sg(x) for x in (F + pb, N + n // 2, D + n // 2))]
     assert r[1:] == esperado, ('Valores listos', r, esperado)
     VL += 1
 assert VL == 32, VL
@@ -234,7 +239,7 @@ for nombre, clave, debil, ajuste, hab in rows[1:]:
     e.update(ajuste_rol(ajuste))
     ROLES[k] = e
 assert len(ROLES) == 10 and ROLES['esbirro'].get('esbirro'), list(ROLES)
-ROLES['esbirro']['habTxt'] = 'Cae con cualquier golpe que le quite sus PV. Sin más Rasgos que los de su tipo y su Rasgo de especie gratuito. No tira Moral: huye cuando cae su líder o la mitad de su grupo. Todos los esbirros de un mismo tipo actúan en la misma Iniciativa.'
+ROLES['esbirro']['habTxt'] = 'Cae con cualquier golpe que le quite sus PV. Sin más Rasgos que los de su tipo y su Rasgo de especie gratuito. No tira Moral ni usa Esfuerzo: huye cuando cae su líder o la mitad de su grupo. Todos los esbirros de un mismo tipo actúan en la misma Iniciativa.'
 
 # ───────────────────────── Tamaños ─────────────────────────
 i = find(M, '#Heading2 Tamaño', exact=True)
@@ -284,7 +289,13 @@ MULTI = {'resistencia', 'inmunidad', 'inmunidad_a_estados'}
 # Rasgos de especie «de narrativa» (Cap. 2): no gastan Potencial ni tienen límite.
 NARRATIVA = {'resurgir', 'pesadillas', 'corrupcion_del_lugar', 'rastro_falso', 'imitacion', 'mente_colmena', 'silenciosa'}
 # Aptitudes que hacen daño a varios a la vez (Cap. 4): suben el NA de encuentro.
-AREA = {'aliento', 'tormenta_personal', 'andanada', 'ataque_barrido', 'chillido', 'carga_arrolladora'}
+# Desde el 27-12-2026 importa cuántos dados tiran: `cada`, 1 dado más por cada
+# tantos NA (0, solo el daño base); `mitad`, la mitad del daño base.
+AREA = {'aliento': {'cada': 2}, 'tormenta_personal': {'cada': 3}, 'andanada': {'cada': 3}, 'ataque_barrido': {'cada': 0},
+        'chillido': {'cada': 0, 'mitad': True}, 'carga_arrolladora': {'cada': 0}}
+# Aptitudes que quitan turnos (Aturdido, Paralizado, Petrificado, dominar o poseer)
+QUITA = {'mirada_paralizante': 'uno', 'mirada_petrificante': 'varios', 'aturdir': 'uno', 'veneno_paralizante': 'uno',
+         'dominar': 'uno', 'posesion': 'uno'}
 PIDE = {
     'resistencia': 'Un tipo físico o dos de energía', 'inmunidad': 'Tipo de daño', 'inmunidad_a_estados': 'Dos estados',
     'vulnerabilidad': 'Tipo de daño', 'aversion': 'Material o símbolo', 'aliento': 'Tipo de energía',
@@ -321,7 +332,11 @@ while j < fin:
             if e['id'] in MULTI: e['multi'] = True
             if e['id'] in PIDE: e['pide'] = PIDE[e['id']]
             if e['id'] in NARRATIVA: e['narrativa'] = True
-            if e['id'] in AREA: e['area'] = True
+            if e['id'] in AREA:
+                e['area'] = True; e.update(AREA[e['id']])
+                m = re.search(r'más 1 dado(?: de ese tipo)? por cada (\d) NA', efecto)
+                assert int(m.group(1) if m else 0) == e['cada'], (nm, efecto)
+            if e['id'] in QUITA: e['quita'] = QUITA[e['id']]
             lst.append(e)
         RASGOS[k] = lst
         j = j2
@@ -335,13 +350,14 @@ for k, lst in RASGOS.items():
         POR_ID[e['id']] = (k, e)
 POR_NOMBRE = {e['name']: e for _, e in POR_ID.values()}
 print('piezas de biblioteca:', len(POR_ID))
-assert NARRATIVA <= set(POR_ID) and AREA <= set(POR_ID), (NARRATIVA - set(POR_ID), AREA - set(POR_ID))
+assert NARRATIVA <= set(POR_ID) and set(AREA) <= set(POR_ID) and set(QUITA) <= set(POR_ID), 'faltan piezas'
 for frase in ['De narrativa. Los que solo actúan fuera del combate o sobre la historia: Resurgir, Pesadillas, Corrupción del Lugar, Rastro Falso, Imitación, Mente Colmena, Silenciosa',
               'es gratuito si la pieza cuesta 1 o menos hasta NA 4, 2 o menos entre NA 5 y 9, o 3 o menos desde NA 10',
               # 06-12-2026: Potencial = NA + 3 (lo trae la tabla) y el de un jefe, el doble
               'Cada criatura tiene un presupuesto de Potencial igual a su NA + 3, salvo a NA 0, que no tiene (tabla del Cap. 1); un jefe, el doble',
               'Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más',
-              'Tiene una Aptitud que hace daño a varios a la vez | +3 si es de Potencial 3 y +2 si es de menos; en un jefe, uno menos']:
+              'Tiene una Aptitud que hace daño a varios a la vez | +3; +4 desde NA 6. En un jefe, uno menos. Uno menos si no tira más dados que su Ataque Normal (los dos ataques juntos, si hace dos), y otro menos si solo llega a media vida',
+              'Tiene una Aptitud que quita turnos (Aturdido, Paralizado, Petrificado, dominar o poseer) | +1 desde NA 6, y uno más si alcanza a varios, también en un jefe. Si tiene varias de estas o de las de área, solo cuenta la mayor']:
     find(M, frase)
 # La app lo aplica en la revisión y en el asistente (amenaza.js → _sinLinaje)
 find(M, 'Si su tipo no tiene Rasgos de linaje, como el Humanoide, toma en su lugar un Talento más.')
@@ -373,7 +389,7 @@ TIPO_EXTRA = {
     'feerico': dict(gratis=[{'id': 'voluntad_de_hierro'}], exige=['aversion'], fuertesDef=['DES', 'CAR']),
     'aberracion': dict(gratis=[{'id': 'mente_ajena'}, {'id': 'vision_en_la_oscuridad'}], fuertesDef=['CON', 'SAB']),
     'planta_u_hongo': dict(gratis=[{'id': 'inmunidad_a_estados', 'nota': 'Cegado y Ensordecido'}, {'id': 'camuflaje'}], fuertesDef=['CON', 'FUE']),
-    'cieno': dict(gratis=[{'id': 'forma_amorfa'}, {'id': 'sentido_sismico'}], fuertesDef=['CON', 'FUE']),
+    'cieno': dict(gratis=[{'id': 'forma_amorfa'}, {'id': 'sentido_sismico'}], fuertesDef=['CON', 'FUE'], noMoral='nunca'),
     'mutante': dict(gratisFam={'fam': 'forma'}, fuertesDef=['CON', 'SAB']),
 }
 T_DEB = {'bestia': ['INT'],
@@ -637,14 +653,19 @@ def calcular(c):
     if c['estructura'] == 'jefe': pv *= 2
     gasto, maximo = pesos(c, na)
     exceso = max(0, gasto - maximo)
-    area = 0
+    # Aptitud de área o que quita turnos (Cap. 4): solo cuenta la mayor
+    jefe = c['estructura'] == 'jefe'
+    base_n, area, otros = int(B['dano'].split('d')[0]), 0, 0
     for r in c['rasgos']:
         e = POR_ID[r['id']][1] if r.get('id') in POR_ID else r
-        if e.get('area') is True: area = max(area, 3 if e['peso'] >= 3 else 2)
-        elif r.get('area'): area = max(area, r['area'])
-    jefe = c['estructura'] == 'jefe'
+        otros += r.get('sumaEnc', 0)
+        if e.get('area'):
+            if 'cada' in e: dados = base_n / 2 if e.get('mitad') else base_n + (na // e['cada'] if e['cada'] else 0)
+            else: dados = int(re.search(r'(\d+)d\d', r['txt']).group(1))
+            area = max(area, (4 if na >= 6 else 3) - (1 if jefe else 0) - (1 if dados <= n else 0))
+        if e.get('quita'): area = max(area, (1 if na >= 6 else 0) + (1 if e['quita'] == 'varios' else 0))
     axiomas = any(r.get('id') == 'uso_de_axiomas' or r.get('axiomas') for r in c['rasgos'])
-    enc = na + exceso // 2 + ((4 if na >= 6 else 3) if jefe else 0) + (max(0, area - 1) if jefe else area) \
+    enc = na + exceso // 2 + ((4 if na >= 7 else 3) if jefe else 0) + area + otros \
         + tam.get('naEnc', 0) + (1 if axiomas else 0)
     return {
         'attrs': mod, 'pv': pv, 'g': 10 + B['pb'] + mod['DES'], 'a': min(B['a'] + rol.get('a', 0), na + 3),
@@ -758,9 +779,38 @@ CUSTOM_PESO = {
     # Criaturas celestiales (31-10-2026)
     'Toque Sanador': ('Aptitud', 0), 'El Mensaje': ('Rasgo', 0), 'Prohibición': ('Aptitud', 2),
     'Seis Alas': ('Aptitud', 3), 'Fuego que Purifica': ('Aura', 3), 'La Brasa': ('Aptitud', 0),
+    # 27-12-2026
+    'Desgarrar': ('Modificador', 1), 'Heridas de Barro': ('Modificador', 1), 'La Fosa': ('Rasgo', 3), 'El Hedor': ('Aura', 2),
 }
 # Las que cuentan como Aptitud de área en su línea «Encuentro»
-CUSTOM_AREA = {'Prohibición': 2, 'Fuego que Purifica': 3}
+CUSTOM_AREA = {'Prohibición', 'Fuego que Purifica', 'Explosión Mental', 'Tormenta Personal', 'Lanzamiento de Rayo', 'Orbe Infernal'}
+# Las que quitan turnos, y las que suman por su cuenta (los muertos de la fosa; en
+# la Guía, que no imprime Potencial, la consunción del Caballero)
+CUSTOM_QUITA = {'Garras Paralizantes': 'uno', 'Toque Paralizante': 'uno', 'Mirada Dominante': 'uno', 'Explosión Mental': 'varios', 'Aplastamiento': 'uno'}
+# El Manual no cuenta su Potencial en la línea «Encuentro» del Espectro ni del Vampiro
+# (con él, el exceso les sumaría 1 y 2 más): se trae gratuita, como la da la plantilla.
+CONSUNCION_GRATIS = {'Espectro', 'Vampiro Señorial'}
+SUMA_ENC = {('Gigante de la Fosa', 'La Fosa'): 2, ('Caballero de la Muerte', 'Consunción de Energía'): 1}
+
+
+def marcas_enc(c, r):
+    nm = r.get('name')
+    if nm in CUSTOM_AREA: r['area'] = True
+    if nm in CUSTOM_QUITA: r['quita'] = CUSTOM_QUITA[nm]
+    if r.get('id') == 'consuncion_de_energia' and c['nombre'] in CONSUNCION_GRATIS: r.update(gratis=True, origen='manual')
+    if (c['nombre'], nm) in SUMA_ENC: r['sumaEnc'] = SUMA_ENC[(c['nombre'], nm)]
+
+
+def poner_temple(c, imp):
+    """El temple es la Moral impresa sin lo que mueven sus Rasgos (Cobarde, −4)."""
+    for r in c['rasgos']:
+        if r.get('id') in POR_ID: marcas_enc(c, r)
+    mods = [POR_ID[r['id']][1].get('mod', {}) for r in c['rasgos'] if r.get('id') in POR_ID]
+    if imp.get('moral') is not None:
+        c['temple'] = imp['moral'] - sum(m.get('moral', 0) for m in mods)
+        assert c['temple'] in (9, 11, 13, 15, 17, 19), (c['nombre'], c['temple'])
+    elif c['rol'] != 'esbirro' and TIPOS[c['tipo']].get('noMoral') != 'nunca' and not any(m.get('noMoral') for m in mods):
+        c['moralNoTira'] = True
 
 
 def poner_flags(r, flags):
@@ -851,7 +901,7 @@ while j < i1:
                     elif nm in CUSTOM_PESO:
                         tp, peso = CUSTOM_PESO[nm]
                         r = {'custom': True, 'name': nm, 'tipo': tp, 'peso': peso, 'txt': txt}
-                        if nm in CUSTOM_AREA: r['area'] = CUSTOM_AREA[nm]
+                        marcas_enc(c, r)
                         mc = re.match(r'(\d PA)(?: · ([^:]+))?: (.+)$', txt)
                         if mc: r['coste'] = mc.group(1); r['frec'] = mc.group(2) or ''; r['txt'] = mc.group(3)
                     else:
@@ -861,9 +911,9 @@ while j < i1:
                 else:
                     errores.append((nombre, 'línea?', ln[:60]))
             k += 1
+        poner_temple(c, imp)
         f, manual = comprobar(c, imp, attrs, salv, errores)
         if manual: c['manual'] = manual
-        if imp.get('moral') is None and c['tipo'] == 'bestia' and 'INT' not in c['debiles']: c['moralNoTira'] = True
         c['impreso'] = {'pv': imp['pv'], 'g': imp['g'], 'a': imp['a'], 'vel': imp.get('vel'), 'atk': imp['atk'],
                         'dano': imp['dano'], 'cd': imp['cd'], 'ini': imp['ini'], 'moral': imp.get('moral'), 'attrs': attrs,
                         'enc': imp.get('enc', f['enc'] if 'enc' not in imp else imp['enc'])}
@@ -933,23 +983,16 @@ while j < i1:
                         elif 'pies' in x: r['tipo'] = 'Aura'; r['txt'] = f'Radio de {x}: ' + r['txt'][0].lower() + r['txt'][1:]
                     poner_flags(r, m2.group(2))
                     if nm == 'Uso de Axiomas': r['axiomas'] = True
+                    marcas_enc(c, r)
                     c['rasgos'].append(r)
             elif ctx: ctx.append(ln)
             elif re.match(r'[^.]+ \(NA \d+\)\. ', ln): c['notas'] = (c.get('notas', '') + '\n' + ln).strip()
             else: errores.append((nombre, 'línea guía?', ln[:60]))
             k += 1
         c['contexto'] = '\n\n'.join(ctx)
-        # Los rasgos de la Guía no llevan Potencial: la Aptitud de área que nombra su
-        # línea «Encuentro» («su Explosión Mental le suma 3») se marca para la cuenta.
-        if imp.get('enc') is not None:
-            sin_area = calcular(c)['enc']
-            falta = imp['enc'] - sin_area
-            if falta > 0:
-                r = next((r for r in c['rasgos'] if r.get('custom') and r['name'].split()[0] in c.get('encuentroTxt', '')), None)
-                if r: r['area'] = falta + (1 if c['estructura'] == 'jefe' else 0)
+        poner_temple(c, imp)
         f, manual = comprobar(c, imp, attrs, salv, errores)
         if manual: c['manual'] = manual
-        if imp.get('moral') is None and 'INT' not in c['debiles'] and tipo == 'bestia': c['moralNoTira'] = True
         c['impreso'] = {'pv': imp['pv'], 'g': imp['g'], 'a': imp['a'], 'vel': imp.get('vel'), 'atk': imp['atk'],
                         'dano': imp['dano'], 'cd': imp['cd'], 'ini': imp['ini'], 'moral': imp.get('moral'), 'attrs': attrs,
                         'enc': imp.get('enc', c['na'] + (n_horda(c['miembros']) if c['estructura'] == 'horda' else 0))}
@@ -994,6 +1037,8 @@ def leer_actual(L, i0, i1, nivel, fuente):
         if guarida != '—': datos.append('En su guarida: ' + guarida)
         datos.append('Inteligencia: ' + intel[0].lower() + intel[1:])
         datos.append('Moral: ' + moral)
+        mm = re.match(r'\d+', moral)
+        if (int(mm.group(0)) if mm else None) != c['impreso']['moral']: errores.append((nombre, 'Moral impresa cambia', c['impreso']['moral'], moral))
         # Las cifras impresas tienen que ser las de la copia fija
         ic = next(i for i, x in enumerate(B) if re.match(r'(?:Forma \w+ · )?Guardia \d+ · ', x))   # el licántropo: «Forma lobo · Guardia…»
         lin, at = B[ic], B[ic + 1]
@@ -1004,6 +1049,11 @@ def leer_actual(L, i0, i1, nivel, fuente):
             mm = re.search(pat, lin)
             if not mm or num(mm.group(1)) != val:
                 errores.append((nombre, et + ' impreso cambia', val, mm.group(1) if mm else None))
+        mm = re.search(r'Esfuerzo (\d)', lin)
+        imp['esf'] = int(mm.group(1)) if mm else 0
+        nae = c['na'] + (n_horda(c['miembros']) if c['estructura'] == 'horda' else 0)
+        esf = 0 if c['rol'] == 'esbirro' or nae < 1 else (1 if nae <= 6 else 2 if nae <= 12 else 3) + (1 if c['estructura'] == 'jefe' else 0)
+        if esf != imp['esf']: errores.append((nombre, 'Esfuerzo', esf, imp['esf']))
         md = re.search(r', (\d+d\d+[+−]?\d*(?: y \d+d\d+[+−]?\d*)?)', lin)
         if not md or md.group(1).replace('−', '-') != imp['dano'].replace('−', '-'):
             errores.append((nombre, 'Daño impreso cambia', imp['dano'], md.group(1) if md else None))
@@ -1058,24 +1108,28 @@ guia, _ = rows_from(G, i)
 ENC = {}
 for r, g in zip(rows[1:], guia[1:]):
     assert r[0] == g[0], (r, g)
-    f, e, p, m = [int(x.rstrip('+')) for x in r[1:5]]
-    assert [int(re.match(r'1×NA(\d+)', x).group(1)) for x in g[1:5]] == [f, e, p, m], (r, g)
-    assert r[4].endswith('+') and f < e < p < m, r
-    ENC[r[0].replace('–', '-')] = {'name': 'Nivel ' + r[0], 'f': f, 'e': e, 'p': p, 'm': m}
-assert list(ENC) == ['1-2', '3-4', '5-6', '7-8', '9-10'], list(ENC)
-# «Con cinco o seis, suma 1 a cada casilla; con dos o tres, resta 1.» Nada dice de un
-# personaje solo: se le resta 2.
-find(M, 'Con cinco o seis, suma 1 a cada casilla; con dos o tres, resta 1')
-find(M, 'con jugadores que empiezan, baja un escalón')
-GRUPO_AJUSTE = {'1': -2, '2': -1, '3': -1, '4': 0, '5': 1, '6': 1}
+    niveles = [int(x) for x in r[0].split('–')]
+    casillas = [[int(n) for n in x.rstrip('+').split('–')] for x in r[1:5]]
+    # La Guía da las mismas casillas y dos criaturas iguales, tres NA por debajo
+    assert [x.split(' o ')[0] for x in g[1:5]] == ['NA ' + x for x in r[1:5]], (r, g)
+    assert [x.split('2×NA ')[1] for x in g[1:5]] == [f'{a - 3}–{b - 3}' for a, b in casillas], (r, g)
+    for i, nv in enumerate(niveles):   # «con dos números, el primero es para el Nivel menor de la fila»
+        f, e, p, m = [c[i] for c in casillas]
+        assert [f, e, p, m] == [nv + 2, nv + 4, nv + 5, nv + 6], (nv, f, e, p, m)
+        ENC[str(nv)] = {'name': f'Nivel {nv}', 'f': f, 'e': e, 'p': p, 'm': m}
+assert list(ENC) == [str(n) for n in range(1, 11)], list(ENC)
+find(M, 'Con cinco personajes, suma 1 a cada casilla; con seis, suma 2. Con tres, resta 1; con dos, resta 3, salvo que uses el Filo del Protagonista')
+find(M, 'Con jugadores que empiezan, baja un escalón')
+# Nada dice de un personaje solo sin el Filo: siguiendo la serie, se le restan 5.
+GRUPO_AJUSTE = {'1': -5, '2': -3, '3': -1, '4': 0, '5': 1, '6': 2}
 # El cálculo va en el código (js/amenaza.js → naEnc y js/mesa.js → _naDeLineas;
 # js/asistente.js → varias iguales). Si el Manual cambia la regla, esto avisa.
-for frase in ['ROW: | Es un jefe | +3; +4 desde NA 6', 'ROW: | Es Enorme o Colosal | +1', 'ROW: | Usa Axiomas | +1',
+for frase in ['ROW: | Es un jefe | +3; +4 desde NA 7', 'ROW: | Es Enorme o Colosal | +1', 'ROW: | Usa Axiomas | +1',
               'ROW: | Se pasa de su Potencial | +1 por cada 2 puntos',
               'a 0 o 1 NA, 1; a 2 o 3, ½; a 4, ¼; a 5 o más, no cuenta',
-              'con 1½, +2; con 2, +3; con 3, +4; con 4 o 5, +6; con 6 o 7, +7; con 8 o más, +9',
+              'con 1½, +2; con 2, +3; con 3, +5; con 4 o 5, +6; con 6 o 7, +7; con 8 o más, +9',
               'Cuatro esbirros cuentan como una criatura de su NA, y una horda usa su NA efectivo',
-              'réstale al NA de la casilla: con dos, 3; con tres, 4; con cuatro o cinco, 6; con seis o siete, 7; con ocho o más, 9']:
+              'réstale al NA de la casilla: con dos, 3; con tres, 5; con cuatro o cinco, 6; con seis o siete, 7; con ocho o más, 9']:
     find(M, frase)
 
 # ───────────────────────── Botín ─────────────────────────
@@ -1177,7 +1231,7 @@ for nombre, dano, ud, efecto in rows[1:]:
     txt = (f'{dano} por turno. ' if dano not in ('—', '') else '') + efecto
     if ud.startswith('Ud (según'): txt += ' (Su Ud, el de la fuente.)'
     ESTADOS[slug(nombre)] = {'name': nombre, 'ud': mud.group(1) if mud else '', 'txt': txt}
-for nombre in ['Encantado', 'Ensordecido', 'Maldito', 'Petrificado']:
+for nombre in ['Encantado', 'Ensordecido', 'Maldito', 'Petrificado', 'Dominado', 'Inconsciente', 'Invisible']:
     ln = MB[find(MB, nombre + ': ')]
     txt = ln[len(nombre) + 2].upper() + ln[len(nombre) + 3:]
     mud = re.search(r'(Ud\d+) por defecto', txt)
@@ -1189,7 +1243,7 @@ ln = MB[find(MB, 'Desprevenido — ')]
 ESTADOS['desprevenido'] = {'name': 'Desprevenido', 'ud': '', 'txt': ln[len('Desprevenido — '):]}
 assert {'sangrado', 'desgarro', 'trauma', 'envenenado', 'ignicion', 'ralentizado', 'aturdido', 'conmocionado', 'cegado',
         'aterrado', 'paralizado', 'apresado', 'derribado', 'encantado', 'ensordecido', 'maldito', 'petrificado',
-        'desprevenido'} == set(ESTADOS), sorted(ESTADOS)
+        'desprevenido', 'dominado', 'inconsciente', 'invisible'} == set(ESTADOS), sorted(ESTADOS)
 DANOS = ['Cortante', 'Perforante', 'Contundente', 'Fuego', 'Frío', 'Rayo', 'Ácido', 'Veneno', 'Energía', 'Sónico',
          'Fuerza', 'Psíquico', 'Necrótico', 'Radiante']
 TABLAS['danos'] = {'name': 'Tipos de daño', 'filas': DANOS}
