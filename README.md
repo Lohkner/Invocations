@@ -1,8 +1,26 @@
-# S&S Director — v1.7
+# S&S Director — v1.7.1
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.7.1 — Manuales del 28-12-2026
+
+`CACHE_VERSION` es `ss-director-v41` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r28`. Libros: Monstruos v23, Guía v30, Básico v53 (y, para
+los nombres de Axiomas y Talentos del bestiario, Catálogo v49 y Compendio v51).
+
+- **Bestiario**: 56 criaturas. Nuevas del Manual: Búho-oso, Sabueso del Edicto,
+  Exarca del Silencio y Nigromante Carmesí; de la Guía: Halcón de Caza, Jabalí
+  de Colmillo Largo, Pantera de los Riscos y Perro de Guerra.
+- **Uthoggal** sustituye al Azotamente: Grande, FUE +2, ataque +6 y 3d6+1 y
+  2d6+1. Las amenazas ya guardadas con el nombre antiguo no cambian.
+- **Nombre del ataque**: las criaturas de la Guía traen el suyo (Mordisco,
+  Garras…) en lugar de «Ataque».
+- **Uso de Axiomas**: texto nuevo de la Biblioteca, con la misma regla.
+- Fórmulas, encuentros y tablas sin cambios.
+- Fuera de la app: la tabla de vestigios (d12) y los «objetos extraños» de la
+  Guía, Cap. 13.
 
 ## Novedades v1.7 — Manuales del 27-12-2026
 

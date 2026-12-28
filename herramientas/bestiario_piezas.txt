@@ -105,6 +105,18 @@ Emboscadora Nata. Espera enterrado en las tumbas recientes. En la primera ronda 
 Protección. Agua bendita bebida antes del combate o un amuleto consagrado: Ventaja en la Salvación. Los elfos son inmunes a la parálisis.
 Señal. Tumbas abiertas desde dentro; huesos partidos a lo largo.
 Contexto táctico. Derriba y se ceba. Un personaje en el suelo junto a un ghoul pierde un turno levantándose y sufre dos ataques con Ventaja; el grupo tiene que decidir quién se queda a su lado.
+#Heading3 Búho-oso (NA 3)
+Bestia · Grande · Arrollador · PV 79 · Guardia 11 · Armadura 1 · Velocidad 30 pies · Iniciativa −2 · Ataque +7 · Daño 4d6+2 Cortante (garras) · PA 3 · CD 16 · Moral 17
+FUE +4 · DES −2 · CON +3 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: FUE +7, CON +6
+(Visión en la Oscuridad: ve a 120 pies.)
+El Abrazo (especie, definitoria). Una vez por ronda, si sus garras impactan, el objetivo hace Salvación FUE o DES CD 16 o queda Apresado.
+El Pico (especie). Sus ataques contra quien tenga Apresado ignoran la Armadura y, si impactan, causan Desgarro (Ud6).
+Rugido Aterrador. 1 PA · Ud6: el chillido. Cada criatura a 30 pies que pueda oírlo hace Salvación SAB CD 16 o queda Aterrada (Ud4). Cada criatura tira contra el chillido una sola vez por combate.
+Nunca Desprevenida. Gira la cabeza por completo: nadie lo deja Desprevenido por acercarse por la espalda.
+Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
+Protección. Un escudo plantado da Ventaja contra el abrazo. Cera en los oídos da Ventaja contra el chillido, a cambio de quedar Ensordecido mientras se lleve.
+Edad. Búho-oso joven (NA 1). Mediano · Guardia 10 · Armadura 0 · PV 45 · Iniciativa −2 · Garras +4, 3d6+3 Cortante · CD 12 · Salvaciones FUE +4, CON +4 · FUE +2, DES −2, CON +2. Tiene el abrazo y los ojos de búho, con su propia CD; todavía no tiene ni el pico ni el chillido.
+Contexto táctico. Guarda un nido, no un territorio. Quien queda Apresado pierde su Armadura contra el pico: hay que romper la presa ya. No persigue a quien se aleja del nido sin darle la espalda.
 #Heading3 Fuego Fatuo (NA 3)
 Espíritu · Diminuto · Represor · PV 61 · Guardia 14 · Armadura 1 · Velocidad 30 pies · Iniciativa +1 · Ataque +4 · Daño 3d6−1 Rayo (toque) · PA 3 · CD 15 · Moral 17
 FUE −2 · DES +1 · CON −1 · INT +3 · SAB +3 · CAR +0 · Salvaciones fuertes: INT +6, SAB +6
@@ -142,6 +154,15 @@ Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Protección. Tantear muebles y cofres con un palo, o Percepción CD 16: descubierto, pierde su Primer Golpe. El alcohol o el fuego aflojan su adhesivo: Ventaja para escapar.
 Señal. Un cofre sin polvo en una sala abandonada; marcas de arrastre bajo él.
 Contexto táctico. El primer golpe es el peor. Después, el personaje pegado al mímico tiene que elegir entre forcejear y seguir recibiendo ácido o que sus compañeros lo golpeen de cerca y se quemen.
+#Heading3 Sabueso del Edicto (NA 4)
+Humanoide · Mediano · Hostigador · PV 66 · Guardia 16 · Armadura 2 · Velocidad 40 pies · Iniciativa +3 · Ataque +6 · Daño 3d6+3 Contundente (cadena de hierro frío) · PA 3 · CD 16 · Moral 15
+FUE +3 · DES +3 · CON −2 · INT +1 · SAB +1 · CAR +1 · Salvaciones fuertes: DES +6, FUE +6
+Alcance Largo (especie). La cadena alcanza a 10 pies, así que un Paso Táctico no basta para librarse de él.
+La Mordaza (especie, definitoria). 1 PA: Después de impactar a una criatura en ese turno, Salvación DES CD 16 o el hierro se cierra sobre su boca. Sin voz no puede usar Axiomas, salvo los de Psiónica. Lleva tres.
+Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies y de dónde procede, y tiene Ventaja en su primer ataque contra quien lo usó.
+Protección. Un aliado adyacente quita la mordaza con 1 PA, o la propia víctima con 2 PA.
+Encuentro. Cuenta como NA 4 al calcular el encuentro. Contra un grupo con dos o más magos, súmale 1.
+Contexto táctico. Va a por quien acaba de usar un Axioma y le quita la voz. El grupo decide si protege a su mago o le quita la mordaza mientras la cadena sigue golpeando.
 #Heading3 Ogro (NA 4)
 Gigante · Grande · Arrollador · PV 96 · Guardia 11 · Armadura 2 · Velocidad 30 pies · Iniciativa −2 · Ataque +7 · Daño 4d6+4 Contundente (garrote) · PA 3 · CD 17 · Moral 17
 FUE +4 · DES −2 · CON +3 · INT −2 · SAB +1 · CAR +1 · Salvaciones fuertes: FUE +7, CON +6
@@ -265,6 +286,16 @@ Huida en Humo. Reacción · Ud4: al recibir daño suelta humo en 10 pies y se al
 Protección. Rayo, y cortarle la línea de visión: su Arma Montada necesita verte. Un pulso electromagnético le quita la Sobrecarga.
 Señal. Cámaras destruidas en orden; un objetivo marcado con un punto rojo que nadie más ve.
 Contexto táctico. Tiene un nombre en la lista y no se detiene hasta tacharlo. El grupo puede pelear, esconder a su objetivo o descubrir quién lo programó y cambiarle la lista.
+#Heading3 Exarca del Silencio (NA 6)
+Humanoide · Mediano · Represor · PV 111 · Guardia 15 · Armadura 3 · Velocidad 30 pies · Iniciativa +1 · Ataque +5 · Daño 4d6−2 Contundente (maza de plomo) · PA 3 · CD 19 · Moral 17
+FUE +1 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
+() Represión (3 PA): Conmocionada (Salvación SAB, Ud4).
+Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 6: Disipación, Esfera de Silencio, Campo Antimagia, Mente Rota, Romper Cadenas y Vista Arcana; CD 19, Reserva 30, Esfuerzo hasta 1.
+La Anulación (especie, definitoria). Reacción y 3 de Reserva: cuando alguien a 60 pies usa un Axioma, tira 1d20 + 8 contra 10 + el Nivel del Axioma. Si lo consigue, el Axioma falla y ella recupera 2 de Reserva.
+Derecho a Juicio. El Edicto la obliga a escuchar a quien lo pida en voz alta y suelte las armas. Quien demuestre que nunca dañó a un inocente con su magia se marcha vivo, con el expediente cerrado. Ella pregunta, y sabe si le mienten.
+Protección. Solo tiene una Reacción por ronda: el segundo Axioma pasa.
+Encuentro. Sus Axiomas le suman 1: cuenta como NA 7 al calcular el encuentro. Sola es fácil de rodear; el combate está pensado para que lleve al menos un Sabueso.
+Contexto táctico. Anula el primer Axioma de cada ronda mientras sus Sabuesos cruzan la sala. El grupo puede agotarle la Reacción, rodearla o pedir juicio.
 #Heading3 Wyvern (NA 6)
 Dracónido · Grande · Arrollador · PV 138 · Guardia 12 · Armadura 3 · Velocidad 20 pies, vuelo 80 pies · Iniciativa −2 · Ataque +9 · Daño 3d6+2 y 2d6+2 Perforante (mordisco y aguijón) · PA 4 · CD 20 · Moral 15
 FUE +5 · DES −2 · CON +4 · INT −2 · SAB +1 · CAR −2 · Salvaciones fuertes: FUE +9, CON +8
@@ -344,6 +375,24 @@ Escudo Vivo. 1 PA: un aliado adyacente gana +2 a la Guardia y +2 de Armadura has
 Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies, y de dónde viene.
 Encuentro. Cuenta como NA 8 al calcular el encuentro: 7, más 1 por sus Axiomas.
 Contexto táctico. No viene a pelear: viene a avisar. Si el grupo lo ataca antes de escucharlo, se defiende y cura a quien proteja, pero el mensaje sigue sin entregarse.
+#Heading3 Nigromante Carmesí (NA 7)
+No-muerto · Mediano · Represor · Jefe · PV 248 · Guardia 15 · Armadura 3 · Velocidad 30 pies · Iniciativa +1 · Ataque +5 · Daño 3d6 y 2d6 Necrótico (toque) · PA 4 · CD 21 · Moral 17
+FUE −2 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
+(Vigor Inagotable; Inmune a Envenenado y Aterrado.) Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).
+La Muerte que Llama. Su ritual es un Reloj de 6 segmentos que avanza 1 al final de cada ronda. Cuando se completa, la gente común reunida en el lugar muere y se levanta a su servicio. Se detiene al romper sus tres focos (Guardia 12, 20 PV cada uno) o al vencerla.
+Consunción de Energía (racial mayor, definitoria). Una vez por turno, quien recibe su toque hace Salvación CON CD 21 o pierde 1 Nivel (Manual Básico, Cap. 10). Quien muere así se alza a la noche siguiente a su servicio.
+Pavor (especie). El silencio rojo. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 21 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
+Uso de Axiomas (especie). Conoce ocho Axiomas de hasta Nivel 7: Garra Arcana, Relámpago Encadenado, Muro de Fuerza, Parar el Tiempo, Alzar Muertos, Círculo de Muerte, Rayo de Sombra y Disipación; CD 21 (22 con Evocación), Reserva 35, Esfuerzo hasta 3 (jefe).
+La Corte. 2 PA: Cuesta además 6 de Reserva. Si hay restos a 30 pies, alza tres no-muertos de NA 1, que atacan con +8 y 2d6+5 y duran hasta un Respiro. Guardián (PV 10, Guardia 12, Armadura 2): intercepta los ataques dirigidos a ella. Acechador (PV 6): +10 pies de velocidad y Ventaja al flanquear. Aullador (PV 6): una vez por combate, los enemigos a 15 pies hacen Salvación SAB CD 21 o quedan Aterrados (Ud4).
+Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
+Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
+Guarida. En su guarida elige una Acción de Guarida al final de cada ronda.
+Inmunidad. Inmune al daño Necrótico.
+Vulnerabilidad. Recibe ×1,5 de daño Radiante.
+Equipo de jefe. Báculo Carmesí (Raro): +2 a su CD (ya incluido: CD 21) y +1d6 Necrótico a su toque. Si cae, el báculo es botín.
+Protección. Un Axioma contra la muerte da Ventaja contra su Consunción de Energía. Romper los tres focos detiene el ritual.
+Encuentro. Cuenta como NA 12 al calcular el encuentro: 11 como jefa y 12 por sus Axiomas. Si empieza el combate con la Corte ya alzada, es mucho más dura de lo que dice esa cifra.
+Contexto táctico. No necesita ganar la pelea: le basta con que dure seis rondas. El grupo elige entre los focos, la Corte y ella.
 #Heading3 Vampiro Señorial (NA 8)
 No-muerto · Mediano · Comandante · PV 150 · Guardia 17 · Armadura 4 · Velocidad 30 pies · Iniciativa +2 · Ataque +8 · Daño 3d6+4 y 2d6+4 Perforante y Necrótico (mordisco) · PA 4 · CD 20 · Moral 19
 FUE +4 · DES +2 · CON +2 · INT +2 · SAB +2 · CAR +4 · Salvaciones fuertes: CAR +8, FUE +8
@@ -560,6 +609,34 @@ Aullido de Llamada (✦, 1 PA, 1/combate; especie): al final de la ronda siguien
 Caza en Manada ([t_pasivo]): Ventaja en todos los ataques si otro lobo está adyacente al mismo objetivo.
 Derribador ([t_disparador]): cuando un lobo impacta, el objetivo hace Salvación DES CD 12 o queda Derribado.
 Contexto táctico. Los lobos raramente están solos. El peligro no es el daño individual — es la combinación de Caza en Manada (Ventaja constante) y Derribador (los derribados son atacados con Ventaja por los demás). Un grupo de cinco lobos que tira con Ventaja sobre un personaje Derribado es amenaza seria incluso para un Audaz bien acorazado: son muchos golpes pequeños, y la Armadura los frena bien, pero el Derribo multiplica los impactos hasta que la aritmética se invierte. El Alfa del grupo (NA 2, +2 daño) actúa siempre último y apunta al objetivo ya Derribado. La táctica correcta: evitar el Derribo y eliminar al Alfa primero para desmoralizar a la manada (se dispersa en cuanto cae el Alfa; si no, tira Moral 13).
+#Heading2 Halcón de Caza (NA 1)
+Rol: Explorador · Pequeño · PV 39 · Guardia 14 · Armadura 0 · Velocidad 10 pies / Volar 45 pies · Iniciativa +6 · Ataque +4 · Daño 2d6+3 Cortante · CD 12 · Moral 11
+Atributos: FUE −1 · DES +2 · CON −2 · INT −2 · SAB +2 · CAR +0 · Salvaciones fuertes: DES +4, SAB +4
+El Picado (✦, 2 PA, 1/ronda; especie): si vuela al menos 20 pies en línea recta hacia su presa, ataca y suma 1d6. En su primer turno del combate tiene Ventaja en todas sus tiradas.
+Golpea y Sube ([t_pasivo]): no provoca Ataques de Oportunidad al alejarse.
+La Vista ([t_pasivo]): tiene Ventaja en Percepción cuando usa la vista. De día distingue un ratón a una milla.
+Contexto táctico. Quien solo lleva armas cuerpo a cuerpo tiene que esperar a que baje: preparar el ataque para el picado es la respuesta correcta. Caza solo y no pelea por orgullo; si la presa se defiende, busca otra.
+#Heading2 Jabalí de Colmillo Largo (NA 1)
+Rol: Arrollador · Mediano · PV 45 · Guardia 10 · Armadura 2 · Velocidad 30 pies · Iniciativa −2 · Ataque +4 · Daño 3d6+3 Perforante · CD 12 · Moral 17
+Atributos: FUE +2 · DES −2 · CON +2 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: FUE +4, CON +4
+La Embestida (✦, 2 PA, 1/ronda; especie): si se ha movido 20 pies en línea recta, ataca, suma 1d6 y empuja 10 pies al objetivo. Ignora el terreno difícil y no puede quedar Ralentizado.
+El Golpe Bajo ([t_disparador]): una vez por ronda, su impacto deja Derribado al objetivo.
+No Sabe Morir ([t_pasivo]): la primera vez en cada combate que llega a 0 PV, queda en 1 PV.
+Contexto táctico. Apartarse de su línea o ponerle un árbol delante vale más que cualquier escudo. Solo ataca cuando se siente acorralado o hay crías cerca, que es casi siempre.
+#Heading2 Pantera de los Riscos (NA 1)
+Rol: Acechador · Mediano · PV 42 · Guardia 14 · Armadura 0 · Velocidad 30 pies / Trepar 30 pies · Iniciativa +2 · Ataque +4 · Daño 2d6+3 Cortante · CD 12 · Moral 11
+Atributos: FUE +2 · DES +2 · CON +0 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: DES +4, FUE +4
+La Emboscada ([t_disparador], especie): su primer impacto contra una criatura Desprevenida suma 2d6. No hace ruido al moverse, ve en la oscuridad y puede ocultarse en penumbra o con cobertura parcial aunque la estén mirando, con Ventaja en esa tirada.
+El Salto (✦, 1 PA): salta hasta 30 pies sin provocar Ataques de Oportunidad y, si cae junto a su objetivo, su siguiente ataque tiene Ventaja.
+El Remate ([t_pasivo]): tiene Ventaja contra quien esté Derribado, Apresado o por debajo de la mitad de sus PV.
+Contexto táctico. Quien camina herido y el último es su presa. Una luz encendida y alguien mirando hacia arriba bastan casi siempre para que espere a otro grupo.
+#Heading2 Perro de Guerra (NA 1)
+Rol: Guardián · Mediano · PV 45 · Guardia 12 · Armadura 3 · Velocidad 40 pies · Iniciativa +0 · Ataque +4 · Daño 2d6+3 Perforante · CD 12 · Moral 15
+Atributos: FUE +2 · DES +0 · CON +2 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: CON +4, FUE +4
+Se Pone en Medio ([t_disparador]): Reacción. Un ataque dirigido a un aliado adyacente pasa a dirigirse contra él.
+No Te Deja Ir ([t_pasivo], especie): quien empiece su turno adyacente a él no puede alejarse sin superar antes una Salvación FUE o DES CD 12.
+Adiestrado ([t_pasivo]): tiene Ventaja en las Salvaciones contra efectos que lo dejen Encantado o Aterrado. Sigue sin tirada un rastro de menos de un día. Obedece a una sola voz: callarla, o imitarla, lo deja sin órdenes.
+Contexto táctico. Aguanta en el sitio mientras otros huyen. La pelea cambia si el grupo llega hasta su adiestrador o imita su voz.
 #Heading2 Esqueleto (NA 1)
 Rol: Sin Rol · Mediano · PV 45 · Guardia 14 · Armadura 0 · Velocidad 30 pies · Iniciativa +2 · Ataque +4 · Daño 2d6+3 Cortante · Inmune a Veneno, enfermedades, Envenenado, Encantado y Aterrado · Vulnerable al daño Contundente (×1,5) · CD 12 · Moral —
 Atributos: FUE +0 · DES +2 · CON +2 · INT −2 · SAB +0 · CAR −2 · Salvaciones fuertes: DES +4, CON +4
@@ -588,17 +665,17 @@ Garras y Mordida (✦, 3 PA): el oso ataca con las garras y, si impacta, muerde 
 Abrazar ([t_disparador], definitoria): si las garras impactan, el objetivo hace una Salvación FUE o DES CD 16 o queda Apresado; escapa con las reglas normales del estado (Manual Básico, Cap. 10).
 Protección ([t_pasivo]): no acercarse a las crías; un escudo plantado o una Fuerza alta dan Ventaja contra su Abrazar.
 Contexto táctico. El oso es una amenaza de territorio, no de mazmorra. Aparece porque el grupo entró en su zona, porque hay crías cerca (lo que transforma el encuentro en un dilema moral: matar a un animal que defiende su progenie), o como custodio accidental de algo que el grupo necesita. Mecánicamente, la combinación de Abrazar y Garras-Mordida puede eliminar a un Sagaz en un turno si el oso lo elige como objetivo. La táctica del grupo debe ser romper la presa rápidamente antes de que el ciclo de daño se establezca.
-#Heading2 Azotamente / Mente Devoradora (NA 7)
-Rol: Represor · Mediano · PV 124 · Guardia 15 · Armadura 3 · Velocidad 30 pies / Volar 30 pies · Iniciativa +1 · Ataque +5 · Daño 3d6 y 2d6 Psíquico (dos ataques) · Inmune a Encantamiento · Resistente a daño Psíquico · CD 19 · Moral 15
-Atributos: FUE −2 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
+#Heading2 Uthoggal (NA 7)
+Rol: Represor · Grande · PV 124 · Guardia 15 · Armadura 3 · Velocidad 30 pies / Volar 30 pies · Iniciativa +1 · Ataque +6 · Daño 3d6+1 y 2d6+1 Psíquico (dos ataques) · Inmune a Encantamiento · Resistente a daño Psíquico · CD 19 · Moral 15
+Atributos: FUE +2 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
 Leer Mentes ([t_pasivo], especie): oye los pensamientos superficiales a 30 pies. Una vez por ronda, pregunta a un jugador qué hará su personaje en su próximo turno.
-Explosión Mental (✦, 3 PA, Ud6): cono de 60 pies. Todos en el cono hacen Salvación INT CD 19. Fallo: 7d6 de daño Psíquico y Aturdido (Ud4): la mente se apaga. Éxito: la mitad del daño, sin estado. Es su Aptitud definitoria: la usa en cuanto puede. Tras usarla, tira su Ud6 (Manual de Monstruos, Cap. 3).
+Explosión Mental (✦, 3 PA, Ud6): cono de 60 pies. Una ciudad anterior a la vida revienta dentro de cada cabeza: todos en el cono hacen Salvación INT CD 19. Fallo: 7d6 de daño Psíquico y Aturdido (Ud4). Éxito: la mitad del daño, sin estado. Es su Aptitud definitoria: la usa en cuanto puede. Tras usarla, tira su Ud6 (Manual de Monstruos, Cap. 3).
 Tentáculos ([t_pasivo], especie): al impactar a una criatura Paralizada o Aturdida, la apresa sin gastar PA.
-Extracción Cerebral (✦, 1 PA): contra una criatura Paralizada o Aturdida que tenga apresada con sus tentáculos: Salvación CON CD 19 o su Flesh cae a 0 —muere— y el Azotamente recupera 20 PV; si la supera, recibe 5d6 de daño Psíquico. El cuerpo queda como esclavo (zombie) al servicio del Azotamente.
+El Vaciado (✦, 1 PA): contra una criatura Paralizada o Aturdida que tenga apresada con sus tentáculos: Salvación CON CD 19 o su Flesh cae a 0 —muere— y el uthoggal recupera 20 PV; si la supera, recibe 5d6 de daño Psíquico. El cuerpo se levanta y le obedece: es un Vaciado.
 Uso de Axiomas ([t_pasivo], especie): conoce siete Axiomas de Psiónica de hasta Nivel 4: Leer la Mente, Recuerdo Falso, Parálisis Mental, Pesadilla Viviente, Locura y Asesino Fantasmal, más Orden por su Telepatía. CD 19, Reserva 35, Esfuerzo hasta 2.
 Protección ([t_pasivo]): un Talento o rasgo que proteja la voluntad, un Axioma que proteja la mente o un yelmo de plomo dan Ventaja contra la Explosión Mental y contra sus Axiomas. Separarse: el cono no alcanza a todos.
 Encuentro ([t_pasivo]): su Explosión Mental le suma 4 y sus Axiomas, 1: cuenta como NA 12 al calcular el encuentro.
-Contexto táctico. El Azotamente es una amenaza de conocimiento, no de estadísticas brutas. Abre con la Explosión Mental desde la sombra, apresa con los tentáculos a quien quedó Aturdido y, en su siguiente turno, le extrae el cerebro. Un grupo que no lo esperaba puede perder a un personaje en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, lo que complica que el Audaz lo ancle.
+Contexto táctico. Es una amenaza de conocimiento, no de fuerza. Abre con la Explosión Mental desde la oscuridad, apresa con los tentáculos a quien quedó Aturdido y, en su siguiente turno, lo vacía. Un grupo que no lo esperaba puede perder a un personaje en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, lo que complica que el Audaz lo ancle.
 #Heading2 Gigante de la Tormenta (NA 8)
 Rol: Arrollador · Jefe · Enorme · PV 372 · Guardia 11 · Armadura 4 · Velocidad 30 pies · Iniciativa −3 · Ataque +12 · Daño 3d6+6 y 3d6+6 Contundente (dos ataques) · Inmune a Rayo · CD 22 · Moral 17
 Atributos: FUE +6 · DES −3 · CON +5 · INT +2 · SAB +2 · CAR +2 · Salvaciones fuertes: FUE +10, CON +9

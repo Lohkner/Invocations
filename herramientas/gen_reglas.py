@@ -781,6 +781,9 @@ CUSTOM_PESO = {
     'Seis Alas': ('Aptitud', 3), 'Fuego que Purifica': ('Aura', 3), 'La Brasa': ('Aptitud', 0),
     # 27-12-2026
     'Desgarrar': ('Modificador', 1), 'Heridas de Barro': ('Modificador', 1), 'La Fosa': ('Rasgo', 3), 'El Hedor': ('Aura', 2),
+    # 28-12-2026. La Anulación y La Corte salen de sus Talentos: no gastan Potencial
+    'El Abrazo': ('Modificador', 1), 'El Pico': ('Modificador', 1), 'La Mordaza': ('Aptitud', 2), 'La Anulación': ('Reacción', 0),
+    'Derecho a Juicio': ('Debilidad', 0), 'La Muerte que Llama': ('Rasgo', 0), 'La Corte': ('Aptitud', 0),
 }
 # Las que cuentan como Aptitud de área en su línea «Encuentro»
 CUSTOM_AREA = {'Prohibición', 'Fuego que Purifica', 'Explosión Mental', 'Tormenta Personal', 'Lanzamiento de Rayo', 'Orbe Infernal'}
@@ -938,7 +941,8 @@ for k, (rid, nota) in VEL_NOTA.items():
 # ───────────────────────── Bestiario básico de la Guía ─────────────────────────
 GUIA_TT = {  # el tipo no viene en la Guía: se asigna por lo que la criatura es (el tamaño, sí, y se comprueba)
     'Lobo': ('bestia', 'mediano'), 'Esqueleto': ('no_muerto', 'mediano'), 'Zombi': ('no_muerto', 'mediano'),
-    'Orco': ('humanoide', 'mediano'), 'Oso Pardo': ('bestia', 'grande'), 'Azotamente / Mente Devoradora': ('aberracion', 'mediano'),
+    'Orco': ('humanoide', 'mediano'), 'Oso Pardo': ('bestia', 'grande'), 'Uthoggal': ('aberracion', 'grande'),
+    'Halcón de Caza': ('bestia', 'pequeno'), 'Jabalí de Colmillo Largo': ('bestia', 'mediano'), 'Pantera de los Riscos': ('bestia', 'mediano'), 'Perro de Guerra': ('bestia', 'mediano'),
     'Gigante de la Tormenta': ('gigante', 'enorme'), 'Licántropo / Hombre Lobo': ('monstruosidad', 'mediano'),
     'Caballero de la Muerte': ('no_muerto', 'mediano'), 'Jefe de Tribu': ('humanoide', 'mediano'),
     'Acólito de la Ceniza': ('humanoide', 'mediano'), 'Batidor': ('humanoide', 'mediano'), 'Enjambre de Ratas': ('bestia', 'diminuto'),
@@ -1044,11 +1048,14 @@ def leer_actual(L, i0, i1, nivel, fuente):
         lin, at = B[ic], B[ic + 1]
         imp = c['impreso']
         for et, pat, val in [('PV', r'PV (\d+)', imp['pv']), ('Guardia', r'Guardia (\d+)', imp['g']), ('Armadura', r'Armadura (\d+)', imp['a']),
-                             ('Iniciativa', r'Iniciativa ([+−]\d+)', imp['ini']), ('Ataque', r' ([+−]\d+)(?: a [^,]+)?, \d+d', imp['atk']),
+                             ('Iniciativa', r'Iniciativa ([+−]\d+)', imp['ini']), ('Ataque', r' ([+−]\d+)(?: a [^,]+| \([^)]*\))?, \d+d', imp['atk']),
                              ('CD', r'CD (\d+)', imp['cd'])]:
             mm = re.search(pat, lin)
             if not mm or num(mm.group(1)) != val:
                 errores.append((nombre, et + ' impreso cambia', val, mm.group(1) if mm else None))
+        # La copia fija de la Guía no trae el nombre del ataque: se toma de la línea impresa
+        mm = re.search(r'· ([^·+−]+?) [+−]\d+[^·]*?, \d+d', lin)
+        if mm and not c['ataqueNombre']: c['ataqueNombre'] = mm.group(1)
         mm = re.search(r'Esfuerzo (\d)', lin)
         imp['esf'] = int(mm.group(1)) if mm else 0
         nae = c['na'] + (n_horda(c['miembros']) if c['estructura'] == 'horda' else 0)
@@ -1076,7 +1083,12 @@ def leer_actual(L, i0, i1, nivel, fuente):
             e = re.findall(r'(?:NA |, |y )(\d+)', resto[ienc])
             if not e or int(e[-1]) != imp['enc']:
                 errores.append((nombre, 'línea «Encuentro» cambia', imp['enc'], resto[ienc][:80]))
-        desc = resto[min(x for x in (isen, ienc) if x is not None) - 1]
+        # La descripción es el párrafo anterior; el Uthoggal trae dos (los demás párrafos
+        # llevan título), y el Búho-oso pone detrás la ficha de su cría (28-12-2026)
+        nd = min(x for x in (isen, ienc) if x is not None) - 1
+        if re.match(r'[^.]+ \(NA \d+\)\. ', resto[nd]): nd -= 1
+        desc = resto[nd]
+        if nd and nombre == 'Uthoggal': desc = resto[nd - 1] + '\n\n' + desc
         ganchos = [f'{f[0]} {f[1]}' for f in filas[5:] if len(f) == 2 and f[0].isdigit()] if len(filas) > 5 and filas[4] == ['d6', 'Gancho'] else []
         if len(ganchos) != 6:
             errores.append((nombre, 'ganchos', len(ganchos)))

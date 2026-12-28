@@ -114,7 +114,7 @@ Object.assign(app, {
     const t = parseInt(d.temple, 10);
     if (this.TEMPLES.some(x => x[0] === t)) cr.temple = t;
     else {
-      const f = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === d.nombre);
+      const f = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === (d.nombre === 'Azotamente' ? 'Uthoggal' : d.nombre));
       if (f && f.temple) cr.temple = f.temple;
       if (f && f.moralNoTira) cr.moralNoTira = true;
     }

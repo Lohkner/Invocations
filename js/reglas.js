@@ -1802,7 +1802,7 @@ const DEFAULT_DB = {
     "name": "Uso de Axiomas",
     "tipo": "Rasgo",
     "peso": 2,
-    "txt": "Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más. Usa su CD, su bono de ataque si el Axioma pide tirada de ataque, y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno: +4 al daño, +2 a la CD o a la tirada de ataque (solo una vez por Axioma), +1 objetivo, el doble de alcance, un escalón más de duración o la opción de la línea «Con Esfuerzo:» de su entrada. Su Límite de Esfuerzo depende de su NA: 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe suma 1. Es el mismo Límite que en sus ataques y Aptitudes (Cap. 1), y no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
+    "txt": "Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más. Usa su CD, su bono de ataque si el Axioma pide tirada de ataque, y una Reserva de NA × 5 puntos. Puede aplicar Esfuerzo a sus Axiomas, pagando 3 puntos de su Reserva por cada uno; también admite la línea «Con Esfuerzo:» de su entrada. Comparte Límite con sus ataques y Aptitudes (Cap. 1), y no cambia el NA del encuentro. Potencial 3 si alguno es de Nivel 4 o más.",
     "pide": "Axiomas que conoce (hasta tres)"
    },
    {
@@ -3362,6 +3362,89 @@ const DEFAULT_DB = {
    "botin": "Ajuares funerarios: 3d6 × 10 cr en anillos y monedas de difunto",
    "notas": "Infrecuente · Número: 1d4 (2d6 en el osario) · En su guarida: 50 % · Inteligencia: media · Moral: 15\n\nLos ghouls fueron personas que comieron lo que no debían en un invierno largo, y la tumba no les quitó el hambre. Recuerdan su nombre, hablan con voz ronca y pueden negociar, aunque cualquier trato con ellos termina en una mesa. Son flacos hasta el hueso, de piel gris amarillenta, con uñas negras y largas y dientes partidos de roer. Viven en osarios y criptas donde siempre hay algo que comer, y entierran a sus presas para dejarlas madurar. La luz sagrada les quema como el aceite: reciben ×1,5 de daño Radiante.\n\nGanchos (d6):\n1 el sepulturero los alimenta para que no salgan\n2 uno de ellos era un pariente de alguien del grupo\n3 tienen enterrado a un viajero que sigue vivo\n4 quieren un trato: comida a cambio de información de los muertos\n5 su guarida conecta con las cloacas de la ciudad\n6 obedecen a un ghoul viejo que se hace llamar «el Abad»"
   },
+  "buho_oso": {
+   "nombre": "Búho-oso",
+   "na": 3,
+   "tipo": "bestia",
+   "tam": "grande",
+   "rol": "arrollador",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "id": "vision_en_la_oscuridad",
+     "txt": "Ve a 120 pies",
+     "gratis": true
+    },
+    {
+     "custom": true,
+     "name": "El Abrazo",
+     "tipo": "Modificador",
+     "peso": 1,
+     "txt": "Una vez por ronda, si sus garras impactan, el objetivo hace Salvación FUE o DES CD 16 o queda Apresado.",
+     "especie": true,
+     "definitoria": true
+    },
+    {
+     "custom": true,
+     "name": "El Pico",
+     "tipo": "Modificador",
+     "peso": 1,
+     "txt": "Sus ataques contra quien tenga Apresado ignoran la Armadura y, si impactan, causan Desgarro (Ud6).",
+     "especie": true
+    },
+    {
+     "id": "rugido_aterrador",
+     "txt": "1 PA · Ud6: el chillido. Cada criatura a 30 pies que pueda oírlo hace Salvación SAB CD 16 o queda Aterrada (Ud4). Cada criatura tira contra el chillido una sola vez por combate."
+    },
+    {
+     "id": "nunca_desprevenida",
+     "txt": "Gira la cabeza por completo: nadie lo deja Desprevenido por acercarse por la espalda."
+    },
+    {
+     "id": "fotosensible",
+     "txt": "En luz brillante, Desventaja en ataques y Percepción."
+    }
+   ],
+   "fuente": "Manual de Monstruos",
+   "danoTipo": "Cortante",
+   "ataqueNombre": "Garras",
+   "fuertes": [
+    "FUE",
+    "CON"
+   ],
+   "debiles": [
+    "DES",
+    "INT"
+   ],
+   "proteccion": "Un escudo plantado da Ventaja contra el abrazo. Cera en los oídos da Ventaja contra el chillido, a cambio de quedar Ensordecido mientras se lleve.",
+   "notas": "Infrecuente · Número: 1 o una pareja · En su guarida: 30 % · Inteligencia: animal · Moral: 17\n\nEl búho-oso no guarda un territorio: guarda un nido. Es un oso con la cabeza, las plumas y los ojos de un búho, y nadie sabe si nació así o si alguien lo hizo. Caza de noche, casi siempre en pareja, y de día duerme en un hueco forrado de plumas y huesos. No persigue a quien se aleja del nido sin darle la espalda. Cinco Raciones de carne lo entretienen un turno, y si le roban un huevo no se detiene hasta recuperarlo.\n\nGanchos (d6):\n1 alguien robó un huevo y viaja en la misma caravana que el grupo\n2 anida en la única torre con vistas al valle\n3 un noble lo quiere vivo para su arena\n4 una cría sigue al grupo; su madre, también\n5 no es un búho-oso: es una druida que olvidó cómo volver\n6 lleva puesta una silla de montar rota\n\nEdad. Búho-oso joven (NA 1). Mediano · Guardia 10 · Armadura 0 · PV 45 · Iniciativa −2 · Garras +4, 3d6+3 Cortante · CD 12 · Salvaciones FUE +4, CON +4 · FUE +2, DES −2, CON +2. Tiene el abrazo y los ojos de búho, con su propia CD; todavía no tiene ni el pico ni el chillido.",
+   "contexto": "Guarda un nido, no un territorio. Quien queda Apresado pierde su Armadura contra el pico: hay que romper la presa ya. No persigue a quien se aleja del nido sin darle la espalda.",
+   "temple": 17,
+   "impreso": {
+    "pv": 79,
+    "g": 11,
+    "a": 1,
+    "vel": 30,
+    "atk": 7,
+    "dano": "4d6+2",
+    "cd": 16,
+    "ini": -2,
+    "moral": 17,
+    "attrs": {
+     "FUE": 4,
+     "DES": -2,
+     "CON": 3,
+     "INT": -2,
+     "SAB": 0,
+     "CAR": 0
+    },
+    "enc": 3,
+    "esf": 1
+   },
+   "idea": "«Primero oyes el chillido. Después ya no hay después.»",
+   "botin": "Ninguno; un huevo vale 150 cr",
+   "senal": "Plumas del tamaño de una mano · huesos partidos dentro de bolas de pelo · un bosque sin un solo pájaro cantando."
+  },
   "fuego_fatuo": {
    "nombre": "Fuego Fatuo",
    "na": 3,
@@ -3593,6 +3676,83 @@ const DEFAULT_DB = {
    "idea": "«El cofre no tenía polvo. Eso era lo único raro.»",
    "botin": "Lo que tragó y no pudo digerir: 3d6 × 10 cr y 1d3 objetos",
    "notas": "Infrecuente · Número: 1 · En su guarida: 100 % · Inteligencia: media · Moral: 13\n\nNadie sabe qué aspecto tiene un mímico cuando no imita nada, porque nunca deja de imitar algo. Copia lo que ve en una sala durante semanas, hasta que la madera, el hierro y hasta el polvo de su forma son perfectos; lo único que suele olvidar es ensuciarse. Habla, mal y con voces robadas, y a veces acepta comida a cambio de no comerse a nadie. Los mímicos viejos aprenden a imitar puertas, y una puerta que se come a quien la abre es la peor trampa de una mazmorra.\n\nGanchos (d6):\n1 es una puerta, no un cofre\n2 imita el ataúd del señor de la cripta\n3 habla y quiere salir de la mazmorra: se ofrece como cofre del grupo\n4 son dos, y uno imita al otro\n5 tragó la llave que el grupo necesita\n6 un mago lo usa de caja fuerte y vendrá a por él"
+  },
+  "sabueso_del_edicto": {
+   "nombre": "Sabueso del Edicto",
+   "na": 4,
+   "tipo": "humanoide",
+   "tam": "mediano",
+   "rol": "hostigador",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "id": "alcance_largo",
+     "txt": "La cadena alcanza a 10 pies, así que un Paso Táctico no basta para librarse de él.",
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "La Mordaza",
+     "tipo": "Aptitud",
+     "peso": 2,
+     "txt": "Después de impactar a una criatura en ese turno, Salvación DES CD 16 o el hierro se cierra sobre su boca. Sin voz no puede usar Axiomas, salvo los de Psiónica. Lleva tres.",
+     "coste": "1 PA",
+     "frec": "",
+     "especie": true,
+     "definitoria": true
+    },
+    {
+     "id": "sentir_axiomas",
+     "txt": "Percibe el uso de cualquier Axioma a 120 pies y de dónde procede, y tiene Ventaja en su primer ataque contra quien lo usó."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Azote de Magos (Grado 2), Rastreo Sobrenatural (Grado 2), Movimiento Táctico (Grado 2) y Sentido de Combate. Cuando alguien a su alcance usa un Axioma, lo ataca como Reacción antes de que ocurra: si le hace daño, la víctima tira la Salvación de Concentración con Desventaja o pierde el Axioma y su Coste. Si se mueve 10 pies antes de atacar, hace 1d6 más. Nunca está Desprevenido y sigue un rastro de hasta una semana."
+    }
+   ],
+   "fuente": "Manual de Monstruos",
+   "danoTipo": "Contundente",
+   "ataqueNombre": "Cadena de hierro frío",
+   "fuertes": [
+    "DES",
+    "FUE"
+   ],
+   "debiles": [
+    "CON"
+   ],
+   "proteccion": "Un aliado adyacente quita la mordaza con 1 PA, o la propia víctima con 2 PA.",
+   "encuentroTxt": "Cuenta como NA 4 al calcular el encuentro. Contra un grupo con dos o más magos, súmale 1.",
+   "contexto": "Va a por quien acaba de usar un Axioma y le quita la voz. El grupo decide si protege a su mago o le quita la mordaza mientras la cadena sigue golpeando.",
+   "temple": 15,
+   "impreso": {
+    "pv": 66,
+    "g": 16,
+    "a": 2,
+    "vel": 40,
+    "atk": 6,
+    "dano": "3d6+3",
+    "cd": 16,
+    "ini": 3,
+    "moral": 15,
+    "attrs": {
+     "FUE": 3,
+     "DES": 3,
+     "CON": -2,
+     "INT": 1,
+     "SAB": 1,
+     "CAR": 1
+    },
+    "enc": 4,
+    "esf": 1
+   },
+   "idea": "«No te odio. Pero sé lo que puedes hacer dormido.»",
+   "botin": "2d6 × 10 cr, sus mordazas de hierro frío y un expediente con un nombre",
+   "plan": "Objetivo: quien acaba de usar un Axioma; a los guerreros los rodea. Apertura: espera en la oscuridad a que alguien use magia y va directo a por él. Si va ganando: amordaza y ofrece llevarse vivo al mago si los demás se apartan. Si va perdiendo: cuando gasta la tercera mordaza, se retira y vuelve otra noche. Última carta: grita el nombre completo del mago, que ya está escrito en su expediente.",
+   "senal": "Un sello de plomo clavado en la puerta · un mago del pueblo que ya no habla · alguien pregunta por ustedes, y sabe sus apellidos.",
+   "notas": "Rara · Número: 1d3, casi siempre de noche · En su guarida: 30 % · Inteligencia: excepcional · Moral: 15\n\nHace dos siglos, un solo mago borró una ciudad en una tarde. El Edicto se firmó sobre la ceniza: cada persona con una Fuente tiene un expediente abierto, y alguien tiene que cerrarlo. Los Sabuesos hacen ese trabajo. Son viudos, huérfanos y soldados que vieron lo que hace un Axioma en una calle llena. Visten de gris, hablan poco y no cobran. No se creen crueles, y muchos no lo son: antes de una cacería duermen mal, y van igual.\n\nGanchos (d6):\n1 persigue a uno de los personajes, y su expediente tiene un error\n2 quiere entregar a su Exarca, pero necesita a un mago vivo para hacerlo\n3 su hija acaba de mover una taza sin tocarla\n4 ofrece ayuda contra un enemigo peor, a cambio de un nombre\n5 amordazó a la única sanadora de la aldea, y hay enfermos\n6 ha encontrado un expediente con su propio nombre"
   },
   "ogro": {
    "nombre": "Ogro",
@@ -4332,6 +4492,84 @@ const DEFAULT_DB = {
    "plan": "Objetivo: el nombre de la lista; todo lo demás es un obstáculo. Apertura: dispara desde el camuflaje a 120 pies antes de que nadie lo vea, con el tiro fijado. Si va ganando: no se acerca; salta a otra posición y repite. Si va perdiendo: humo y drones, y se retira; volverá cuando el objetivo esté solo. Última carta: Sobrecarga y carga directa contra el objetivo, se interponga quien se interponga.",
    "notas": "Rara · Número: 1 · Inteligencia: alta, sin voluntad propia · Moral: No la tira\n\nLos cazadores sintéticos se fabricaron para una guerra que terminó, y alguien sigue vendiendo sus servicios. Tienen forma humana, demasiado delgada y demasiado quieta, con una piel de polímero gris que cambia de color para confundirse con lo que tienen detrás. No hablan salvo para confirmar un objetivo. Llevan la lista grabada en un núcleo detrás del esternón: quien lo extraiga, con Tecnología CD 19 sobre el cazador inutilizado, sabe quién pagó y por quién.\n\nGanchos (d6):\n1 el nombre de la lista es el de uno de los personajes\n2 su objetivo es un niño que el grupo escolta\n3 está averiado y lleva tres nombres que ya están muertos\n4 alguien ofrece cambiarle la lista a cambio de un favor enorme\n5 hay otro cazador con la misma lista y compiten\n6 el que lo programó quiere detenerlo y no sabe cómo"
   },
+  "exarca_del_silencio": {
+   "nombre": "Exarca del Silencio",
+   "na": 6,
+   "tipo": "humanoide",
+   "tam": "mediano",
+   "rol": "represor",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "id": "uso_de_axiomas",
+     "txt": "Conoce seis Axiomas de hasta Nivel 6: Disipación, Esfera de Silencio, Campo Antimagia, Mente Rota, Romper Cadenas y Vista Arcana; CD 19, Reserva 30, Esfuerzo hasta 1.",
+     "peso": 6,
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "La Anulación",
+     "tipo": "Reacción",
+     "peso": 0,
+     "txt": "Reacción y 3 de Reserva: cuando alguien a 60 pies usa un Axioma, tira 1d20 + 8 contra 10 + el Nivel del Axioma. Si lo consigue, el Axioma falla y ella recupera 2 de Reserva.",
+     "especie": true,
+     "definitoria": true
+    },
+    {
+     "custom": true,
+     "name": "Derecho a Juicio",
+     "tipo": "Debilidad",
+     "peso": 0,
+     "txt": "El Edicto la obliga a escuchar a quien lo pida en voz alta y suelte las armas. Quien demuestre que nunca dañó a un inocente con su magia se marcha vivo, con el expediente cerrado. Ella pregunta, y sabe si le mienten."
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Contraaxioma (Grado 2), Disección Arcana (Grado 2), La Pregunta Correcta (Grado 2), Red de Contactos (Grado 2) y Repertorio Sobrenatural; le sobra 1 PD. Identifica cualquier Axioma que vea y tiene Ventaja en las Salvaciones contra ellos. Por 6 de Reserva hace una pregunta sobre lo que tiene delante y sabe la verdad."
+    }
+   ],
+   "fuente": "Manual de Monstruos",
+   "danoTipo": "Contundente",
+   "ataqueNombre": "Maza de plomo",
+   "fuertes": [
+    "INT",
+    "SAB"
+   ],
+   "debiles": [],
+   "rolNota": "Represión (3 PA): Conmocionada (Salvación SAB, Ud4).",
+   "proteccion": "Solo tiene una Reacción por ronda: el segundo Axioma pasa.",
+   "encuentroTxt": "Sus Axiomas le suman 1: cuenta como NA 7 al calcular el encuentro. Sola es fácil de rodear; el combate está pensado para que lleve al menos un Sabueso.",
+   "contexto": "Anula el primer Axioma de cada ronda mientras sus Sabuesos cruzan la sala. El grupo puede agotarle la Reacción, rodearla o pedir juicio.",
+   "temple": 17,
+   "impreso": {
+    "pv": 111,
+    "g": 15,
+    "a": 3,
+    "vel": 30,
+    "atk": 5,
+    "dano": "4d6-2",
+    "cd": 19,
+    "ini": 1,
+    "moral": 17,
+    "attrs": {
+     "FUE": 1,
+     "DES": 1,
+     "CON": 1,
+     "INT": 4,
+     "SAB": 4,
+     "CAR": 1
+    },
+    "enc": 7,
+    "esf": 1
+   },
+   "idea": "«El último expediente que cerraré es el mío.»",
+   "botin": "300 cr, el archivo de expedientes de una región y su sello de plomo",
+   "plan": "Objetivo: el mago más fuerte. Apertura: anula el primer Axioma y usa Disipación sobre las protecciones del grupo, mientras sus Sabuesos cruzan la sala. Si va ganando: exige que entreguen a los magos y promete soltar a los demás, y lo cumple. Si va perdiendo: Mente Rota sobre quien más daño le haya hecho; por eso no baja de 10 de Reserva hasta usarla. Última carta: Campo Antimagia, que apaga también su propia magia, para que las cadenas terminen.",
+   "senal": "Campanas sin badajo · una biblioteca con los estantes de magia vacíos y barridos · en la plaza, una lista de nombres, y algunos tachados.",
+   "notas": "Muy rara · Número: 1 (con 1d3 Sabuesos del Edicto) · En su guarida: 60 % · Inteligencia: excepcional · Moral: 17\n\nEl Edicto lo dirigen quienes mejor conocen al enemigo. Una Exarca usa Axiomas, los estudia y los odia, y su nombre está en el primer cajón del archivo: jura cerrar su propio expediente cuando ya no quede ningún otro. Viste de blanco sucio, lleva al cuello una campanilla sin badajo por cada expediente que ha cerrado, y habla tan bajo que todos callan para oírla. No miente nunca. No le hace falta.\n\nGanchos (d6):\n1 llega a la ciudad invitada por el gobernante, y trae la lista\n2 quiere contratar al grupo para cazar a un nigromante, y paga bien\n3 guarda la cura de Mente Rota y sabe quién la necesita\n4 un mago anciano quiere pedir juicio y busca quien lo defienda\n5 otra Exarca ha descubierto que ella perdona a demasiados\n6 el expediente de uno de los personajes lleva su firma y dice «cerrado»"
+  },
   "wyvern": {
    "nombre": "Wyvern",
    "na": 6,
@@ -4840,6 +5078,132 @@ const DEFAULT_DB = {
    "plan": "Objetivo: nadie, hasta entregar el mensaje; después, el no-muerto o el infernal que haya en la sala. Apertura: habla. Si lo atacan antes de terminar, protege y cura, y no responde con la maza. Si va ganando: destierra lo que no pertenece a este mundo y deja ir al resto. Si va perdiendo: Círculo Sagrado con Esfuerzo sobre quien protege, para que se quede donde lo trazó, y se va volando con el mensaje sin entregar. Última carta: Auxilio Divino, una vez, y nunca para sí.",
    "senal": "Una luz sin fuente en una ventana · los animales se callan a la vez · dos vecinos soñaron la misma frase.",
    "notas": "Rara · Número: 1, o un coro de 1d3 · Inteligencia: excepcional · Moral: 17\n\nDeva es una palabra antigua para «los que brillan». Son los mensajeros del orden celeste, los más bajos de su escala y los únicos que caminan con frecuencia entre mortales. Tienen forma humana sin edad ni marcas, alas de luz que solo se ven cuando quieren y una voz que se entiende en cualquier lengua. No vienen a juzgar ni a combatir: vienen a avisar, y casi siempre llegan tarde para evitar lo que anuncian.\n\nGanchos (d6):\n1 trae un mensaje para uno de los personajes, de alguien que ya está muerto\n2 el mensaje es una advertencia, y el grupo es la amenaza\n3 olvidó su mensaje y teme volver sin él\n4 lo persigue alguien que quiere que el mensaje no llegue\n5 pide escolta hasta su destinatario, que vive en territorio hostil\n6 entregó el mensaje equivocado, y ya hay consecuencias"
+  },
+  "nigromante_carmesi": {
+   "nombre": "Nigromante Carmesí",
+   "na": 7,
+   "tipo": "no_muerto",
+   "tam": "mediano",
+   "rol": "represor",
+   "estructura": "jefe",
+   "rasgos": [
+    {
+     "id": "vigor_inagotable",
+     "gratis": true
+    },
+    {
+     "id": "inmunidad_a_estados",
+     "nota": "Envenenado y Aterrado",
+     "gratis": true
+    },
+    {
+     "custom": true,
+     "name": "La Muerte que Llama",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Su ritual es un Reloj de 6 segmentos que avanza 1 al final de cada ronda. Cuando se completa, la gente común reunida en el lugar muere y se levanta a su servicio. Se detiene al romper sus tres focos (Guardia 12, 20 PV cada uno) o al vencerla."
+    },
+    {
+     "id": "consuncion_de_energia",
+     "txt": "Una vez por turno, quien recibe su toque hace Salvación CON CD 21 o pierde 1 Nivel (Manual Básico, Cap. 10). Quien muere así se alza a la noche siguiente a su servicio.",
+     "definitoria": true,
+     "especie": true,
+     "racial": true
+    },
+    {
+     "id": "pavor",
+     "txt": "El silencio rojo. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 21 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.",
+     "especie": true
+    },
+    {
+     "id": "uso_de_axiomas",
+     "txt": "Conoce ocho Axiomas de hasta Nivel 7: Garra Arcana, Relámpago Encadenado, Muro de Fuerza, Parar el Tiempo, Alzar Muertos, Círculo de Muerte, Rayo de Sombra y Disipación; CD 21 (22 con Evocación), Reserva 35, Esfuerzo hasta 3 (jefe).",
+     "peso": 8,
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "La Corte",
+     "tipo": "Aptitud",
+     "peso": 0,
+     "txt": "Cuesta además 6 de Reserva. Si hay restos a 30 pies, alza tres no-muertos de NA 1, que atacan con +8 y 2d6+5 y duran hasta un Respiro. Guardián (PV 10, Guardia 12, Armadura 2): intercepta los ataques dirigidos a ella. Acechador (PV 6): +10 pies de velocidad y Ventaja al flanquear. Aullador (PV 6): una vez por combate, los enemigos a 15 pies hacen Salvación SAB CD 21 o quedan Aterrados (Ud4).",
+     "coste": "2 PA",
+     "frec": ""
+    },
+    {
+     "id": "accion_de_jefe",
+     "txt": "Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda)."
+    },
+    {
+     "id": "resistencia_legendaria",
+     "txt": "Ud6: cuando falla una Salvación, puede superarla."
+    },
+    {
+     "id": "guarida",
+     "txt": "En su guarida elige una Acción de Guarida al final de cada ronda."
+    },
+    {
+     "id": "inmunidad",
+     "txt": "Inmune al daño Necrótico."
+    },
+    {
+     "id": "vulnerabilidad",
+     "txt": "Recibe ×1,5 de daño Radiante.",
+     "nota": "Radiante"
+    },
+    {
+     "custom": true,
+     "name": "Talentos",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Contraaxioma (Grado 2), Llamada del Sepulcro (Grado 2), Especialista de escuela: Evocación (Grado 2), Decadencia (Grado 2), Disección Arcana (Grado 2) y Repertorio Sobrenatural; le sobra 1 PD. Anula Axiomas con 1d20 + 8 contra 10 + el Nivel del Axioma, por 3 de Reserva. Lo que toca, o alcanza con un Axioma, queda Marchito (2 de Reserva). Sus Axiomas de Evocación le cuestan 1 punto menos."
+    }
+   ],
+   "fuente": "Manual de Monstruos",
+   "danoTipo": "Necrótico",
+   "ataqueNombre": "Toque",
+   "fuertes": [
+    "INT",
+    "SAB"
+   ],
+   "debiles": [
+    "FUE"
+   ],
+   "rolNota": "Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).",
+   "equipo": "Báculo Carmesí (Raro): +2 a su CD (ya incluido: CD 21) y +1d6 Necrótico a su toque. Si cae, el báculo es botín.",
+   "proteccion": "Un Axioma contra la muerte da Ventaja contra su Consunción de Energía. Romper los tres focos detiene el ritual.",
+   "encuentroTxt": "Cuenta como NA 12 al calcular el encuentro: 11 como jefa y 12 por sus Axiomas. Si empieza el combate con la Corte ya alzada, es mucho más dura de lo que dice esa cifra.",
+   "contexto": "No necesita ganar la pelea: le basta con que dure seis rondas. El grupo elige entre los focos, la Corte y ella.",
+   "temple": 17,
+   "manual": {
+    "cd": 21
+   },
+   "impreso": {
+    "pv": 248,
+    "g": 15,
+    "a": 3,
+    "vel": 30,
+    "atk": 5,
+    "dano": "3d6 y 2d6",
+    "cd": 21,
+    "ini": 1,
+    "moral": 17,
+    "attrs": {
+     "FUE": -2,
+     "DES": 1,
+     "CON": 1,
+     "INT": 4,
+     "SAB": 4,
+     "CAR": 1
+    },
+    "enc": 12,
+    "esf": 3
+   },
+   "idea": "«La ciudad entera ha venido a verme. Aún no saben que son míos.»",
+   "botin": "800 cr, sus notas y el Báculo Carmesí",
+   "plan": "Objetivo: quien hace daño Radiante y, después, quien usa Axiomas. Apertura: alza su Corte y lanza Relámpago Encadenado contra los que llegan en fila. Si va ganando: aparta al más fuerte con Garra Arcana y deja correr el Reloj. Si va perdiendo: se encierra tras un Muro de Fuerza y deja a su Corte fuera. Última carta: Parar el Tiempo, para llegar al último foco o para huir; por eso no baja de 15 de Reserva mientras el ritual siga en marcha.",
+   "senal": "Flores secas en un solo balcón · guardias que no parpadean · un cementerio con la tierra removida desde abajo.",
+   "notas": "Muy rara · Número: 1 (con su Corte) · En su guarida: 60 % · Inteligencia: genial · Moral: 17\n\nLa Orden Carmesí enseña que la muerte es solo un cambio de dueño. Sus nigromantes entregan la vida en la última lección y vuelven con la piel fría, un hilo rojo cosido alrededor del cuello y una paciencia que asusta. No conquistan ciudades: se hacen invitar. Una aconseja a un señor, otra organiza una fiesta, y todas esperan el día en que la plaza esté llena. Lleva el Báculo Carmesí (Raro): +2 a su CD, ya incluido, y +1d6 Necrótico a su toque.\n\nGanchos (d6):\n1 es la consejera favorita del gobernante que contrata al grupo\n2 busca a la única persona que sobrevivió a su último ritual\n3 una aprendiza suya quiere desertar antes de la última lección\n4 los juegos de la ciudad empiezan mañana, y ella pagó la arena\n5 ofrece al grupo devolverle a un muerto, y puede cumplirlo\n6 uno de los focos es la campana del templo, y nadie quiere romperla"
   },
   "vampiro_senorial": {
    "nombre": "Vampiro Señorial",
@@ -6065,7 +6429,7 @@ const DEFAULT_DB = {
    "fuente": "Manual de Monstruos",
    "miembros": 6,
    "danoTipo": "Energía",
-   "ataqueNombre": "",
+   "ataqueNombre": "Contacto",
    "fuertes": [
     "CON",
     "INT"
@@ -6134,7 +6498,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Mordisco",
    "fuertes": [
     "DES",
     "FUE"
@@ -6170,6 +6534,313 @@ const DEFAULT_DB = {
    "botin": "Ninguno; pieles a 2 cr cada una",
    "senal": "Ovejas degolladas sin comer · aullidos que se contestan desde tres colinas · huellas que rodean el campamento.",
    "notas": "Común · Número: 2d4 (manada con un Alfa) · En su guarida: 15 % · Inteligencia: animal · Moral: 13; se dispersan si cae el Alfa\n\nLos lobos raramente están solos y nunca atacan sin motivo: hambre, crías o un territorio invadido. Son grises con el lomo oscuro y ojos amarillos que reflejan la luz del fuego. Siguen a los viajeros durante días antes de decidirse, y los pastores saben que un lobo que se deja ver es el que distrae.\n\nGanchos (d6):\n1 la manada tiene hambre porque algo grande les quitó la caza\n2 el Alfa es blanco y los aldeanos lo creen un espíritu\n3 una loba con crías bloquea el único camino\n4 un cazador ofrece buen dinero por las pieles\n5 uno de los lobos lleva un collar: fue de alguien\n6 huyen de un incendio y pasan a través del grupo"
+  },
+  "halcon_de_caza": {
+   "nombre": "Halcón de Caza",
+   "na": 1,
+   "tipo": "bestia",
+   "tam": "pequeno",
+   "rol": "explorador",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "custom": true,
+     "name": "Volar 45 pies",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Volar 45 pies"
+    },
+    {
+     "custom": true,
+     "name": "El Picado",
+     "tipo": "Aptitud",
+     "peso": 0,
+     "txt": "Si vuela al menos 20 pies en línea recta hacia su presa, ataca y suma 1d6. En su primer turno del combate tiene Ventaja en todas sus tiradas.",
+     "coste": "2 PA",
+     "frec": "1/ronda",
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "Golpea y Sube",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "No provoca Ataques de Oportunidad al alejarse."
+    },
+    {
+     "custom": true,
+     "name": "La Vista",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Tiene Ventaja en Percepción cuando usa la vista. De día distingue un ratón a una milla."
+    }
+   ],
+   "fuente": "Guía del Director",
+   "danoTipo": "Cortante",
+   "ataqueNombre": "Garras",
+   "fuertes": [
+    "DES",
+    "SAB"
+   ],
+   "debiles": [
+    "CON",
+    "INT"
+   ],
+   "contexto": "Quien solo lleva armas cuerpo a cuerpo tiene que esperar a que baje: preparar el ataque para el picado es la respuesta correcta. Caza solo y no pelea por orgullo; si la presa se defiende, busca otra.",
+   "temple": 11,
+   "manual": {
+    "vel": 10
+   },
+   "impreso": {
+    "pv": 39,
+    "g": 14,
+    "a": 0,
+    "vel": 10,
+    "atk": 4,
+    "dano": "2d6+3",
+    "cd": 12,
+    "ini": 6,
+    "moral": 11,
+    "attrs": {
+     "FUE": -1,
+     "DES": 2,
+     "CON": -2,
+     "INT": -2,
+     "SAB": 2,
+     "CAR": 0
+    },
+    "enc": 1,
+    "esf": 1
+   },
+   "idea": "«Cuando ves la sombra, ya ha elegido.»",
+   "botin": "Ninguno; un nido con huevos vale 10 cr",
+   "senal": "Plumas sueltas bajo una cornisa · los pájaros pequeños callan de golpe · una sombra que cruza el camino dos veces.",
+   "notas": "Común · Número: 1 o una pareja · En su guarida: 10 % · Inteligencia: animal · Moral: 11; se aleja en cuanto lo hieren\n\nCaza solo y no pelea por orgullo: si la presa se defiende, busca otra. Tiene el dorso pizarra, el pecho rayado y un grito corto que los pastores saben leer. En los puertos de montaña y en las torres de antenas de las ciudades altas anida donde nadie llega, y vuelve al mismo sitio cada año.\n\nGanchos (d6):\n1 lleva en la pata una anilla con un mensaje sin entregar\n2 roba algo brillante del grupo y vuela hacia su nido\n3 vuela en círculos sobre un punto donde alguien pide ayuda\n4 un noble paga bien por un pollo vivo, no por el adulto\n5 su dueño ha muerto y el halcón no deja acercarse a nadie\n6 avisa, sin querer, de la emboscada que hay más adelante"
+  },
+  "jabali_de_colmillo_largo": {
+   "nombre": "Jabalí de Colmillo Largo",
+   "na": 1,
+   "tipo": "bestia",
+   "tam": "mediano",
+   "rol": "arrollador",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "custom": true,
+     "name": "La Embestida",
+     "tipo": "Aptitud",
+     "peso": 0,
+     "txt": "Si se ha movido 20 pies en línea recta, ataca, suma 1d6 y empuja 10 pies al objetivo. Ignora el terreno difícil y no puede quedar Ralentizado.",
+     "coste": "2 PA",
+     "frec": "1/ronda",
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "El Golpe Bajo",
+     "tipo": "Reacción",
+     "peso": 0,
+     "txt": "Una vez por ronda, su impacto deja Derribado al objetivo."
+    },
+    {
+     "custom": true,
+     "name": "No Sabe Morir",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "La primera vez en cada combate que llega a 0 PV, queda en 1 PV."
+    }
+   ],
+   "fuente": "Guía del Director",
+   "danoTipo": "Perforante",
+   "ataqueNombre": "Colmillos",
+   "fuertes": [
+    "FUE",
+    "CON"
+   ],
+   "debiles": [
+    "DES",
+    "INT"
+   ],
+   "contexto": "Apartarse de su línea o ponerle un árbol delante vale más que cualquier escudo. Solo ataca cuando se siente acorralado o hay crías cerca, que es casi siempre.",
+   "temple": 17,
+   "manual": {
+    "armadura": 2
+   },
+   "impreso": {
+    "pv": 45,
+    "g": 10,
+    "a": 2,
+    "vel": 30,
+    "atk": 4,
+    "dano": "3d6+3",
+    "cd": 12,
+    "ini": -2,
+    "moral": 17,
+    "attrs": {
+     "FUE": 2,
+     "DES": -2,
+     "CON": 2,
+     "INT": -2,
+     "SAB": 0,
+     "CAR": 0
+    },
+    "enc": 1,
+    "esf": 1
+   },
+   "idea": "«No embiste por rabia. Embiste porque estás en medio.»",
+   "botin": "Carne para 6 Raciones; colmillos por 5 cr",
+   "senal": "Tierra removida como si la hubieran arado · barro fresco en los troncos, a la altura de la cadera · un gruñido que no se mueve.",
+   "notas": "Común · Número: 1, o una piara de 1d4 + 1 · En su guarida: 20 % · Inteligencia: animal · Moral: 17; cuando se enfada no se detiene\n\nCome de todo y solo ataca cuando se siente acorralado o hay crías cerca, que es casi siempre. Tiene el lomo cubierto de barro seco, duro como una coraza, y dos colmillos que no dejan de crecer. Los cazadores cuentan los pasos hasta el árbol más próximo antes de contar las flechas.\n\nGanchos (d6):\n1 protege unas crías escondidas junto al camino\n2 escarba una y otra vez en el mismo sitio: hay algo enterrado\n3 tiene clavada la punta de una lanza con un blasón conocido\n4 un pueblo organiza una batida y necesita manos\n5 ha comido hongos extraños y ve enemigos que no existen\n6 huye de algo más grande y arrastra al grupo en su carrera"
+  },
+  "pantera_de_los_riscos": {
+   "nombre": "Pantera de los Riscos",
+   "na": 1,
+   "tipo": "bestia",
+   "tam": "mediano",
+   "rol": "acechador",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "custom": true,
+     "name": "Trepar 30 pies",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Trepar 30 pies"
+    },
+    {
+     "custom": true,
+     "name": "La Emboscada",
+     "tipo": "Reacción",
+     "peso": 0,
+     "txt": "Su primer impacto contra una criatura Desprevenida suma 2d6. No hace ruido al moverse, ve en la oscuridad y puede ocultarse en penumbra o con cobertura parcial aunque la estén mirando, con Ventaja en esa tirada.",
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "El Salto",
+     "tipo": "Aptitud",
+     "peso": 0,
+     "txt": "Salta hasta 30 pies sin provocar Ataques de Oportunidad y, si cae junto a su objetivo, su siguiente ataque tiene Ventaja.",
+     "coste": "1 PA"
+    },
+    {
+     "custom": true,
+     "name": "El Remate",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Tiene Ventaja contra quien esté Derribado, Apresado o por debajo de la mitad de sus PV."
+    }
+   ],
+   "fuente": "Guía del Director",
+   "danoTipo": "Cortante",
+   "ataqueNombre": "Zarpas",
+   "fuertes": [
+    "DES",
+    "FUE"
+   ],
+   "debiles": [
+    "INT"
+   ],
+   "contexto": "Quien camina herido y el último es su presa. Una luz encendida y alguien mirando hacia arriba bastan casi siempre para que espere a otro grupo.",
+   "temple": 11,
+   "impreso": {
+    "pv": 42,
+    "g": 14,
+    "a": 0,
+    "vel": 30,
+    "atk": 4,
+    "dano": "2d6+3",
+    "cd": 12,
+    "ini": 2,
+    "moral": 11,
+    "attrs": {
+     "FUE": 2,
+     "DES": 2,
+     "CON": 0,
+     "INT": -2,
+     "SAB": 0,
+     "CAR": 0
+    },
+    "enc": 1,
+    "esf": 1
+   },
+   "idea": "«Miraste a todas partes menos arriba.»",
+   "botin": "Ninguno; la piel vale 30 cr",
+   "senal": "Huesos limpios en una repisa imposible · marcas de zarpas en la piedra, por encima de la cabeza · las monturas se niegan a avanzar.",
+   "notas": "Poco común · Número: 1 · En su guarida: 20 % · Inteligencia: animal · Moral: 11; si falla la emboscada, se va\n\nVive en los desfiladeros y en los tejados de las ciudades abandonadas, donde el paso obliga a ir en fila. Es de un gris azulado que se confunde con la piedra y tiene una cola más larga que el cuerpo. No persigue: elige, salta y arrastra. Una luz encendida y alguien mirando hacia arriba bastan casi siempre para que espere a otro grupo.\n\nGanchos (d6):\n1 lleva días siguiendo al grupo sin atacar, y no se sabe por qué\n2 guarda, sin saberlo, la entrada de una cueva habitada\n3 un collar roto dice que escapó de una casa rica\n4 solo ataca a quien lleva un olor determinado\n5 ha perdido un ojo y ahora caza en el pueblo\n6 ha adoptado a un cachorro que no es de su especie"
+  },
+  "perro_de_guerra": {
+   "nombre": "Perro de Guerra",
+   "na": 1,
+   "tipo": "bestia",
+   "tam": "mediano",
+   "rol": "guardian",
+   "estructura": "normal",
+   "rasgos": [
+    {
+     "custom": true,
+     "name": "Se Pone en Medio",
+     "tipo": "Reacción",
+     "peso": 0,
+     "txt": "Reacción. Un ataque dirigido a un aliado adyacente pasa a dirigirse contra él."
+    },
+    {
+     "custom": true,
+     "name": "No Te Deja Ir",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Quien empiece su turno adyacente a él no puede alejarse sin superar antes una Salvación FUE o DES CD 12.",
+     "especie": true
+    },
+    {
+     "custom": true,
+     "name": "Adiestrado",
+     "tipo": "Rasgo",
+     "peso": 0,
+     "txt": "Tiene Ventaja en las Salvaciones contra efectos que lo dejen Encantado o Aterrado. Sigue sin tirada un rastro de menos de un día. Obedece a una sola voz: callarla, o imitarla, lo deja sin órdenes."
+    }
+   ],
+   "fuente": "Guía del Director",
+   "danoTipo": "Perforante",
+   "ataqueNombre": "Mordisco",
+   "fuertes": [
+    "CON",
+    "FUE"
+   ],
+   "debiles": [
+    "INT"
+   ],
+   "contexto": "Aguanta en el sitio mientras otros huyen. La pelea cambia si el grupo llega hasta su adiestrador o imita su voz.",
+   "temple": 15,
+   "manual": {
+    "armadura": 3,
+    "vel": 40
+   },
+   "impreso": {
+    "pv": 45,
+    "g": 12,
+    "a": 3,
+    "vel": 40,
+    "atk": 4,
+    "dano": "2d6+3",
+    "cd": 12,
+    "ini": 0,
+    "moral": 15,
+    "attrs": {
+     "FUE": 2,
+     "DES": 0,
+     "CON": 2,
+     "INT": -2,
+     "SAB": 0,
+     "CAR": 0
+    },
+    "enc": 1,
+    "esf": 1
+   },
+   "idea": "«Suelta el arma. A él no le importa que te rindas; a mí, sí.»",
+   "botin": "Un peto de cuero a su medida (10 cr)",
+   "senal": "Un ladrido, uno solo, y luego silencio · huellas de botas y de patas, siempre a la par · un cuenco de metal con un número grabado.",
+   "notas": "Común en cuarteles · Número: 1d4, con su adiestrador · Inteligencia: animal, adiestrada · Moral: 15; no abandona a su adiestrador\n\nLo crían para aguantar en el sitio mientras otros huyen. Es ancho de pecho, de pelo corto y con las orejas marcadas por peleas viejas, y lleva un peto de cuero con el número de su compañía. No es cruel: hace lo que le enseñaron. Los que sobreviven a una guerra se quedan junto a la puerta de quien les dé de comer, mirando el camino.\n\nGanchos (d6):\n1 vigila el cuerpo de su adiestrador desde hace días\n2 reconoce el olor de uno de los personajes\n3 un contrabandista lo vende sin decir de dónde salió\n4 protege a un niño que no sabe hablar su idioma\n5 obedece las órdenes del enemigo, pero en una lengua que el grupo conoce\n6 una compañía disuelta quiere sacrificar a sus perros"
   },
   "esqueleto": {
    "nombre": "Esqueleto",
@@ -6211,7 +6882,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Espada",
    "fuertes": [
     "DES",
     "CON"
@@ -6281,7 +6952,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Contundente",
-   "ataqueNombre": "",
+   "ataqueNombre": "Golpe",
    "fuertes": [
     "FUE",
     "CON"
@@ -6355,7 +7026,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Hacha",
    "fuertes": [
     "FUE",
     "CON"
@@ -6434,7 +7105,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante y Perforante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Garras y mordida",
    "fuertes": [
     "FUE",
     "CON"
@@ -6472,11 +7143,11 @@ const DEFAULT_DB = {
    "senal": "Cortezas arañadas a siete pies de altura · colmenas destrozadas · un olor fuerte a almizcle.",
    "notas": "Infrecuente · Número: 1 (con 1d2 crías) · En su guarida: 25 % · Inteligencia: animal · Moral: 13\n\nEl oso pardo es una amenaza de territorio, no de mazmorra. Aparece porque el grupo entró en su zona, porque hay crías cerca o porque guarda, sin saberlo, algo que el grupo necesita. Es enorme, de pelo castaño con las puntas plateadas, y se levanta sobre dos patas para mirar antes de cargar. Con crías cerca, el encuentro se vuelve un dilema: matar a un animal que defiende a los suyos. No acercarse a las crías es la mejor protección.\n\nGanchos (d6):\n1 tiene una flecha vieja clavada y ataca a cualquier humano\n2 duerme en la cueva que el grupo necesita atravesar\n3 sus crías están atrapadas en una trampa de cazador\n4 es el oso de un circo que escapó y sabe hacer trucos\n5 un druida lo protege y pide que no le hagan daño\n6 está enfermo y bajó al pueblo por hambre"
   },
-  "azotamente": {
-   "nombre": "Azotamente",
+  "uthoggal": {
+   "nombre": "Uthoggal",
    "na": 7,
    "tipo": "aberracion",
-   "tam": "mediano",
+   "tam": "grande",
    "rol": "represor",
    "estructura": "normal",
    "rasgos": [
@@ -6514,7 +7185,7 @@ const DEFAULT_DB = {
      "name": "Explosión Mental",
      "tipo": "Aptitud",
      "peso": 0,
-     "txt": "Cono de 60 pies. Todos en el cono hacen Salvación INT CD 19. Fallo: 7d6 de daño Psíquico y Aturdido (Ud4): la mente se apaga. Éxito: la mitad del daño, sin estado. Es su Aptitud definitoria: la usa en cuanto puede. Tras usarla, tira su Ud6 (Manual de Monstruos, Cap. 3).",
+     "txt": "Cono de 60 pies. Una ciudad anterior a la vida revienta dentro de cada cabeza: todos en el cono hacen Salvación INT CD 19. Fallo: 7d6 de daño Psíquico y Aturdido (Ud4). Éxito: la mitad del daño, sin estado. Es su Aptitud definitoria: la usa en cuanto puede. Tras usarla, tira su Ud6 (Manual de Monstruos, Cap. 3).",
      "coste": "3 PA",
      "frec": "Ud6",
      "area": true,
@@ -6530,10 +7201,10 @@ const DEFAULT_DB = {
     },
     {
      "custom": true,
-     "name": "Extracción Cerebral",
+     "name": "El Vaciado",
      "tipo": "Aptitud",
      "peso": 0,
-     "txt": "Contra una criatura Paralizada o Aturdida que tenga apresada con sus tentáculos: Salvación CON CD 19 o su Flesh cae a 0 —muere— y el Azotamente recupera 20 PV; si la supera, recibe 5d6 de daño Psíquico. El cuerpo queda como esclavo (zombie) al servicio del Azotamente.",
+     "txt": "Contra una criatura Paralizada o Aturdida que tenga apresada con sus tentáculos: Salvación CON CD 19 o su Flesh cae a 0 —muere— y el uthoggal recupera 20 PV; si la supera, recibe 5d6 de daño Psíquico. El cuerpo se levanta y le obedece: es un Vaciado.",
      "coste": "1 PA"
     },
     {
@@ -6555,30 +7226,28 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Psíquico",
-   "ataqueNombre": "",
+   "ataqueNombre": "Tentáculos",
    "fuertes": [
     "INT",
     "SAB"
    ],
-   "debiles": [
-    "FUE"
-   ],
+   "debiles": [],
    "proteccion": "Un Talento o rasgo que proteja la voluntad, un Axioma que proteja la mente o un yelmo de plomo dan Ventaja contra la Explosión Mental y contra sus Axiomas. Separarse: el cono no alcanza a todos.",
    "encuentroTxt": "Su Explosión Mental le suma 4 y sus Axiomas, 1: cuenta como NA 12 al calcular el encuentro.",
-   "contexto": "El Azotamente es una amenaza de conocimiento, no de estadísticas brutas. Abre con la Explosión Mental desde la sombra, apresa con los tentáculos a quien quedó Aturdido y, en su siguiente turno, le extrae el cerebro. Un grupo que no lo esperaba puede perder a un personaje en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, lo que complica que el Audaz lo ancle.",
+   "contexto": "Es una amenaza de conocimiento, no de fuerza. Abre con la Explosión Mental desde la oscuridad, apresa con los tentáculos a quien quedó Aturdido y, en su siguiente turno, lo vacía. Un grupo que no lo esperaba puede perder a un personaje en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, lo que complica que el Audaz lo ancle.",
    "temple": 15,
    "impreso": {
     "pv": 124,
     "g": 15,
     "a": 3,
     "vel": 30,
-    "atk": 5,
-    "dano": "3d6 y 2d6",
+    "atk": 6,
+    "dano": "3d6+1 y 2d6+1",
     "cd": 19,
     "ini": 1,
     "moral": 15,
     "attrs": {
-     "FUE": -2,
+     "FUE": 2,
      "DES": 1,
      "CON": 1,
      "INT": 4,
@@ -6588,11 +7257,11 @@ const DEFAULT_DB = {
     "enc": 12,
     "esf": 2
    },
-   "idea": "«Sabía lo que ibas a hacer. Por eso ya no puedes hacerlo.»",
+   "idea": "«No me preguntó nada. Se acordó de mí.»",
    "botin": "Objetos de sus víctimas: 5d6 × 10 cr y 1d2 objetos mágicos",
-   "plan": "Objetivo: quien lleva protección mental, porque es quien puede salvar a los demás. Apertura: flota en la oscuridad y suelta la explosión mental en cuanto el grupo entra junto. Si va ganando: apresa al Aturdido más cercano y le extrae el cerebro en el turno siguiente. Si va perdiendo: Parálisis Mental sobre los que lo persiguen, sube fuera de alcance y manda a sus esclavos. Última carta: se lleva a uno Apresado volando y negocia con su vida.",
-   "senal": "Gente que repite frases sin sentido · cadáveres con el cráneo abierto y vacío · un zumbido que solo oyen los que tienen Fuente.",
-   "notas": "Muy rara · Número: 1 (con 1d4 esclavos) · En su guarida: 70 % · Inteligencia: genial · Moral: 15\n\nEl azotamente es una figura humana alta, de piel violácea y húmeda, con una cabeza de pulpo y cuatro tentáculos donde debería tener la boca. Vive bajo tierra, en ciudades de esclavos que no saben que lo son, y se alimenta de cerebros. Es una amenaza de conocimiento, no de fuerza: abre desde la sombra, apresa a quien quedó Aturdido y en su siguiente turno le extrae el cerebro. Un grupo que no lo esperaba puede perder a alguien en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura pero ganable. Vuela, y eso complica que el Audaz lo ancle.\n\nGanchos (d6):\n1 uno de sus esclavos es alguien a quien el grupo busca\n2 ha perdido su colonia y busca una nueva\n3 quiere comerciar: secretos a cambio de cerebros de condenados\n4 lleva años dentro de la cabeza de un noble\n5 huye de otros de su especie\n6 ha leído la mente de un personaje y conoce su mayor secreto"
+   "plan": "Objetivo: quien lleva protección mental, porque es quien puede salvar a los demás. Apertura: flota en la oscuridad y suelta la explosión mental en cuanto el grupo entra junto. Si va ganando: apresa al Aturdido más cercano y lo vacía en el turno siguiente. Si va perdiendo: Parálisis Mental sobre los que lo persiguen, sube fuera de alcance y manda a sus Vaciados. Última carta: se lleva a uno Apresado volando y negocia con su vida.",
+   "senal": "Gente que dibuja la misma ciudad sin haberla visto · perros que se niegan a doblar una esquina · un zumbido que solo oyen los que tienen Fuente.",
+   "notas": "Muy rara · Número: 1 (con 1d4 Vaciados) · En su guarida: 70 % · Inteligencia: genial · Moral: 15\n\nEl uthoggal mide casi tres metros y tiene la espalda de un buey. La piel es gruesa y gris verdosa, como basalto mojado; la cabeza, de cefalópodo, se hunde entre los hombros, y una maraña de tentáculos le cae sobre el pecho como una barba. Nadie recuerda haberle visto los ojos, solo la sensación de que escuchaba. Ya estaba aquí cuando se enfriaron las piedras. No piensa: recuerda, y lo que recuerda es a los demás. Vive bajo tierra, en una ciudad de Vaciados que la creen su pueblo natal.\n\nAbre desde la oscuridad, apresa a quien quedó Aturdido y en su siguiente turno lo vacía. Un grupo que no lo esperaba puede perder a alguien en dos rondas; uno que trae protección mental, se separa y lo derriba antes de su segundo turno tiene una pelea dura, pero ganable. Vuela, y eso complica que el Audaz lo ancle.\n\nGanchos (d6):\n1 uno de sus Vaciados es alguien a quien el grupo busca\n2 ha perdido su colonia y busca una nueva\n3 quiere comerciar: secretos a cambio de condenados a los que vaciar\n4 lleva años escuchando dentro de la cabeza de un noble\n5 huye de otros de su especie\n6 ha leído la mente de un personaje y conoce su mayor secreto"
   },
   "gigante_de_la_tormenta": {
    "nombre": "Gigante de la Tormenta",
@@ -6658,7 +7327,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Contundente",
-   "ataqueNombre": "",
+   "ataqueNombre": "Mazo",
    "fuertes": [
     "FUE",
     "CON"
@@ -6743,7 +7412,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Mordisco",
    "fuertes": [
     "DES",
     "FUE"
@@ -6874,7 +7543,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante y Necrótico",
-   "ataqueNombre": "",
+   "ataqueNombre": "Espada",
    "fuertes": [
     "CAR",
     "FUE"
@@ -6951,7 +7620,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Cortante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Hacha",
    "fuertes": [
     "CAR",
     "FUE"
@@ -7026,7 +7695,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Contundente",
-   "ataqueNombre": "",
+   "ataqueNombre": "Maza",
    "fuertes": [
     "SAB",
     "CAR"
@@ -7185,7 +7854,7 @@ const DEFAULT_DB = {
    ],
    "fuente": "Guía del Director",
    "danoTipo": "Perforante",
-   "ataqueNombre": "",
+   "ataqueNombre": "Mordiscos",
    "miembros": 6,
    "fuertes": [
     "DES",
