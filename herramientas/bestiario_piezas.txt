@@ -291,7 +291,7 @@ Humanoide · Mediano · Represor · PV 111 · Guardia 15 · Armadura 3 · Veloci
 FUE +1 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
 () Represión (3 PA): Conmocionada (Salvación SAB, Ud4).
 Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 6: Disipación, Esfera de Silencio, Campo Antimagia, Mente Rota, Romper Cadenas y Vista Arcana; CD 19, Reserva 30, Esfuerzo hasta 1.
-La Anulación (especie, definitoria). Reacción y 3 de Reserva: cuando alguien a 60 pies usa un Axioma, tira 1d20 + 8 contra 10 + el Nivel del Axioma. Si lo consigue, el Axioma falla y ella recupera 2 de Reserva.
+La Anulación (especie, definitoria). Reacción y 3 de Reserva: cuando alguien a 60 pies usa un Axioma, tira 1d20+8 contra 10 + el Nivel del Axioma. Si lo consigue, el Axioma falla y ella recupera 2 de Reserva.
 Derecho a Juicio. El Edicto la obliga a escuchar a quien lo pida en voz alta y suelte las armas. Quien demuestre que nunca dañó a un inocente con su magia se marcha vivo, con el expediente cerrado. Ella pregunta, y sabe si le mienten.
 Protección. Solo tiene una Reacción por ronda: el segundo Axioma pasa.
 Encuentro. Sus Axiomas le suman 1: cuenta como NA 7 al calcular el encuentro. Sola es fácil de rodear; el combate está pensado para que lleve al menos un Sabueso.
@@ -328,6 +328,7 @@ Lenta. −10 pies de velocidad; actúa siempre el último.
 Terreno Propio. En su bosque ignora el terreno difícil y conoce cada salida.
 Muro Elemental. 2 PA · Ud4: levanta un muro de espinos de 30 pies durante un minuto; cruzarlo cuesta 2d6 Perforante.
 Protección. Fuego. Quien empieza su turno a más de 10 pies no queda atrapado en su Zona de Control.
+Encuentro. Bebe y además se regenera, y eso le suma 2: cuenta como NA 9 al calcular el encuentro.
 Señal. Un claro donde los árboles miran hacia dentro; caminos que se cierran.
 Contexto táctico. No persigue: retiene. Mientras el guardián sujeta a dos personajes, lo que protege tiene tiempo de hacer lo que el grupo vino a impedir.
 #Heading3 Elemental de Tormenta (NA 7)
@@ -376,22 +377,22 @@ Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies, y de dónde viene
 Encuentro. Cuenta como NA 8 al calcular el encuentro: 7, más 1 por sus Axiomas.
 Contexto táctico. No viene a pelear: viene a avisar. Si el grupo lo ataca antes de escucharlo, se defiende y cura a quien proteja, pero el mensaje sigue sin entregarse.
 #Heading3 Nigromante Carmesí (NA 7)
-No-muerto · Mediano · Represor · Jefe · PV 248 · Guardia 15 · Armadura 3 · Velocidad 30 pies · Iniciativa +1 · Ataque +5 · Daño 3d6 y 2d6 Necrótico (toque) · PA 4 · CD 21 · Moral 17
+No-muerto · Mediano · Represor · Jefe · PV 248 · Guardia 15 · Armadura 3 · Velocidad 30 pies · Iniciativa +1 · Ataque +5 · Daño 3d6 y 2d6 Necrótico (toque) · PA 4 · CD 20 · Moral 17
 FUE −2 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
 (Vigor Inagotable; Inmune a Envenenado y Aterrado.) Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).
 La Muerte que Llama. Su ritual es un Reloj de 6 segmentos que avanza 1 al final de cada ronda. Cuando se completa, la gente común reunida en el lugar muere y se levanta a su servicio. Se detiene al romper sus tres focos (Guardia 12, 20 PV cada uno) o al vencerla.
-Consunción de Energía (racial mayor, definitoria). Una vez por turno, quien recibe su toque hace Salvación CON CD 21 o pierde 1 Nivel (Manual Básico, Cap. 10). Quien muere así se alza a la noche siguiente a su servicio.
-Pavor (especie). El silencio rojo. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 21 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
-Uso de Axiomas (especie). Conoce ocho Axiomas de hasta Nivel 7: Garra Arcana, Relámpago Encadenado, Muro de Fuerza, Parar el Tiempo, Alzar Muertos, Círculo de Muerte, Rayo de Sombra y Disipación; CD 21 (22 con Evocación), Reserva 35, Esfuerzo hasta 3 (jefe).
-La Corte. 2 PA: Cuesta además 6 de Reserva. Si hay restos a 30 pies, alza tres no-muertos de NA 1, que atacan con +8 y 2d6+5 y duran hasta un Respiro. Guardián (PV 10, Guardia 12, Armadura 2): intercepta los ataques dirigidos a ella. Acechador (PV 6): +10 pies de velocidad y Ventaja al flanquear. Aullador (PV 6): una vez por combate, los enemigos a 15 pies hacen Salvación SAB CD 21 o quedan Aterrados (Ud4).
+Consunción de Energía (racial mayor, definitoria). Una vez por turno, quien recibe su toque hace Salvación CON CD 20 o pierde 1 Nivel (Manual Básico, Cap. 10). Quien muere así se alza a la noche siguiente a su servicio.
+Pavor (especie). El silencio rojo. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 20 o queda Aterrada mientras siga dentro. Quien la supera es inmune un día.
+Uso de Axiomas (especie). Conoce ocho Axiomas de hasta Nivel 7: Garra Arcana, Relámpago Encadenado, Muro de Fuerza, Parar el Tiempo, Alzar Muertos, Círculo de Muerte, Rayo de Sombra y Disipación; CD 20 (21 con Evocación), Reserva 35, Esfuerzo hasta 3 (jefe).
+La Corte. 2 PA: Cuesta además 6 de Reserva. Si hay restos a 30 pies, alza tres no-muertos de NA 1, que atacan con +8 y 2d6+7 y duran hasta un Respiro. Guardián (PV 10, Guardia 12, Armadura 2): intercepta los ataques dirigidos a ella. Acechador (PV 10): +10 pies de velocidad y Ventaja al flanquear. Aullador (PV 10): una vez por combate, los enemigos a 15 pies hacen Salvación SAB CD 20 o quedan Aterrados (Ud4).
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla.
 Guarida. En su guarida elige una Acción de Guarida al final de cada ronda.
 Inmunidad. Inmune al daño Necrótico.
 Vulnerabilidad. Recibe ×1,5 de daño Radiante.
-Equipo de jefe. Báculo Carmesí (Raro): +2 a su CD (ya incluido: CD 21) y +1d6 Necrótico a su toque. Si cae, el báculo es botín.
+Equipo de jefe. Báculo Carmesí (Raro): +1 a su CD (ya incluido: CD 20) y +1d6 Necrótico a su toque. Si cae, el báculo es botín.
 Protección. Un Axioma contra la muerte da Ventaja contra su Consunción de Energía. Romper los tres focos detiene el ritual.
-Encuentro. Cuenta como NA 12 al calcular el encuentro: 11 como jefa y 12 por sus Axiomas. Si empieza el combate con la Corte ya alzada, es mucho más dura de lo que dice esa cifra.
+Encuentro. Cuenta como NA 12 al calcular el encuentro: 11 como jefa y 12 por sus Axiomas. Si el grupo pelea junto y su Relámpago Encadenado alcanza a varios, cuenta como NA 14. Si empieza el combate con la Corte ya alzada, es mucho más dura de lo que dice esa cifra.
 Contexto táctico. No necesita ganar la pelea: le basta con que dure seis rondas. El grupo elige entre los focos, la Corte y ella.
 #Heading3 Vampiro Señorial (NA 8)
 No-muerto · Mediano · Comandante · PV 150 · Guardia 17 · Armadura 4 · Velocidad 30 pies · Iniciativa +2 · Ataque +8 · Daño 3d6+4 y 2d6+4 Perforante y Necrótico (mordisco) · PA 4 · CD 20 · Moral 19
@@ -410,9 +411,10 @@ Aversión (especie). No cruza un umbral sin ser invitado ni el agua corriente; l
 Vulnerabilidad. Recibe ×1,5 de daño Radiante.
 Oscuridad Viva. Aura de 30 pies: la luz no mágica baja a penumbra.
 Paso de Sombra. 1 PA: en penumbra u oscuridad pasa de una sombra a otra hasta 60 pies.
+Anillo de Sangre Antigua. Su mordisco hace 1d6 Necrótico más. Suma 1 a su NA de encuentro.
 Equipo. Anillo de Sangre Antigua (Raro): +1 a la Guardia (ya incluido: Guardia 17) y +1d6 Necrótico a su mordisco. Si cae, es botín.
 Protección. Un símbolo sagrado presentado con fe, o un Axioma de protección mental: Ventaja contra su Voz y su Mirada, y quien falla con Ventaja queda solo Encantado. De día, en su ataúd, está indefenso.
-Encuentro. Su mirada, que domina, le suma 1: cuenta como NA 9 al calcular el encuentro.
+Encuentro. Su mirada, que domina, le suma 1; la sangre que recupera, 2; y su anillo, 1: cuenta como NA 12 al calcular el encuentro, o 13 si el grupo llega sin símbolos sagrados ni protección contra su mirada.
 Señal. Una familia noble que solo recibe de noche; sirvientes pálidos que no comen.
 Contexto táctico. Nunca pelea solo y nunca pelea donde no quiere. Encanta a quien más daño hace, se cura con quien más cerca está y se retira por el techo cuando pierde la ventaja.
 #Heading3 Hidra (NA 8)
@@ -696,6 +698,7 @@ Olor de la Sangre ([t_pasivo], especie): en las dos formas, percibe a las criatu
 Maldición de la Luna ([t_disparador], definitoria): cuando la mordida inflige 8 o más puntos de daño, el objetivo hace Salvación CON CD 16. Fallo: contrae Licantropía incipiente (síntomas en la próxima luna llena).
 Forma humana (NA 2). PV 48 · Guardia 14 · Armadura 1 · Velocidad 40 pies · Iniciativa +2 · Ataque +4 · Daño 2d6+5 (arma) · CD 13 · Esfuerzo 1. Sin Regeneración, sin inmunidad y sin Maldición de la Luna. Cambiar de forma cuesta 2 PA; los PV perdidos se conservan.
 Protección ([t_pasivo]): plata o daño mágico para atravesar su inmunidad; acónito bebido antes da Ventaja contra la Maldición de la Luna.
+Encuentro ([t_pasivo]): cuenta como NA 4 al calcular el encuentro, o como NA 6 si el grupo no lleva plata ni magia: entonces nada corta su regeneración.
 Contexto táctico. El hombre lobo es el encuentro que funciona mejor cuando el grupo lo conoce como persona antes de saber que es lo que es. Mecánicamente, la combinación de Regeneración (8 PV por turno) e Inmunidad a daño no mágico sin plata obliga al grupo a tener la herramienta correcta o gestionar el combate de forma inusual: el daño de Axiomas y el daño mágico sí aplican, lo que convierte al Sagaz en el combatiente más efectivo por primera y probablemente única vez en el arco. La Maldición de la Luna es la presión de campaña real: la cuestión no es si el grupo puede matar al hombre lobo, sino si quiere hacerlo, si puede curarlo, y qué pasa si un miembro del grupo contrajo la Maldición.
 #Heading2 Caballero de la Muerte (NA 9)
 Rol: Comandante · Mediano · PV 165 · Guardia 17 · Armadura 6 (placas negras: +2) · Velocidad 30 pies · Iniciativa +2 · Ataque +10 · Daño 3d6+3 y 3d6+3 Cortante y Necrótico (dos ataques) · Inmune a Veneno, Frío, Envenenado y Aterrado · Resistente a Necrótico y a daño físico no mágico · CD 22 · Moral 19
@@ -710,7 +713,7 @@ Orbe Infernal (✦, 3 PA, Ud6; definitoria): esfera de 15 pies de radio a 60 pie
 Señor de la Tumba ([t_pasivo], especie, 30 pies): los no-muertos aliados tienen +2 al ataque y no tiran Moral.
 Juramento Roto ([t_pasivo], especie): si cae sin haber sido redimido, se alza de nuevo en su tumba al cabo de 1d4 días.
 Protección ([t_pasivo]): un símbolo consagrado o un Talento o rasgo que proteja la voluntad dan Ventaja contra su Pavor y su Aura de Conquista; separarse contra el Orbe.
-Encuentro ([t_pasivo]): su Orbe le suma 4 y su Consunción de Energía, 1: cuenta como NA 14 al calcular el encuentro (Cap. 2). Sus guerreros quedan a más de cuatro NA de él y no cuentan.
+Encuentro ([t_pasivo]): su Orbe le suma 4: cuenta como NA 13 al calcular el encuentro (Cap. 2). Sus guerreros quedan a más de cuatro NA de él y no cuentan.
 Contexto táctico. El Caballero de la Muerte (Guardia 17, Armadura 6, 165 PV, Ataque +10) es un desafío de diseño de encuentro. Con Guardia 17, un Audaz de Nivel 9 con PB +4 y FUE +3 impacta con 10 o más en 1d20 —alrededor del 55 %— pero su Armadura 6 se come buena parte de cada golpe. Contra él, el Esfuerzo volcado en daño y las armas Penetrantes rinden mucho más que acumular ataques pequeños. La Llamada Infernal genera presión de área que obliga al grupo a dividir la atención. La Marca Espectral convierte la movilidad del Caballero en una amenaza adicional: puede teletransportarse al Sagaz al fondo de la sala si lo Marcó en el primer turno.
 Pero lo más poderoso del Caballero de la Muerte como elemento de diseño es su historia: fue un héroe. Tiene un nombre, una tumba, una razón por la que no está en paz. El grupo que descubre esa historia puede tener una vía alternativa: no destruirlo, sino redimirlo o liberarlo. Si lo intenta y falla, el combate es más tenso porque las apuestas eran mayores.
 #Heading2 Jefe de Tribu (NA 4)

@@ -107,12 +107,13 @@
        // Armadura y velocidad: con lo que suman los Rasgos (Piel Gruesa, Lenta) y el equipo
        ['Armadura', S.armadura, imp.a], ['Velocidad', S.vel, imp.vel]].forEach(([k, sale, debe]) => { if (sale !== debe) dif.push(`${k} ${sale}/${debe}`); });
       if (imp.moral == null ? !S.noMoral : (S.noMoral || S.calc.moral !== imp.moral)) dif.push(`Moral ${S.noMoral ? '—' : S.calc.moral}/${imp.moral == null ? '—' : imp.moral}`);
-      if (dif.length) malos.push(`${c.nombre}: ${dif.join(', ')}`);
+      if (imp.habs) Object.entries(imp.habs).forEach(([n, v]) => { const h = S.habs.find(x => x.name === n); if (!h || h.total !== v) dif.push(`${n} ${h ? h.total : '—'}/${v}`); });
       if (imp.esf != null && S.esfuerzo !== imp.esf) dif.push(`Esfuerzo ${S.esfuerzo}/${imp.esf}`);
+      if (dif.length) malos.push(`${c.nombre}: ${dif.join(', ')}`);
       // Su línea «Encuentro» (o su NA, si no la lleva): Potencial, jefe, área, tamaño y Axiomas
       if (imp.enc != null && S.naEnc !== imp.enc) malPeso.push(`${c.nombre}: NA ${S.naEnc}/${imp.enc} (Potencial ${S.pesoGastado}/${S.pesoMax})`);
     });
-    comprobar('El bestiario sale de las fórmulas: atributos, PV, Guardia, ataque, daño, CD', !malos.length,
+    comprobar('El bestiario sale de las fórmulas: atributos, PV, Guardia, ataque, daño, CD, habilidades', !malos.length,
       malos.slice(0, 3).join(' | ') || `${n} criaturas del Manual y la Guía coinciden con lo impreso`);
     comprobar('Su NA de encuentro es el de su línea «Encuentro»: Potencial, jefe, área, tamaño', !malPeso.length,
       malPeso.slice(0, 4).join(' | ') || `${n} criaturas, con sus Rasgos de especie y su exceso de Potencial`);

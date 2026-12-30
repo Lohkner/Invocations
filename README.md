@@ -1,8 +1,33 @@
-# S&S Director — v1.7.1
+# S&S Director — v1.8
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.8 — Manuales del 30-12-2026
+
+`CACHE_VERSION` es `ss-director-v42` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r29`. Libros: Monstruos v33, Guía v37, Básico v69 (y, para
+los nombres de Axiomas y Talentos del bestiario, Catálogo v54 y Compendio v75).
+
+- **Habilidades de criatura**: en Combate → Atributos y Moral. Salen de su tipo
+  y su Rol, a Grado 2 (3 desde NA 7); se tocan para tirar 2d10 y se cambian al
+  editar la tarjeta. El bestiario trae las impresas y el autodiagnóstico
+  comprueba sus totales. La lista está en el editor de reglas.
+- **NA de encuentro**: curarse cada turno por dos vías (Curación Rápida y
+  Absorber Vida) suma 1, o 2 desde NA 7. Con Regeneración, Defensa tiene un
+  interruptor para cuando el grupo no puede cortarla.
+- **Bestiario**: el Vampiro Señorial cuenta como NA 12, el Guardián de Raíz
+  como 9 y el Caballero de la Muerte como 13; la Nigromante Carmesí baja su CD
+  a 20. Botines al día.
+- **Mesa**: riqueza por Nivel nueva, topes de los objetos Raros y Legendarios,
+  Focos de Juramento y de Herencia, y el Filo del Protagonista del dúo (el
+  primer golpe de cada ronda, a la mitad).
+- **Jefes**: solo los de Inteligencia Excepcional o Genial llevan Talentos y PD.
+- La «habilidad de Rol» se llama ahora «capacidad de Rol».
+- **Correcciones**: la propiedad defensiva de un objeto distingue el bono a la
+  Guardia del de Armadura; el autodiagnóstico ya avisa si el Esfuerzo no cuadra;
+  la ayuda del jefe decía «4 desde NA 6» y es desde NA 7.
 
 ## Novedades v1.7.1 — Manuales del 28-12-2026
 
@@ -538,6 +563,11 @@ cambiar en el Editor de Reglas):
 - **Rasgo de especie gratuito**: el Manual dice «uno, el que elijas». La app
   elige el de más Potencial que quepa en el tope de su NA. La Aptitud
   definitoria cuenta como Rasgo de especie.
+- **NA de encuentro que depende del grupo** («13 si el grupo llega sin símbolos
+  sagrados»): la app calcula el del caso normal y recuerda la frase del
+  Manual en la revisión final de la ficha.
+- **Habilidad con dos atributos** (Proeza Física, FUE o DES): se suma el mejor.
+  Así salen todos los totales impresos.
 - **Piezas del bestiario que no están en la Biblioteca** (Garras Paralizantes,
   Toque Paralizante, Mirada Dominante, Hijos de la Noche, Forma de Niebla…):
   se traen como Rasgos propios, con el Potencial que hace cuadrar su línea

@@ -36,7 +36,7 @@ Object.assign(app, {
       na: 1, tipo: 'bestia', tam: 'mediano', rol: '', estructura: 'normal', miembros: 6,
       fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '',
       rasgos: [], temple: 13, moralNoTira: false, pvAct: null,
-      senal: '', contexto: '', proteccion: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
+      habs: null, senal: '', contexto: '', proteccion: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
       plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
     this._ponerRasgosDeTipo(cr);
@@ -69,6 +69,18 @@ Object.assign(app, {
       vuelven a poner los suyos (luego se pueden cambiar a mano). */
   _reponerAtributos(cr) {
     Object.assign(cr, this._atributosDe(cr));
+  },
+
+  /* ── Habilidades (Monstruos, Cap. 1; 30-12-2026) ──────────────── */
+  /** Solo las que existen en las reglas, sin repetir. */
+  _ordenHabs(l) {
+    const hay = Object.values(this.DB.habilidades || {}).map(h => h.name);
+    return [...new Set(l)].filter(n => hay.includes(n));
+  },
+  /** Las de su tipo y las de su Rol: «si una sale dos veces, cuenta una». */
+  _habsDe(cr) {
+    const de = e => (e && Array.isArray(e.habs)) ? e.habs : [];
+    return this._ordenHabs([...de(this.DB.roles[cr.rol]), ...de(this.DB.tipos[cr.tipo])]);
   },
 
   /** Deja cualquier amenaza —guardada, importada o del bestiario— con
@@ -109,16 +121,22 @@ Object.assign(app, {
     }
     cr.debiles = Array.isArray(d.debiles) ? lista(d.debiles).filter(a => !cr.fuertes.includes(a)) : this._debilesDe(cr, cr.fuertes);
     cr.moralNoTira = !!d.moralNoTira;
+    // La ficha del bestiario de la que viene, si viene de él
+    const suya = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === (d.nombre === 'Azotamente' ? 'Uthoggal' : d.nombre));
+    // Habilidades (30-12-2026): null = las de su tipo y su Rol; las del bestiario, impresas
+    const hs = Array.isArray(d.habs) ? d.habs : d.habs === undefined && suya ? suya.habs : null;
+    cr.habs = Array.isArray(hs) ? this._ordenHabs(hs) : null;
     // Las guardadas antes del 27-12-2026 no llevan temple: el de su ficha del
     // bestiario si vienen de él; si no, 13, el de una criatura corriente.
     const t = parseInt(d.temple, 10);
     if (this.TEMPLES.some(x => x[0] === t)) cr.temple = t;
     else {
-      const f = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === (d.nombre === 'Azotamente' ? 'Uthoggal' : d.nombre));
+      const f = suya;
       if (f && f.temple) cr.temple = f.temple;
       if (f && f.moralNoTira) cr.moralNoTira = true;
     }
     cr.resisteTodo = !!d.resisteTodo;
+    cr.sinCorte = !!d.sinCorte;
     cr.pvAct = !antigua && Number.isFinite(parseInt(d.pvAct, 10)) ? Math.max(0, parseInt(d.pvAct, 10)) : null;
     cr.manual = {};
     // Las cifras impresas del bestiario antiguo no valen con las fórmulas nuevas;
@@ -322,6 +340,12 @@ Object.assign(app, {
     S.noMoral = !!cr.moralNoTira || tipo.noMoral === 'nunca' || esbirro ||
       infos.some(x => x.i.mod && x.i.mod.noMoral) || (horda && cr.rasgos.some(r => r.id === 'enjambre'));
 
+    // Habilidades: 2d10 + MOD + Grado 2, o 3 desde NA 7. Con dos atributos, el mejor
+    S.gradoHab = na >= 7 ? 3 : 2;
+    const H18 = Object.values(this.DB.habilidades || {});
+    S.habs = (cr.habs || this._habsDe(cr)).map(n => H18.find(h => h.name === n)).filter(Boolean)
+      .map(h => ({ name: h.name, total: Math.max(...h.attrs.map(a => mod[a] || 0)) + S.gradoHab }));
+
     // Esfuerzo (Cap. 1): su Límite por turno. Ni los esbirros ni las de NA 0 lo usan.
     S.esfuerzo = esbirro || na < 1 ? 0 : (na <= 6 ? 1 : na <= 12 ? 2 : 3) + (jefe ? 1 : 0);
 
@@ -354,9 +378,13 @@ Object.assign(app, {
     });
     S.jefeEnc = jefe ? (na >= 7 ? 4 : 3) : 0;
     S.otrosEnc = infos.reduce((s, x) => s + (Number(x.r.sumaEnc) || 0), 0);
+    // Se cura cada turno por dos vías, o tiene Regeneración y el grupo no puede cortarla (lo marca el Director)
+    const tiene = id => cr.rasgos.some(r => r.id === id);
+    S.regenera = tiene('regeneracion') || cr.rasgos.some(r => r.custom && /^Regeneraci/.test(r.name || ''));
+    S.cura = (tiene('curacion_rapida') && tiene('absorber_vida')) || (S.regenera && cr.sinCorte) ? (na >= 7 ? 2 : 1) : 0;
     S.axiomas = infos.some(x => x.r.id === 'uso_de_axiomas' || x.r.axiomas);
     // +1 si resiste casi todo el daño del grupo y el grupo no tiene cómo evitarlo (lo decide el Director)
-    S.naEnc = na + Math.floor(S.exceso / 2) + S.jefeEnc + Math.max(S.area, S.quita) + S.otrosEnc + (tam.naEnc || 0) + (S.axiomas ? 1 : 0) + (cr.resisteTodo ? 1 : 0);
+    S.naEnc = na + Math.floor(S.exceso / 2) + S.jefeEnc + Math.max(S.area, S.quita) + S.cura + S.otrosEnc + (tam.naEnc || 0) + (S.axiomas ? 1 : 0) + (cr.resisteTodo ? 1 : 0);
     S.cuenta = esbirro ? .25 : 1;
     return S;
   },
@@ -592,12 +620,12 @@ Object.assign(app, {
     const roles = [['', 'Sin Rol']].concat(Object.entries(this.DB.roles).map(([k, x]) => [k, x.name]));
     v.appendChild(this._campo('Rol', this._select(roles, cr.rol, k => { cr.rol = k; this._reponerAtributos(cr); cr.pvAct = null; repintar(); }, 'Rol'), 'su atributo clave es siempre Fuerte'));
     const r = this.DB.roles[cr.rol];
-    v.appendChild(this._info(r ? `${r.mod}\n${r.hab}: ${r.habTxt}` : 'Sin Rol: se queda con los Fuertes de su tipo y no recibe ajuste ni habilidad de Rol.'));
+    v.appendChild(this._info(r ? `${r.mod}\n${r.hab}: ${r.habTxt}` : 'Sin Rol: se queda con los Fuertes de su tipo y no recibe ajuste ni capacidad de Rol.'));
 
     // Estructura
     v.appendChild(this._campo('Estructura', this._seg([['normal', 'Normal'], ['jefe', 'Jefe'], ['horda', 'Horda']], cr.estructura,
       k => { cr.estructura = k; cr.pvAct = null; repintar(); }, 'Estructura')));
-    if (cr.estructura === 'jefe') v.appendChild(this._info('PV ×2 y el doble de Potencial, Talentos y PD como un personaje de su NA, un Rasgo racial mayor gratis y un objeto mágico de la rareza de su NA. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Sus Aptitudes de Potencial 3 se anuncian; la definitoria, no. Al calibrar el encuentro suma 3 (4 desde NA 6).'));
+    if (cr.estructura === 'jefe') v.appendChild(this._info('PV ×2 y el doble de Potencial, un Rasgo racial mayor gratis y un objeto mágico de la rareza de su NA. Si su Inteligencia es Excepcional o Genial, también Talentos y PD como un personaje de su NA. Usa al menos una: Acción de Jefe, Turno Doble o un séquito. Sus Aptitudes de Potencial 3 se anuncian; la definitoria, no. Al calibrar el encuentro suma 3 (4 desde NA 7).'));
     if (cr.estructura === 'horda') {
       const inp = document.createElement('input');
       inp.type = 'number'; inp.min = 2; inp.max = 999; inp.value = cr.miembros; inp.inputMode = 'numeric';
@@ -784,16 +812,22 @@ Object.assign(app, {
     this._editorManual(v, this.CAMPOS_DEFENSA, () => this._editar_defensa());
     // Encuentro +1 si resiste casi todo el daño del grupo y el grupo no tiene cómo evitarlo (Cap. 4)
     const cr = this.cr;
-    const fila = this.h('div', 'set-row dir-fila-toggle');
-    const txt = this.h('div', 'set-row-txt');
-    txt.append(this.h('span', 'set-lbl', 'Resiste casi todo su daño'),
-      this.h('span', 'set-hint', 'Enjambre, Incorpórea… y este grupo no tiene cómo evitarlo: +1 a su NA de encuentro.'));
-    const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
-    tg.setAttribute('aria-pressed', String(!!cr.resisteTodo));
-    tg.setAttribute('aria-label', 'Resiste casi todo el daño del grupo');
-    tg.addEventListener('click', () => { cr.resisteTodo = !cr.resisteTodo; this.cambio(); this._editar_defensa(); });
-    fila.append(txt, tg);
-    v.append(fila, this._pieEdicion('defensa'));
+    const interruptor = (k, rot, ayuda, aria) => {
+      const fila = this.h('div', 'set-row dir-fila-toggle');
+      const txt = this.h('div', 'set-row-txt');
+      txt.append(this.h('span', 'set-lbl', rot), this.h('span', 'set-hint', ayuda));
+      const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
+      tg.setAttribute('aria-pressed', String(!!cr[k]));
+      tg.setAttribute('aria-label', aria);
+      tg.addEventListener('click', () => { cr[k] = !cr[k]; this.cambio(); this._editar_defensa(); });
+      fila.append(txt, tg);
+      v.appendChild(fila);
+    };
+    interruptor('resisteTodo', 'Resiste casi todo su daño', 'Enjambre, Incorpórea… y este grupo no tiene cómo evitarlo: +1 a su NA de encuentro.', 'Resiste casi todo el daño del grupo');
+    // Y si tiene Regeneración y el grupo no puede cortarla (30-12-2026)
+    const S = this.calcCr(cr);
+    if (S.regenera) interruptor('sinCorte', 'Nada corta su Regeneración', `Este grupo no lleva lo que la detiene: +${S.na >= 7 ? 2 : 1} a su NA de encuentro.`, 'El grupo no puede cortar su Regeneración');
+    v.appendChild(this._pieEdicion('defensa'));
   },
 
   /* ── Combate: ataque ──────────────────────────────────────────── */
@@ -876,12 +910,53 @@ Object.assign(app, {
     });
     v.appendChild(grid);
     v.appendChild(this.h('p', 'dir-nota', `Salvaciones fuertes: ${S.fuertes.map(a => a + ' ' + this._signo(S.salv[a])).join(' · ') || '—'}. En las demás, el modificador + ${Math.floor(S.na / 2)} (½ NA). Toca un atributo para tirar su Salvación.`));
+    if (S.habs.length) {
+      const hb = this.h('div', 'dir-stats dir-stats-2');
+      S.habs.forEach(h => hb.appendChild(this._stat(h.name, this._signo(h.total), () => this.tirarHabilidad(h.name, h.total), `Tirar ${h.name}, ${this._signo(h.total)}`)));
+      v.appendChild(hb);
+    }
+    v.appendChild(this.h('p', 'dir-nota', S.habs.length
+      ? `Habilidades: 2d10 + atributo + Grado ${S.gradoHab}. En las demás, sin Grado, y con Desventaja si es especializada. Si embosca, tira Sigilo contra la Guardia de cada personaje.`
+      : 'Habilidades: elige dos según su oficio al editar esta tarjeta.'));
     const g = this.h('div', 'dir-stats dir-stats-1');
     g.appendChild(S.noMoral ? this._stat('Moral', 'no tira') : this._stat('Moral', String(S.moral), () => this.tirarMoral(S.moral), 'Tirar Moral'));
     v.appendChild(g);
     v.appendChild(this.h('p', 'dir-nota', S.noMoral
       ? 'No tira Moral: huye o se detiene cuando la pelea deja de tener sentido para ella.'
       : 'Moral: tira 2d10; si supera la Puntuación, rompe. Compruébala al caer su líder, al perder la mitad del grupo o tras un golpe que le quite media vida.'));
+  },
+  /** 2d10 + total; con Ventaja o Desventaja, 3d10 y los dos más altos o más bajos. */
+  tirarHabilidad(nombre, total) {
+    const adv = this._advantage || 0;
+    const d = Array.from({ length: adv ? 3 : 2 }, () => this._d(10));
+    const usa = d.slice().sort((a, b) => adv > 0 ? b - a : a - b).slice(0, 2);
+    this.showDiceRoll({ label: nombre, die: 10, finalFaces: d, isCrit: false, isFail: false,
+      detail: (adv ? `3d10: [${d.join(', ')}] → ${usa.join(' + ')}` : `2d10: [${d.join(' + ')}]`) + `  (${this._signo(total)})` + (adv > 0 ? ' · Ventaja' : adv < 0 ? ' · Desventaja' : ''),
+      total: usa[0] + usa[1] + total, totalLabel: 'Daño' });
+  },
+  /** Elegir sus habilidades: marcadas de entrada, las de su tipo y su Rol. */
+  _campoHabs(alCambiar) {
+    const cr = this.cr, S = this.calcCr(cr);
+    const tiene = S.habs.map(h => h.name);
+    const fila = this.h('div', 'dir-marcas');
+    Object.values(this.DB.habilidades || {}).forEach(h => {
+      const si = tiene.includes(h.name);
+      const b = this.h('button', 'tm-fchip' + (si ? ' active' : '')); b.type = 'button';
+      b.append(this.h('span', 'tm-fchip-dot'), document.createTextNode(h.name));
+      b.setAttribute('aria-pressed', String(si));
+      b.addEventListener('click', () => { cr.habs = si ? tiene.filter(n => n !== h.name) : tiene.concat(h.name); alCambiar(); });
+      fila.appendChild(b);
+    });
+    const c = this._campo('Habilidades', fila, `Grado ${S.gradoHab}`);
+    c.style.marginTop = '12px';
+    const def = this._habsDe(cr);
+    if (cr.habs && String(cr.habs.slice().sort()) !== String(def.slice().sort())) {
+      const b = this.h('button', 'btn btn-g dir-ancho'); b.type = 'button';
+      b.innerHTML = this._ico('i-rot-l') + 'Las de su tipo y su Rol';
+      b.addEventListener('click', () => { cr.habs = null; alCambiar(); });
+      c.appendChild(b);
+    }
+    return c;
   },
   /** El temple, del que sale su Moral. Lo usan la ficha y el asistente. */
   _campoTemple(alCambiar) {
@@ -936,6 +1011,7 @@ Object.assign(app, {
     const S = this.calcCr(cr);
     v.appendChild(this.h('p', 'wiz-hint', `Fuerte ${this._signo(S.B.fuerte)} · Normal ${this._signo(S.B.normal)} · Débil ${this._signo(S.B.debil)}. Su tipo da como Fuertes ${S.tipo.fuertesTxt || '—'} y sugiere como Débiles ${S.tipo.atrDeb || '—'}; la clave del Rol siempre es Fuerte.`));
     this._editorAtributos(v, () => { this.cambio(); this._editar_saves(); });
+    v.appendChild(this._campoHabs(() => { this.cambio(); this._editar_saves(); }));
     const forzada = S.tipo.noMoral === 'nunca' || S.esbirro;
     if (!forzada && !cr.moralNoTira) v.appendChild(this._campoTemple(() => { this.cambio(); this._editar_saves(); }));
     const fila = this.h('div', 'set-row dir-fila-toggle');
@@ -1021,7 +1097,7 @@ Object.assign(app, {
     const host = document.getElementById('rasgos_list'); if (!host) return;
     const abiertos = new Set([...host.querySelectorAll('.dc.open')].map(d => d.dataset.uid));
     host.textContent = '';
-    // 1 · la habilidad del Rol, que no gasta Potencial
+    // 1 · la capacidad del Rol, que no gasta Potencial
     if (S.rol && S.rol.hab) {
       host.appendChild(this._tarjetaRasgo({ uid: 'rol', fijo: true }, { name: S.rol.hab, tipo: S.rol.habTipo, coste: S.rol.habCoste, frec: '', peso: 0,
         txt: S.rol.habTxt + (cr.rolNota ? '\n' + cr.rolNota : '') }, 'de Rol', S, abiertos.has('rol')));
@@ -1323,6 +1399,8 @@ Object.assign(app, {
     this._avisosCurva(S).forEach(a => av.push(a));
     if (av.length) av.forEach(a => host.appendChild(this.h('p', 'dir-aviso', a)));
     else host.appendChild(this.h('p', 'dir-nota dir-ok', 'Dentro de las reglas: Potencial, tipo y fórmulas en orden.'));
+    // El Manual da otra cifra según lo que lleve el grupo (Vampiro, Nigromante, Licántropo…): la app solo la recuerda
+    if (/grupo/.test(cr.encuentroTxt || '')) host.appendChild(this.h('p', 'dir-nota', `El Manual, sobre su encuentro: «${cr.encuentroTxt}»`));
   },
 
   /* ── Plantillas (Manual de Monstruos, Cap. 4) ─────────────────── */

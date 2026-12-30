@@ -179,8 +179,8 @@ assert VL == 32, VL
 # ───────────────────────── Roles ─────────────────────────
 i = find(M, '#Heading2 Roles', exact=True)
 rows, _ = rows_from(M, i)
-assert rows[0] == ['Rol', 'Clave', 'Débil', 'Ajuste', 'Habilidad de Rol'], rows[0]
-ROL_HAB = {  # nombre de la habilidad, tipo y coste (el texto sale de la tabla)
+assert rows[0] == ['Rol', 'Clave', 'Débil', 'Ajuste', 'Capacidad de Rol'], rows[0]
+ROL_HAB = {  # nombre de la capacidad, tipo y coste (el texto sale de la tabla)
     'arrollador': ('Ataque Masivo', 'Modificador', '1/ronda'), 'hostigador': ('Flanqueo', 'Rasgo', ''),
     'represor': ('Represión', 'Aptitud', '3 PA · 1/ronda'), 'comandante': ('Aura de Mando', 'Aura', ''),
     'soporte': ('Restaurar', 'Aptitud', '2 PA'), 'explorador': ('Primero en Llegar', 'Rasgo', ''),
@@ -357,7 +357,8 @@ for frase in ['De narrativa. Los que solo actúan fuera del combate o sobre la h
               'Cada criatura tiene un presupuesto de Potencial igual a su NA + 3, salvo a NA 0, que no tiene (tabla del Cap. 1); un jefe, el doble',
               'Conoce tres Axiomas del Catálogo, de cualquier Fuente, de un Nivel no superior a su NA (máximo 9); cada punto más de Potencial le da uno más',
               'Tiene una Aptitud que hace daño a varios a la vez | +3; +4 desde NA 6. En un jefe, uno menos. Uno menos si no tira más dados que su Ataque Normal (los dos ataques juntos, si hace dos), y otro menos si solo llega a media vida',
-              'Tiene una Aptitud que quita turnos (Aturdido, Paralizado, Petrificado, dominar o poseer) | +1 desde NA 6, y uno más si alcanza a varios, también en un jefe. Si tiene varias de estas o de las de área, solo cuenta la mayor']:
+              'Tiene una Aptitud que quita turnos (Aturdido, Paralizado, Petrificado, dominar o poseer) | +1 desde NA 6, y uno más si alcanza a varios, también en un jefe. Si tiene varias de estas o de las de área, solo cuenta la mayor',
+              'Se cura cada turno por dos vías (Curación Rápida y Absorber Vida), o tiene Regeneración y el grupo no puede cortarla | +1; +2 desde NA 7']:
     find(M, frase)
 # La app lo aplica en la revisión y en el asistente (amenaza.js → _sinLinaje)
 find(M, 'Si su tipo no tiene Rasgos de linaje, como el Humanoide, toma en su lugar un Talento más.')
@@ -427,6 +428,29 @@ for nombre, fuertes_txt, rasgos, atr_deb, deb in rows[1:]:
     TIPOS[k] = e
 assert len(TIPOS) == 17, len(TIPOS)
 find(M, 'Tiene tres Fuertes, y su clave de Rol no sustituye a ninguno: se suma como cuarto si no es uno de ellos')
+
+
+# ───────────────────────── Habilidades (30-12-2026) ─────────────────────────
+# Lista del Manual Básico (Cap. 8) y reparto por tipo y Rol (Monstruos, Cap. 1).
+HABILIDADES = {}
+i = -1
+for esp in (False, True):
+    i = find(MB, 'ROW: | Habilidad | Atributo | Acción Especial (Grado 1)', i + 1)
+    for f in rows_from(MB, i)[0][1:]:
+        HABILIDADES[slug(f[0])] = {'name': f[0], 'attrs': lista_atr(f[1]), 'esp': esp}
+assert len(HABILIDADES) == 18 and all(h['attrs'] for h in HABILIDADES.values()), HABILIDADES
+i = find(M, 'ROW: | Tipo | Habilidades | Rol | Habilidades')
+for f in rows_from(M, i)[0][1:]:
+    f = f + [''] * (4 - len(f))
+    for nombre, lista, D in ((f[0], f[1], TIPOS), (f[2], f[3], ROLES)):
+        if nombre in ('', '|'): continue   # la columna de Roles acaba antes
+        hs = [x.strip() for x in lista.split(',')]
+        if lista in ('Dos, según su oficio', 'Solo las de su tipo'): hs = []
+        assert all(slug(h) in HABILIDADES for h in hs), (nombre, hs)
+        D[slug(nombre)]['habs'] = hs
+assert all('habs' in e for e in list(TIPOS.values()) + list(ROLES.values()))
+find(M, 'Tiene las habilidades de su tipo y las de su Rol, a Grado 2, o a Grado 3 desde NA 7. Las tira como un personaje: 2d10 + MOD + Grado de Maestría. En las demás tira sin Grado, y con Desventaja si la habilidad es especializada.')
+find(M, 'Una criatura que embosca tira Sigilo contra la Guardia de cada personaje')
 
 
 # ───────────────────────── Tablas sueltas ─────────────────────────
@@ -665,7 +689,9 @@ def calcular(c):
             area = max(area, (4 if na >= 6 else 3) - (1 if jefe else 0) - (1 if dados <= n else 0))
         if e.get('quita'): area = max(area, (1 if na >= 6 else 0) + (1 if e['quita'] == 'varios' else 0))
     axiomas = any(r.get('id') == 'uso_de_axiomas' or r.get('axiomas') for r in c['rasgos'])
-    enc = na + exceso // 2 + ((4 if na >= 7 else 3) if jefe else 0) + area + otros \
+    # Se cura cada turno por dos vías (la Regeneración que el grupo no puede cortar la marca el Director)
+    cura = (2 if na >= 7 else 1) if {'curacion_rapida', 'absorber_vida'} <= {r.get('id') for r in c['rasgos']} else 0
+    enc = na + cura + exceso // 2 + ((4 if na >= 7 else 3) if jefe else 0) + area + otros \
         + tam.get('naEnc', 0) + (1 if axiomas else 0)
     return {
         'attrs': mod, 'pv': pv, 'g': 10 + B['pb'] + mod['DES'], 'a': min(B['a'] + rol.get('a', 0), na + 3),
@@ -783,7 +809,7 @@ CUSTOM_PESO = {
     'Desgarrar': ('Modificador', 1), 'Heridas de Barro': ('Modificador', 1), 'La Fosa': ('Rasgo', 3), 'El Hedor': ('Aura', 2),
     # 28-12-2026. La Anulación y La Corte salen de sus Talentos: no gastan Potencial
     'El Abrazo': ('Modificador', 1), 'El Pico': ('Modificador', 1), 'La Mordaza': ('Aptitud', 2), 'La Anulación': ('Reacción', 0),
-    'Derecho a Juicio': ('Debilidad', 0), 'La Muerte que Llama': ('Rasgo', 0), 'La Corte': ('Aptitud', 0),
+    'Derecho a Juicio': ('Debilidad', 0), 'La Muerte que Llama': ('Rasgo', 0), 'La Corte': ('Aptitud', 0), 'Anillo de Sangre Antigua': ('Modificador', 0),   # 30-12-2026
 }
 # Las que cuentan como Aptitud de área en su línea «Encuentro»
 CUSTOM_AREA = {'Prohibición', 'Fuego que Purifica', 'Explosión Mental', 'Tormenta Personal', 'Lanzamiento de Rayo', 'Orbe Infernal'}
@@ -793,7 +819,7 @@ CUSTOM_QUITA = {'Garras Paralizantes': 'uno', 'Toque Paralizante': 'uno', 'Mirad
 # El Manual no cuenta su Potencial en la línea «Encuentro» del Espectro ni del Vampiro
 # (con él, el exceso les sumaría 1 y 2 más): se trae gratuita, como la da la plantilla.
 CONSUNCION_GRATIS = {'Espectro', 'Vampiro Señorial'}
-SUMA_ENC = {('Gigante de la Fosa', 'La Fosa'): 2, ('Caballero de la Muerte', 'Consunción de Energía'): 1}
+SUMA_ENC = {('Gigante de la Fosa', 'La Fosa'): 2, ('Vampiro Señorial', 'Anillo de Sangre Antigua'): 1}
 
 
 def marcas_enc(c, r):
@@ -828,10 +854,16 @@ NUM_PAL = {'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6, 'siete': 7, 'ocho': 8,
            'once': 11, 'doce': 12, 'trece': 13, 'catorce': 14, 'quince': 15}
 
 
+def enc_base(txt):
+    """Sin las cifras que dependen del grupo («o 13 si el grupo llega sin…», «Si el
+    grupo pelea junto…»): la app calcula la del caso normal (30-12-2026)."""
+    return re.sub(r', o (?:como NA )?\d+ si el grupo[^.]*| Si el grupo [^.]*\.', '', txt)
+
+
 def leer_encuentro(c, imp, txt):
     """«… cuenta como NA 11; como jefe, 15, y por sus Axiomas, 16.» → el último número."""
     c['encuentroTxt'] = txt
-    nums = re.findall(r'NA (\d+)', txt) + re.findall(r', (\d+)(?:,| y |\.| \()', txt)
+    txt = enc_base(txt)
     todos = [int(x) for x in re.findall(r'(?:NA |, | y )(\d+)', txt)]
     imp['enc'] = todos[-1] if todos else None
 BEST = {}
@@ -1067,6 +1099,15 @@ def leer_actual(L, i0, i1, nivel, fuente):
         attrs = dict((a, num(v)) for a, v in re.findall(r'\b(FUE|DES|CON|INT|SAB|CAR) ([+−]\d+)', at))
         if attrs != imp['attrs']:
             errores.append((nombre, 'atributos impresos cambian', imp['attrs'], attrs))
+        # Sus habilidades, con el total: 2d10 + MOD + Grado 2 (3 desde NA 7)
+        hl = next(x for x in B if x.startswith('Habilidades '))[len('Habilidades '):]
+        c['habs'], imp['habs'] = [], {}
+        for h in hl.split(' · '):
+            mh = re.match(r'(.+) ([+−]\d+)$', h)
+            hb = HABILIDADES[slug(mh.group(1))]
+            c['habs'].append(hb['name']); imp['habs'][hb['name']] = num(mh.group(2))
+            sale = max(attrs[a] for a in hb['attrs']) + (3 if nae >= 7 else 2)
+            if sale != num(mh.group(2)): errores.append((nombre, 'habilidad ' + hb['name'], sale, mh.group(2)))
         # Después de los Rasgos: la descripción, «Encuentro.» y «Señales.»
         resto = [x for x in B[ic + 2:] if not x.startswith('ROW: |')]
         # Desde el 06-12-2026: Plan de combate (desde NA 5) y Talentos (jefes y PNJ
@@ -1080,7 +1121,7 @@ def leer_actual(L, i0, i1, nivel, fuente):
         c['senal'] = resto[isen][9:]
         ienc = next((i for i, x in enumerate(resto) if x.startswith('Encuentro. ')), None)
         if ienc is not None:
-            e = re.findall(r'(?:NA |, |y )(\d+)', resto[ienc])
+            e = re.findall(r'(?:NA |, |y )(\d+)', enc_base(resto[ienc]))
             if not e or int(e[-1]) != imp['enc']:
                 errores.append((nombre, 'línea «Encuentro» cambia', imp['enc'], resto[ienc][:80]))
         # La descripción es el párrafo anterior; el Uthoggal trae dos (los demás párrafos
@@ -1171,7 +1212,7 @@ for nombre, na, sint, nivel in req[1:]:
     if t:
         e.update({'atk': t[2], 'def': t[3], 'cd': t[4], 'dano': t[5], 'precio': t[6]})
     else:
-        e.update({'atk': '+3 y único', 'def': '+3 y único', 'cd': '+3', 'dano': '+1d10', 'precio': 'no comprable'})
+        e.update({'atk': '+3 y único', 'def': '+3 y único', 'cd': '+3', 'dano': '+1d8', 'precio': 'no comprable'})
     RAREZAS[slug(nombre)] = e
 i = find(G, 'ROW: | d20 | Propiedad | Descripción breve')
 rows, _ = rows_from(G, i)
@@ -1262,7 +1303,7 @@ TABLAS['danos'] = {'name': 'Tipos de daño', 'filas': DANOS}
 
 DB = {
     'na': NA, 'roles': ROLES, 'tamanos': TAM, 'hordas': HORDAS, 'tipos': TIPOS, 'familias': FAM, 'rasgos': RASGOS,
-    'plantillas': PLANT, 'peligros': PELIGROS, 'bestiario': BEST, 'tablas': TABLAS,
+    'habilidades': HABILIDADES, 'plantillas': PLANT, 'peligros': PELIGROS, 'bestiario': BEST, 'tablas': TABLAS,
     'encuentros': ENC, 'grupoAjuste': GRUPO_AJUSTE,
     'riqueza': RIQUEZA, 'costes': COSTES, 'rarezas': RAREZAS, 'propiedades': PROPS,
     'maldiciones': MALD, 'focos': FOCOS, 'modulos': MODULOS,

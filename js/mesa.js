@@ -154,7 +154,7 @@ Object.assign(app, {
       host.appendChild(f);
     };
     interruptor('novatos', 'Jugadores que empiezan', 'La tabla supone jugadores que conocen sus fichas y usan el Esfuerzo; si empiezan, −1 NA en cada dificultad.');
-    if (g.pjs <= 2) interruptor('filo', 'Filo del Protagonista', `El daño enemigo se reduce ${g.pjs === 1 ? 'a la mitad' : 'un tercio'} antes de restar la Armadura, y la tabla queda como para cuatro.`);
+    if (g.pjs <= 2) interruptor('filo', 'Filo del Protagonista', `${g.pjs === 1 ? 'Todo el daño enemigo se reduce a la mitad' : 'En cada ronda, el primer golpe que recibe cada uno hace la mitad de daño'} (antes de restar la Armadura, hacia arriba), y la tabla queda como para cuatro.`);
     const aj = Number(this.DB.grupoAjuste[g.pjs]) || 0;
     if (g.pjs !== 4 && !(g.pjs <= 2 && g.filo)) host.appendChild(this.h('p', g.pjs <= 2 ? 'dir-aviso' : 'dir-nota',
       `La tabla es para cuatro personajes: con ${g.pjs}, ${this._signo(aj)} NA en cada dificultad` +
@@ -254,7 +254,7 @@ Object.assign(app, {
     host.appendChild(caja);
     if (E.na != null) host.appendChild(this.h('p', 'dir-nota dir-centro',
       `La más fuerte es NA ${E.max} y el encuentro suma ${this._fmtSuma(E.suma)}` + (E.sube ? `: ${this._signo(E.sube)} NA.` : '.')));
-    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +5; 4 o 5, +6; 6 o 7, +7; 8 o más, +9. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área o que quita turnos, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor. La tabla cuenta con dos o tres encuentros entre Descansos Largos, y como mucho uno Peligroso o Mortal.'));
+    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +5; 4 o 5, +6; 6 o 7, +7; 8 o más, +9. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área o que quita turnos, curarse cada turno, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor. La tabla cuenta con dos o tres encuentros entre Descansos Largos, y como mucho uno Peligroso o Mortal.'));
 
     const acc = this.h('div', 'dir-acc dir-acc-centro');
     acc.append(
@@ -532,7 +532,7 @@ Object.assign(app, {
       let txt = p.txt;
       // El techo del bono lo fija la rareza
       if (p.bono === 'atk' && rar.atk && rar.atk !== '—') txt = `${rar.atk.split(' ')[0]} al ataque.`;
-      if (p.bono === 'def' && rar.def && rar.def !== '—') txt = `${rar.def.split(' ')[0]} a la Guardia o de Armadura, según lo que el objeto haga en la ficción.`;
+      if (p.bono === 'def' && rar.def && rar.def !== '—') { const [dg, da] = rar.def.split(' / '); txt = `${dg.split(' ')[0]} a la Guardia o ${(da || dg).split(' ')[0]} de Armadura, según lo que el objeto haga en la ficción.`; }
       if (p.bono === 'dano' && rar.dano && rar.dano !== '—') txt = `Añade ${rar.dano} de daño de ${this._azar(['Fuego', 'Frío', 'Rayo', 'Ácido', 'Veneno', 'Necrótico', 'Radiante'])}.`;
       props.push({ k, name: p.name, txt });
     }

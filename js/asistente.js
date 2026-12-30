@@ -132,7 +132,7 @@
         : `${H.n}: una sola criatura de NA ${Math.min(15, cr().na + H.na)} (el de sus miembros + ${H.na}). Un solo turno; doble daño de área; a mitad de sus PV se divide en dos.`));
     }
     const sub = el('div', 'wiz-sub');
-    sub.appendChild(app.tarjetaOpcion('Sin Rol', 'Los Fuertes de su tipo', 'Se queda con los Fuertes de su tipo, sin ajuste ni habilidad de Rol.', '', !cr().rol, () => { cr().rol = ''; app._reponerAtributos(cr()); cr().pvAct = null; pintar(); }));
+    sub.appendChild(app.tarjetaOpcion('Sin Rol', 'Los Fuertes de su tipo', 'Se queda con los Fuertes de su tipo, sin ajuste ni capacidad de Rol.', '', !cr().rol, () => { cr().rol = ''; app._reponerAtributos(cr()); cr().pvAct = null; pintar(); }));
     Object.entries(app.DB.roles).forEach(([k, r]) => {
       sub.appendChild(app.tarjetaOpcion(r.name, '', r.mod, `${r.hab}: ${r.habTxt}`, cr().rol === k, () => { cr().rol = k; app._reponerAtributos(cr()); cr().pvAct = null; pintar(); }));
     });
@@ -267,7 +267,7 @@
   const RAREZA = na => na <= 5 ? 'Infrecuente, con 1 propiedad' : na <= 8 ? 'Raro, con 2' : na <= 11 ? 'Muy Raro, con 3' : 'Legendario, con 4';
   function pasoJefe(b) {
     const S = app.calcCr(cr());
-    b.appendChild(el('p', 'wiz-hint', 'PV ×2 y el doble de Potencial (ya aplicados), y Talentos y PD como un personaje de su NA, sin gastar Potencial. Además: Acción de Jefe, Turno Doble o un séquito; un Rasgo racial mayor gratuito; y un objeto mágico de la rareza de su NA, con sus bonos ya sumados.'));
+    b.appendChild(el('p', 'wiz-hint', 'PV ×2 y el doble de Potencial (ya aplicados). Si su Inteligencia es Excepcional o Genial, también Talentos y PD como un personaje de su NA, sin gastar Potencial. Además: Acción de Jefe, Turno Doble o un séquito; un Rasgo racial mayor gratuito; y un objeto mágico de la rareza de su NA, con sus bonos ya sumados.'));
     const ids = cr().rasgos.map(r => r.id);
     const eco = ids.includes('accion_de_jefe') ? 'Acción de Jefe' : ids.includes('turno_doble') ? 'Turno Doble' : '';
     b.appendChild(el('p', eco ? 'dir-nota dir-ok' : 'dir-aviso', eco ? `Responde entre los turnos del grupo con ${eco}.` : 'Sin Acción de Jefe ni Turno Doble: añade una en la Biblioteca (Mando y jefes) o dale un séquito.'));
@@ -281,7 +281,7 @@
     const s2 = el('div', 'wiz-sub');
     const ta = document.createElement('textarea');
     ta.value = cr().equipo || ''; ta.style.minHeight = '64px';
-    ta.placeholder = `Objeto ${RAREZA(S.na)}: +bono al ataque, a la CD, a la Armadura o a la Guardia; daño de energía; Resistencia; o atravesar una defensa.`;
+    ta.placeholder = `Objeto ${RAREZA(S.na)}: +bono al ataque, a la CD (desde Raro), a la Armadura o a la Guardia; daño de energía; Resistencia; o atravesar una defensa.`;
     ta.setAttribute('aria-label', 'Su objeto mágico');
     ta.addEventListener('input', () => { cr().equipo = ta.value; });
     s2.appendChild(app._campo('Su objeto mágico', ta, RAREZA(S.na)));
@@ -297,6 +297,7 @@
     if (S.jefe) partes.push(`jefe +${S.jefeEnc}`);
     if (S.area && S.area >= S.quita) partes.push(`Aptitud de área +${S.area}`);
     else if (S.quita) partes.push(`Aptitud que quita turnos +${S.quita}`);
+    if (S.cura) partes.push(`se cura cada turno +${S.cura}`);
     if (S.otrosEnc) partes.push(`sus Rasgos +${S.otrosEnc}`);
     if (S.tam.naEnc) partes.push(`tamaño +${S.tam.naEnc}`);
     if (S.axiomas) partes.push('Axiomas +1');
