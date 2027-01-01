@@ -105,7 +105,7 @@ Emboscadora Nata. Espera enterrado en las tumbas recientes. En la primera ronda 
 Protección. Agua bendita bebida antes del combate o un amuleto consagrado: Ventaja en la Salvación. Los elfos son inmunes a la parálisis.
 Señal. Tumbas abiertas desde dentro; huesos partidos a lo largo.
 Contexto táctico. Derriba y se ceba. Un personaje en el suelo junto a un ghoul pierde un turno levantándose y sufre dos ataques con Ventaja; el grupo tiene que decidir quién se queda a su lado.
-#Heading3 Búho-oso (NA 3)
+#Heading3 Ululante (NA 3)
 Bestia · Grande · Arrollador · PV 79 · Guardia 11 · Armadura 1 · Velocidad 30 pies · Iniciativa −2 · Ataque +7 · Daño 4d6+2 Cortante (garras) · PA 3 · CD 16 · Moral 17
 FUE +4 · DES −2 · CON +3 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: FUE +7, CON +6
 (Visión en la Oscuridad: ve a 120 pies.)
@@ -115,7 +115,7 @@ Rugido Aterrador. 1 PA · Ud6: el chillido. Cada criatura a 30 pies que pueda o�
 Nunca Desprevenida. Gira la cabeza por completo: nadie lo deja Desprevenido por acercarse por la espalda.
 Fotosensible. En luz brillante, Desventaja en ataques y Percepción.
 Protección. Un escudo plantado da Ventaja contra el abrazo. Cera en los oídos da Ventaja contra el chillido, a cambio de quedar Ensordecido mientras se lleve.
-Edad. Búho-oso joven (NA 1). Mediano · Guardia 10 · Armadura 0 · PV 45 · Iniciativa −2 · Garras +4, 3d6+3 Cortante · CD 12 · Salvaciones FUE +4, CON +4 · FUE +2, DES −2, CON +2. Tiene el abrazo y los ojos de búho, con su propia CD; todavía no tiene ni el pico ni el chillido.
+Edad. Ululante joven (NA 1). Mediano · Guardia 10 · Armadura 0 · PV 45 · Iniciativa −2 · Garras +4, 3d6+3 Cortante · CD 12 · Salvaciones FUE +4, CON +4 · FUE +2, DES −2, CON +2. Tiene el abrazo y los ojos de la noche, con su propia CD; todavía no tiene ni el pico ni el chillido.
 Contexto táctico. Guarda un nido, no un territorio. Quien queda Apresado pierde su Armadura contra el pico: hay que romper la presa ya. No persigue a quien se aleja del nido sin darle la espalda.
 #Heading3 Fuego Fatuo (NA 3)
 Espíritu · Diminuto · Represor · PV 61 · Guardia 14 · Armadura 1 · Velocidad 30 pies · Iniciativa +1 · Ataque +4 · Daño 3d6−1 Rayo (toque) · PA 3 · CD 15 · Moral 17
@@ -158,7 +158,7 @@ Contexto táctico. El primer golpe es el peor. Después, el personaje pegado al 
 Humanoide · Mediano · Hostigador · PV 66 · Guardia 16 · Armadura 2 · Velocidad 40 pies · Iniciativa +3 · Ataque +6 · Daño 3d6+3 Contundente (cadena de hierro frío) · PA 3 · CD 16 · Moral 15
 FUE +3 · DES +3 · CON −2 · INT +1 · SAB +1 · CAR +1 · Salvaciones fuertes: DES +6, FUE +6
 Alcance Largo (especie). La cadena alcanza a 10 pies, así que un Paso Táctico no basta para librarse de él.
-La Mordaza (especie, definitoria). 1 PA: Después de impactar a una criatura en ese turno, Salvación DES CD 16 o el hierro se cierra sobre su boca. Sin voz no puede usar Axiomas, salvo los de Psiónica. Lleva tres.
+La Mordaza (especie, definitoria). 1 PA: Después de impactar a una criatura en ese turno, Salvación DES CD 16 o el hierro se cierra sobre su boca. Sin voz no puede usar Axiomas, salvo los de Psiónica y Herencia. Lleva tres.
 Sentir Axiomas. Percibe el uso de cualquier Axioma a 120 pies y de dónde procede, y tiene Ventaja en su primer ataque contra quien lo usó.
 Protección. Un aliado adyacente quita la mordaza con 1 PA, o la propia víctima con 2 PA.
 Encuentro. Cuenta como NA 4 al calcular el encuentro. Contra un grupo con dos o más magos, súmale 1.
@@ -289,7 +289,7 @@ Contexto táctico. Tiene un nombre en la lista y no se detiene hasta tacharlo. E
 #Heading3 Exarca del Silencio (NA 6)
 Humanoide · Mediano · Represor · PV 111 · Guardia 15 · Armadura 3 · Velocidad 30 pies · Iniciativa +1 · Ataque +5 · Daño 4d6−2 Contundente (maza de plomo) · PA 3 · CD 19 · Moral 17
 FUE +1 · DES +1 · CON +1 · INT +4 · SAB +4 · CAR +1 · Salvaciones fuertes: INT +8, SAB +8
-() Represión (3 PA): Conmocionada (Salvación SAB, Ud4).
+() Represión (1 PA, a 30 pies en lugar de 10): Conmocionada (Salvación SAB, Ud4).
 Uso de Axiomas (especie). Conoce seis Axiomas de hasta Nivel 6: Disipación, Esfera de Silencio, Campo Antimagia, Mente Rota, Romper Cadenas y Vista Arcana; CD 19, Reserva 30, Esfuerzo hasta 1.
 La Anulación (especie, definitoria). Reacción y 3 de Reserva: cuando alguien a 60 pies usa un Axioma, tira 1d20+8 contra 10 + el Nivel del Axioma. Si lo consigue, el Axioma falla y ella recupera 2 de Reserva.
 Derecho a Juicio. El Edicto la obliga a escuchar a quien lo pida en voz alta y suelte las armas. Quien demuestre que nunca dañó a un inocente con su magia se marcha vivo, con el expediente cerrado. Ella pregunta, y sabe si le mienten.
@@ -549,7 +549,7 @@ Protección. Subir hasta el núcleo; Rayo; dispersarse contra su Tormenta.
 Encuentro. Cuenta como NA 21 al calcular el encuentro: 17 como jefe, 20 por su tormenta y 21 por su tamaño.
 Señal. El suelo tiembla a intervalos regulares; una ciudad entera evacuada sin explicación.
 Contexto táctico. No se puede vencer desde fuera. El grupo tiene que subir por su cuerpo hasta el núcleo, o esperar a que la Sobrecarga lo deje a la vista, y salir antes de que la autodestrucción lo alcance.
-#Heading3 Seraph (NA 15)
+#Heading3 Serafín Mayor (NA 15)
 Extraplanar · Enorme · Represor · Jefe · PV 600 · Guardia 19 · Armadura 7 · Velocidad 30 pies, vuelo 120 pies · Iniciativa +2 · Ataque +12 · Daño 5d6+10 y 4d6+10 Radiante y Fuego (llama) · PA 6 · CD 29 · Moral —
 FUE +5 · DES +2 · CON +4 · INT +3 · SAB +7 · CAR +7 · Salvaciones fuertes: SAB +14, CAR +14
 (Telepatía; Inmune a Fuego y Radiante.) Jefe: PV ×2. Represión (3 PA): Aterrado (Salvación SAB, Ud4).
@@ -560,7 +560,7 @@ La Brasa. 3 PA · 1/combate: toca los labios de una criatura. Si es mortal, Salv
 Uso de Axiomas. Conoce catorce Axiomas de Divinidad de hasta Nivel 9: Palabra Sagrada, Aura Sagrada, Llama del Juicio, Tormenta de la Ira, Intervención Divina, Suelo Sagrado, Sello Sagrado, Muro de Espadas, Plegaria Imparable, Exorcismo, Golpe Flamígero, Curación, Resurrección y Vínculo Vital; CD 29 (30 con su Símbolo), Reserva 75, Esfuerzo hasta 4 (jefe).
 Acción de Jefe. Al final del turno de cada personaje, gasta 1 PA de su siguiente turno (máx. 2 por ronda).
 Resistencia Legendaria. Ud6: cuando falla una Salvación, puede superarla igualmente.
-Victoria Alternativa. Vino a quemar algo —un pacto, un nombre, una mentira, un objeto—. Si el grupo se lo entrega o lo destruye ante él, el combate termina y se retira.
+Victoria Alternativa. Vino a quemar algo, sea un pacto, un nombre, una mentira o un objeto. Si el grupo se lo entrega o lo destruye ante él, el combate termina y se retira.
 Visión Verdadera. Ve a través de ilusiones, invisibilidad y cambios de forma hasta 60 pies.
 Nunca Desprevenida. Nunca está Desprevenido.
 Pavor. Aura de 30 pies: la primera vez que una criatura entra o empieza su turno dentro, Salvación SAB CD 29 o queda Aterrada mientras siga dentro.
@@ -570,22 +570,22 @@ Sacudirse. Al inicio de su turno se sacude el estado más reciente.
 Encuentro. Cuenta como NA 23 al calcular el encuentro: 15, 19 como jefe, 21 por su aura, 22 por su tamaño y 23 por sus Axiomas.
 Contexto táctico. Ningún grupo de Nivel 10 puede vencerlo en combate: es una amenaza del Horizonte de Leyenda, o una escena que se resuelve descubriendo qué vino a quemar.
 #Heading2 Hordas y enjambres
-#Heading3 Colmena Xenomorfa (NA 7)
-Banda de 8 xenos (NA 3) · NA efectivo 7
-Monstruosidad · Mediano · Hostigador · PV 93 · Guardia 18 · Armadura 3 · Velocidad 40 pies · Iniciativa +4 · Ataque +8 · Daño 3d6+3 y 2d6+3 Perforante (garras y colas) · PA 4 · CD 19 · Moral —
+#Heading3 Camada Vítrea (NA 7)
+Banda de 8 vítreos (NA 3) · NA efectivo 7
+Monstruosidad · Mediano · Hostigador · PV 93 · Guardia 18 · Armadura 3 · Velocidad 40 pies · Iniciativa +4 · Ataque +8 · Daño 3d6+3 y 2d6+3 Perforante (garras y aguijones) · PA 4 · CD 19 · Moral —
 FUE +4 · DES +4 · CON −2 · INT +1 · SAB +1 · CAR +1 · Salvaciones fuertes: DES +8, FUE +8
-Colmena. Mientras viva la reina, no tiran Moral y comparten lo que perciben.
-Olor de la Sangre (especie). Perciben a las criaturas heridas a 120 pies, aunque estén ocultas o sean Invisibles.
+Colmena. Mientras viva la madre (Guardia 11, Armadura 1, PV 57; no ataca ni se mueve), no tiran Moral y comparten lo que perciben.
+Olor de la Sangre (especie). Perciben a las criaturas heridas a 120 pies, ocultas o Invisibles.
 Trepadora. Trepan a su velocidad por muros y techos.
-Sangre Ácida (especie, definitoria). Quien les hace daño Cortante o Perforante cuerpo a cuerpo recibe 1d6 de Ácido.
+Esquirlas (especie, definitoria). Quien les hace daño Contundente o Cortante cuerpo a cuerpo recibe 1d6 Cortante: saltan en pedazos afilados.
 Horda: un solo turno; el doble de daño de los efectos de área; a mitad de vida se divide en dos hordas de NA 5, con la mitad de los PV y de los dados que le queden; su daño baja un dado por cada cuarto de PV perdido.
 Emboscadora Nata. En la primera ronda, sus ataques contra criaturas Desprevenidas suman el daño base otra vez.
 Rodear. Se cuelan entre el grupo sin provocar Ataques de Oportunidad.
-Aguijón Venenoso. Su cola envenena: Salvación CON CD 19 o Envenenado (Ud8).
-Arrastrar. Arrastran a quien tienen Apresado a toda su velocidad, hacia el nido.
-Protección. Armas a distancia o armas que no importe perder, por su Sangre Ácida. Matar a la reina.
-Señal. Conductos de ventilación con marcas de ácido; los sensores de movimiento marcan una sola señal muy grande.
-Contexto táctico. Parece un enemigo y son ocho. Llegan por el techo, rodean y se separan en dos cuando se les hiere. Matar a la reina es la única forma de que dejen de coordinarse.
+Aguijón Venenoso. Su aguijón envenena: Salvación CON CD 19 o Envenenado (Ud8).
+Arrastrar. Arrastran a su presa sin perder velocidad.
+Protección. Armas a distancia o Perforantes, por sus Esquirlas. Matar a la madre.
+Señal. Arañazos paralelos en los conductos; una sola señal muy grande en los sensores; un tintineo leve que calla cuando te detienes.
+Contexto táctico. Parece un enemigo y son ocho. Llegan por el techo, rodean y se separan en dos cuando se les hiere. Si la madre muere, se dispersan.
 #Heading3 Enjambre de Nanitos (NA 3)
 Grupo de 6 nubes diminutas (NA 1) · NA efectivo 3
 Máquina · Diminuto · Sin Rol · PV 75 · Guardia 14 · Armadura 1 · Velocidad 30 pies · Iniciativa +1 · Ataque +4 · Daño 3d6−1 Energía · PA 3 · CD 15 · Moral —
@@ -625,6 +625,13 @@ La Embestida (✦, 2 PA, 1/ronda; especie): si se ha movido 20 pies en línea re
 El Golpe Bajo ([t_disparador]): una vez por ronda, su impacto deja Derribado al objetivo.
 No Sabe Morir ([t_pasivo]): la primera vez en cada combate que llega a 0 PV, queda en 1 PV.
 Contexto táctico. Apartarse de su línea o ponerle un árbol delante vale más que cualquier escudo. Solo ataca cuando se siente acorralado o hay crías cerca, que es casi siempre.
+#Heading2 Cocodrilo de Marisma (NA 1)
+Rol: Arrollador · Mediano · PV 45 · Guardia 10 · Armadura 2 · Velocidad 20 pies / Nadar 40 pies · Iniciativa −2 · Ataque +4 · Daño 3d6+3 Perforante · CD 12 · Moral 13
+Atributos: FUE +2 · DES −2 · CON +2 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: FUE +4, CON +4
+No Suelta ([t_disparador], especie): su mordisco deja Apresado al objetivo (Salvación FUE o DES CD 12). Solo sujeta a uno, y mientras lo tiene no muerde a nadie más.
+Al Fondo ([t_pasivo]): arrastra a su presa a toda su velocidad, sin provocar Ataques de Oportunidad. Él aguanta una hora bajo el agua; su presa, lo que le dure el aire.
+Parece un Tronco ([t_pasivo]): quieto en el agua, no se le distingue de uno: quien no lo descubra antes está Desprevenido ante su primer mordisco.
+Contexto táctico. En tierra se cansa enseguida: subir a una roca o correr cuesta arriba basta para dejarlo atrás. Si la presa le hace daño, la suelta y se hunde.
 #Heading2 Pantera de los Riscos (NA 1)
 Rol: Acechador · Mediano · PV 42 · Guardia 14 · Armadura 0 · Velocidad 30 pies / Trepar 30 pies · Iniciativa +2 · Ataque +4 · Daño 2d6+3 Cortante · CD 12 · Moral 11
 Atributos: FUE +2 · DES +2 · CON +0 · INT −2 · SAB +0 · CAR +0 · Salvaciones fuertes: DES +4, FUE +4

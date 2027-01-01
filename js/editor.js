@@ -13,7 +13,7 @@ Object.assign(app, {
   /* [clave en DB, rótulo]. `rasgos` es la única agrupada (familia → lista). */
   DB_CATS: [
     ['Amenazas', [['na', 'Valores por NA'], ['roles', 'Roles'], ['tamanos', 'Tamaños'], ['hordas', 'Hordas'], ['tipos', 'Tipos de criatura'],
-                  ['rasgos', 'Biblioteca'], ['familias', 'Familias'], ['habilidades', 'Habilidades'], ['plantillas', 'Plantillas'], ['estados', 'Estados']]],
+                  ['rasgos', 'Biblioteca'], ['familias', 'Familias'], ['habilidades', 'Habilidades'], ['inteligencias', 'Inteligencia'], ['plantillas', 'Plantillas'], ['estados', 'Estados']]],
     ['Mesa', [['encuentros', 'NA del encuentro'], ['riqueza', 'Riqueza por nivel'], ['rarezas', 'Rarezas'], ['propiedades', 'Propiedades'],
               ['maldiciones', 'Maldiciones'], ['focos', 'Focos'], ['modulos', 'Módulos'], ['costes', 'Costes'],
               ['etiquetas', 'Etiquetas de Zona'], ['peligros', 'Peligros'], ['faccionesEj', 'Facciones'], ['accionesFaccion', 'Acciones de Facción']]],
@@ -23,7 +23,7 @@ Object.assign(app, {
     name: 'Nombre', txt: 'Texto', id: 'Identificador', tipo: 'Tipo', peso: 'Potencial', coste: 'Coste', frec: 'Frecuencia', pide: 'Dato que pide',
     multi: 'Se puede tomar varias veces', mod: 'Modificadores a la ficha', pv: 'PV', g: 'Guardia', a: 'Armadura', atk: 'Ataque', dano: 'Daño',
     pa: 'PA', sf: 'Salvación fuerte', sd: 'Salvación débil', cd: 'CD', etiqueta: 'Etiqueta', hab: 'Capacidad',
-    habTipo: 'Tipo de la capacidad', habCoste: 'Coste de la capacidad', habTxt: 'Texto de la capacidad', habs: 'Habilidades', attrs: 'Atributos (el mejor)', esp: 'Especializada', pb: 'Competencia (PB)', ajuste: 'Ajuste del daño', narrativa: 'De especie de narrativa (gratis)', area: 'Daño en área (sube el NA de encuentro)', fuerteExtra: 'Atributo Fuerte por su tipo', alientoGratis: 'Su Aliento es gratis', fuerte: 'Atributo Fuerte', normal: 'Atributo Normal', debil: 'Atributo Débil', vel: 'Velocidad',
+    habTipo: 'Tipo de la capacidad', habCoste: 'Coste de la capacidad', habTxt: 'Texto de la capacidad', habs: 'Habilidades', imita: 'Axioma que puede imitar', imitaCd: 'CD del Axioma que imita', attrs: 'Atributos (el mejor)', esp: 'Especializada', pb: 'Competencia (PB)', ajuste: 'Ajuste del daño', narrativa: 'De especie de narrativa (gratis)', area: 'Daño en área (sube el NA de encuentro)', fuerteExtra: 'Atributo Fuerte por su tipo', alientoGratis: 'Su Aliento es gratis', fuerte: 'Atributo Fuerte', normal: 'Atributo Normal', debil: 'Atributo Débil', vel: 'Velocidad',
     ini: 'Iniciativa', esbirro: 'Es esbirro', ej: 'Ejemplos', fue: 'FUE (número, o D = Débil)', des: 'DES (número, o D = Débil)', con: 'CON (número, o D = Débil)', atrTxt: 'Atributos (texto)', naEnc: 'NA que suma al encuentro', alcance: 'Alcance', espacio: 'Espacio', fuertes: 'Atributos Fuertes', debiles: 'Atributos Débiles', danoDados: 'Dados de daño extra', atrDeb: 'Atributos Débiles (texto)',
     deb: 'Debilidad coherente', gratis: 'Rasgos gratuitos', elige: 'Rasgos a elegir', exige: 'Rasgos obligatorios', fuertesDef: 'Fuertes del tipo', fuertesTxt: 'Fuertes (texto del Manual)', clave: 'Atributo clave', claveAlt: 'Clave alternativa', afin: 'Fuerte que conserva si la clave sustituye a otro', marea: 'Registro Planetario',
     noMoral: 'No tira Moral', tamMin: 'Tamaño mínimo', gratisFam: 'Rasgo gratuito de una familia', equipo: 'Lleva equipo', naTxt: 'NA (texto)',

@@ -143,7 +143,7 @@ for frase in ['ROW: | Ataque | PB + el mayor de FUE o DES; a distancia, DES',
               # 27-12-2026: la Moral es el temple de la criatura; Esfuerzo y fallo grave
               'ROW: | Moral | Según su temple: 9, 11, 13, 15, 17 o 19 | 17',
               '9 si huye a la primera, 11 si es cobarde, 13 si es corriente, 15 si es firme, 17 si es feroz y 19 si casi nunca cede',
-              'No la tira lo que carece de mente o de miedo —constructos, máquinas, cienos, no-muertos sin mente—',
+              'No la tira lo que carece de mente o de miedo (constructos, máquinas, cienos, no-muertos sin mente)',
               'Su Límite es 1 hasta NA 6, 2 de NA 7 a 12 y 3 desde NA 13; un jefe, uno más. Cada uno da +4 al daño, +2 a la tirada o a la CD (solo una vez), un objetivo más si la Aptitud elige objetivos, el doble de alcance o un escalón más de duración',
               'Fallo grave. Quien falla por 5 o más la Salvación contra una Aptitud definitoria o de área sufre algo peor',
               'Una criatura de NA 0 tiene 1–4 PV']:
@@ -810,6 +810,7 @@ CUSTOM_PESO = {
     # 28-12-2026. La Anulación y La Corte salen de sus Talentos: no gastan Potencial
     'El Abrazo': ('Modificador', 1), 'El Pico': ('Modificador', 1), 'La Mordaza': ('Aptitud', 2), 'La Anulación': ('Reacción', 0),
     'Derecho a Juicio': ('Debilidad', 0), 'La Muerte que Llama': ('Rasgo', 0), 'La Corte': ('Aptitud', 0), 'Anillo de Sangre Antigua': ('Modificador', 0),   # 30-12-2026
+    'Esquirlas': ('Rasgo', 1),   # 01-01-2027
 }
 # Las que cuentan como Aptitud de área en su línea «Encuentro»
 CUSTOM_AREA = {'Prohibición', 'Fuego que Purifica', 'Explosión Mental', 'Tormenta Personal', 'Lanzamiento de Rayo', 'Orbe Infernal'}
@@ -965,7 +966,7 @@ M = M_ACTUAL
 VEL_NOTA = {'dron_centinela': ('vuelo', '30 pies'), 'fuego_fatuo': ('vuelo', '30 pies'), 'arpia': ('vuelo', '40 pies'),
             'manticora': ('vuelo', '50 pies'), 'elemental_de_tormenta': ('vuelo', '60 pies'),
             'serafin_ceniciento': ('vuelo', '60 pies'), 'dragon_rojo_adulto': ('vuelo', '80 pies'),
-            'deva': ('vuelo', '90 pies'), 'arconte': ('vuelo', '60 pies'), 'seraph': ('vuelo', '120 pies')}
+            'deva': ('vuelo', '90 pies'), 'arconte': ('vuelo', '60 pies'), 'serafin_mayor': ('vuelo', '120 pies')}
 for k, (rid, nota) in VEL_NOTA.items():
     for r in BEST[k]['rasgos']:
         if r.get('id') == rid: r['nota'] = nota
@@ -974,7 +975,7 @@ for k, (rid, nota) in VEL_NOTA.items():
 GUIA_TT = {  # el tipo no viene en la Guía: se asigna por lo que la criatura es (el tamaño, sí, y se comprueba)
     'Lobo': ('bestia', 'mediano'), 'Esqueleto': ('no_muerto', 'mediano'), 'Zombi': ('no_muerto', 'mediano'),
     'Orco': ('humanoide', 'mediano'), 'Oso Pardo': ('bestia', 'grande'), 'Uthoggal': ('aberracion', 'grande'),
-    'Halcón de Caza': ('bestia', 'pequeno'), 'Jabalí de Colmillo Largo': ('bestia', 'mediano'), 'Pantera de los Riscos': ('bestia', 'mediano'), 'Perro de Guerra': ('bestia', 'mediano'),
+    'Halcón de Caza': ('bestia', 'pequeno'), 'Jabalí de Colmillo Largo': ('bestia', 'mediano'), 'Pantera de los Riscos': ('bestia', 'mediano'), 'Perro de Guerra': ('bestia', 'mediano'), 'Cocodrilo de Marisma': ('bestia', 'mediano'),
     'Gigante de la Tormenta': ('gigante', 'enorme'), 'Licántropo / Hombre Lobo': ('monstruosidad', 'mediano'),
     'Caballero de la Muerte': ('no_muerto', 'mediano'), 'Jefe de Tribu': ('humanoide', 'mediano'),
     'Acólito de la Ceniza': ('humanoide', 'mediano'), 'Batidor': ('humanoide', 'mediano'), 'Enjambre de Ratas': ('bestia', 'diminuto'),
@@ -1041,6 +1042,13 @@ while j < i1:
 G = G_ACTUAL
 
 
+# La escala de Inteligencia (Cap. 1): cómo se comporta cada escalón
+i = find(M, 'ROW: | Inteligencia | Cómo se comporta')
+rows, _ = rows_from(M, i)
+INTEL = {slug(r[0]): {'name': r[0], 'txt': r[1]} for r in rows[1:]}
+assert len(INTEL) == 7, list(INTEL)
+
+
 # ──────────── Bestiario tal como lo escriben hoy el Manual y la Guía ────────────
 # Desde el 24-10-2026 (01:35) cada criatura abre con una frase y una tabla
 # (Rareza, Número, En su guarida, Botín, Inteligencia, Tamaño y tipo, NA y Rol,
@@ -1071,7 +1079,10 @@ def leer_actual(L, i0, i1, nivel, fuente):
         c['botin'] = botin
         datos = [rareza, 'Número: ' + numero]
         if guarida != '—': datos.append('En su guarida: ' + guarida)
-        datos.append('Inteligencia: ' + intel[0].lower() + intel[1:])
+        # «Media, muy astuta» → el escalón y su matiz (01-01-2027)
+        mi = re.match(r'(\w+)(?:[,;:] (.+))?$', intel)
+        assert slug(mi.group(1)) in INTEL, (nombre, intel)
+        c['intel'] = mi.group(1); c['intelNota'] = mi.group(2) or ''
         datos.append('Moral: ' + moral)
         mm = re.match(r'\d+', moral)
         if (int(mm.group(0)) if mm else None) != c['impreso']['moral']: errores.append((nombre, 'Moral impresa cambia', c['impreso']['moral'], moral))
@@ -1125,7 +1136,7 @@ def leer_actual(L, i0, i1, nivel, fuente):
             if not e or int(e[-1]) != imp['enc']:
                 errores.append((nombre, 'línea «Encuentro» cambia', imp['enc'], resto[ienc][:80]))
         # La descripción es el párrafo anterior; el Uthoggal trae dos (los demás párrafos
-        # llevan título), y el Búho-oso pone detrás la ficha de su cría (28-12-2026)
+        # llevan título), y el Ululante pone detrás la ficha de su cría (28-12-2026)
         nd = min(x for x in (isen, ienc) if x is not None) - 1
         if re.match(r'[^.]+ \(NA \d+\)\. ', resto[nd]): nd -= 1
         desc = resto[nd]
@@ -1165,13 +1176,18 @@ for r, g in zip(rows[1:], guia[1:]):
     casillas = [[int(n) for n in x.rstrip('+').split('–')] for x in r[1:5]]
     # La Guía da las mismas casillas y dos criaturas iguales, tres NA por debajo
     assert [x.split(' o ')[0] for x in g[1:5]] == ['NA ' + x for x in r[1:5]], (r, g)
-    assert [x.split('2×NA ')[1] for x in g[1:5]] == [f'{a - 3}–{b - 3}' for a, b in casillas], (r, g)
+    assert [x.split('2×NA ')[1] for x in g[1:5]] == [f'{a - 3}–{b - 3}' if a > 3 else f'{b - 3}' for a, b in casillas], (r, g)
     for i, nv in enumerate(niveles):   # «con dos números, el primero es para el Nivel menor de la fila»
         f, e, p, m = [c[i] for c in casillas]
         assert [f, e, p, m] == [nv + 2, nv + 4, nv + 5, nv + 6], (nv, f, e, p, m)
         ENC[str(nv)] = {'name': f'Nivel {nv}', 'f': f, 'e': e, 'p': p, 'm': m}
 assert list(ENC) == [str(n) for n in range(1, 11)], list(ENC)
-find(M, 'Con cinco personajes, suma 1 a cada casilla; con seis, suma 2. Con tres, resta 1; con dos, resta 3, salvo que uses el Filo del Protagonista')
+find(M, 'Con cinco personajes, suma 1 a cada casilla; con seis, suma 2. Con tres, resta 1; con dos, 3. Si usas el Filo del Protagonista (Guía del Director, Cap. 15), resta 1 con dos personajes y 4 con uno')
+find(M, 'Usa el último escalón al que llegues; por debajo de 1½, no sumes nada')
+find(M, 'Ni el Turno Doble ni la Acción de Jefe cuentan para el límite de una pieza de Potencial 3 por debajo de NA 5')
+find(M, 'El daño base es el dado de daño de ese NA, sin el ajuste ni el modificador')
+find(G, '(−2 en zonas de NA 0–3, ninguno en NA 4–6 y +2 desde NA 7; menos de 1 cuenta como 1)')
+find(G, 'Un Activo suma 1 a la tirada de la acción en la que encaje')
 find(M, 'Con jugadores que empiezan, baja un escalón')
 # Nada dice de un personaje solo sin el Filo: siguiendo la serie, se le restan 5.
 GRUPO_AJUSTE = {'1': -5, '2': -3, '3': -1, '4': 0, '5': 1, '6': 2}
@@ -1202,6 +1218,12 @@ i = find(G, 'ROW: | Resultado | Rareza')
 res, _ = rows_from(G, i)
 i = find(G, 'ROW: | Rareza | Nivel apropiado | Ataque')
 tec, _ = rows_from(G, i)
+i = find(G, 'ROW: | Rareza | Axioma que imita | CD')
+imi, _ = rows_from(G, i)
+IMITA = {r[0]: (r[1], int(r[2])) for r in imi[1:]}
+assert list(IMITA) == ['Infrecuente', 'Raro', 'Muy Raro', 'Legendario'], IMITA
+find(G, 'Tira su Ud6 tras cada uso; en Agotado no funciona hasta que pase un Descanso Largo')
+find(G, 'El grupo tiene una Reputación de −5 a +5 con cada Facción')
 D6 = {r[1]: r[0] for r in res[1:]}
 TECHO = {r[0]: r for r in tec[1:]}
 PROPS_N = {'Común': 0, 'Infrecuente': 1, 'Raro': 2, 'Muy Raro': 3, 'Legendario': 4, 'Artefacto Único': 5}
@@ -1209,6 +1231,7 @@ RAREZAS = {}
 for nombre, na, sint, nivel in req[1:]:
     t = TECHO.get(nombre)
     e = {'name': nombre, 'd6': D6[nombre], 'na': na, 'sintonia': sint, 'nivel': nivel, 'props': PROPS_N[nombre]}
+    if nombre in IMITA: e['imita'], e['imitaCd'] = IMITA[nombre]
     if t:
         e.update({'atk': t[2], 'def': t[3], 'cd': t[4], 'dano': t[5], 'precio': t[6]})
     else:
@@ -1289,9 +1312,9 @@ for nombre in ['Encantado', 'Ensordecido', 'Maldito', 'Petrificado', 'Dominado',
     txt = ln[len(nombre) + 2].upper() + ln[len(nombre) + 3:]
     mud = re.search(r'(Ud\d+) por defecto', txt)
     ESTADOS[slug(nombre)] = {'name': nombre, 'ud': mud.group(1) if mud else '', 'txt': txt}
-ln = MB[find(MB, 'Mientras está Derribado: ')]
+ln = MB[find(MB, 'Derribado: Desventaja en tus ataques')]
 ESTADOS['derribado'] = {'name': 'Derribado', 'ud': '',
-                        'txt': re.search(r'Mientras está Derribado: ([^.]+\.)', ln).group(1)}
+                        'txt': ln[len('Derribado: '):]}
 ln = MB[find(MB, 'Desprevenido — ')]
 ESTADOS['desprevenido'] = {'name': 'Desprevenido', 'ud': '', 'txt': ln[len('Desprevenido — '):]}
 assert {'sangrado', 'desgarro', 'trauma', 'envenenado', 'ignicion', 'ralentizado', 'aturdido', 'conmocionado', 'cegado',
@@ -1303,7 +1326,7 @@ TABLAS['danos'] = {'name': 'Tipos de daño', 'filas': DANOS}
 
 DB = {
     'na': NA, 'roles': ROLES, 'tamanos': TAM, 'hordas': HORDAS, 'tipos': TIPOS, 'familias': FAM, 'rasgos': RASGOS,
-    'habilidades': HABILIDADES, 'plantillas': PLANT, 'peligros': PELIGROS, 'bestiario': BEST, 'tablas': TABLAS,
+    'habilidades': HABILIDADES, 'inteligencias': INTEL, 'plantillas': PLANT, 'peligros': PELIGROS, 'bestiario': BEST, 'tablas': TABLAS,
     'encuentros': ENC, 'grupoAjuste': GRUPO_AJUSTE,
     'riqueza': RIQUEZA, 'costes': COSTES, 'rarezas': RAREZAS, 'propiedades': PROPS,
     'maldiciones': MALD, 'focos': FOCOS, 'modulos': MODULOS,

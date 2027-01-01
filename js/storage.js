@@ -21,7 +21,7 @@
 const STORAGE = {
   SCHEMA_VERSION: 2,
   /** Bump when DEFAULT_DB rules data changes so cached rules refresh automatically. */
-  RULES_DATA_VERSION: 'v1-monstruos-guia-r29',
+  RULES_DATA_VERSION: 'v1-monstruos-guia-r31',
   KEYS: {
     rules:          'ssd_rules',
     rulesVer:       'ssd_rules_ver',
@@ -39,6 +39,18 @@ const STORAGE = {
   _idb: null,          // conexión abierta, o null si se usa localStorage
   _mem: {},            // copia en memoria de las claves GRANDES
   _cola: Promise.resolve(),
+  /* Copia de salida de la Mesa. Al cerrar la app, IndexedDB aborta lo que
+     tenga a medias; localStorage escribe en el acto. Se recupera al abrir y
+     se borra en cuanto IndexedDB confirma la última escritura. */
+  COPIA_MESA: 'ssd_mesa_salida',
+  _mesaVuelo: 0,       // escrituras de la Mesa sin confirmar
+  _quitarCopiaMesa() { try { localStorage.removeItem(this.COPIA_MESA); } catch (e) { /* nada */ } },
+  copiarMesaAlSalir() {
+    if (!this._idb || !this._mesaVuelo) return;
+    const m = this._mem[this.KEYS.mesa];
+    if (m === undefined) { this._quitarCopiaMesa(); return; }
+    try { localStorage.setItem(this.COPIA_MESA, JSON.stringify(m)); } catch (e) { /* sin sitio: queda la escritura normal */ }
+  },
   /** Lo llama la app para avisar si una escritura en segundo plano falla. */
   alFallarEscritura: null,
 
@@ -73,7 +85,11 @@ const STORAGE = {
   /** Escribe (o borra, con v === undefined) en segundo plano, en orden. */
   _persistir(k, v) {
     if (!this._idb) return;
+    const esMesa = k === this.KEYS.mesa;
+    if (esMesa) this._mesaVuelo++;
     this._cola = this._cola.then(() => this._tx('readwrite', st => { v === undefined ? st.delete(k) : st.put(v, k); }))
+      .then(() => { if (esMesa && this._mesaVuelo === 1) this._quitarCopiaMesa(); })
+      .finally(() => { if (esMesa) this._mesaVuelo--; })
       .catch(err => { try { this.alFallarEscritura && this.alFallarEscritura(err); } catch (e) { /* sin aviso */ } });
   },
 
@@ -96,6 +112,9 @@ const STORAGE = {
           if (v !== null) { this._mem[k] = v; aMigrar[k] = v; }
         }
       });
+      let copia = null;
+      try { copia = JSON.parse(localStorage.getItem(this.COPIA_MESA)); } catch (e) { /* ilegible: se descarta */ }
+      if (copia && typeof copia === 'object' && !Array.isArray(copia)) this._mem[this.KEYS.mesa] = aMigrar[this.KEYS.mesa] = copia;
       const claves = Object.keys(aMigrar);
       if (claves.length) {
         await this._tx('readwrite', st => { claves.forEach(k => st.put(aMigrar[k], k)); });
@@ -105,6 +124,7 @@ const STORAGE = {
       if (this._rendido) { try { this._idb.close(); } catch (e) { /* nada */ } this._idb = null; this._mem = {}; return false; }
       // Ya a salvo en IndexedDB: se libera localStorage
       this.GRANDES.forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* nada */ } });
+      this._quitarCopiaMesa();
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* opcional */ }
     } catch (err) {
       this._idb = null;   // fallback: localStorage, como antes de v58

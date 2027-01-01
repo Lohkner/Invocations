@@ -240,7 +240,7 @@
   /* ── Paso 8 · Potencial ───────────────────────────────────────── */
   function pasoPotencial(b) {
     const S = app.calcCr(cr());
-    b.appendChild(el('p', 'wiz-hint', 'Gasta el Potencial de su NA: primero lo que sostiene la idea, después lo que la hace jugable (movilidad, defensa) y, si quieres que el grupo descubra algo, una Debilidad. Por debajo de NA 5, una sola pieza de Potencial 3. Puedes pasarte: cada 2 de exceso suben 1 su NA de encuentro.'));
+    b.appendChild(el('p', 'wiz-hint', 'Gasta el Potencial de su NA: primero lo que sostiene la idea, después lo que la hace jugable (movilidad, defensa) y, si quieres que el grupo descubra algo, una Debilidad. Por debajo de NA 5, una sola pieza de Potencial 3 (el Turno Doble y la Acción de Jefe no cuentan). Puedes pasarte: cada 2 de exceso suben 1 su NA de encuentro.'));
     barraPotencial(b, S);
     if (S.exceso) b.appendChild(el('p', 'dir-aviso', `Excede en ${S.exceso}` + (S.exceso >= 2 ? `: cuenta como NA ${S.naEnc} al calcular el encuentro.` : ': con 2 de exceso contará como +1 NA.')));
     (S.tipo.exige || []).forEach(id => {
@@ -316,6 +316,7 @@
     ctx.setAttribute('aria-label', 'Contexto táctico');
     ctx.addEventListener('input', () => { cr().contexto = ctx.value; pie(); });
     b.appendChild(app._campo('Contexto táctico', ctx, 'una o dos frases; si no salen, vuelve a sus Rasgos'));
+    b.appendChild(app._campoIntel(() => pie()));
     if (S.na >= 5 && !S.esbirro) {
       const plan = document.createElement('textarea');
       plan.value = cr().plan || ''; plan.style.minHeight = '84px';

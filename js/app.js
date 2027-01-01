@@ -32,12 +32,16 @@ Object.assign(app, {
     defensa:  { card: 'fold_defensa',  campos: ['manual', 'resisteTodo', 'sinCorte'] },
     attack:   { card: 'fold_ataques',  campos: ['ataqueNombre', 'danoTipo', 'manual'] },
     saves:    { card: 'fold_salv',     campos: ['fuertes', 'debiles', 'temple', 'moralNoTira', 'habs', 'manual', 'pvAct'] },
-    senal:    { card: 'fold_senal',    campos: ['senal', 'contexto', 'habitat', 'quiere', 'pelea', 'botin'] },
+    senal:    { card: 'fold_senal',    campos: ['intel', 'intelNota', 'senal', 'contexto', 'habitat', 'quiere', 'pelea', 'botin'] },
     jefe:     { card: 'fold_jefe',     campos: ['jefe'] },
   },
 
   init() {
     STORAGE.alFallarEscritura = () => this.toast('No se pudo guardar en el dispositivo: crea una copia en Ajustes', 'err');
+    // Al ocultar o cerrar la app, lo pendiente de la Mesa se guarda ya.
+    const alSalir = () => { this._guardarMesaYa(); STORAGE.copiarMesaAlSalir(); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') alSalir(); });
+    window.addEventListener('pagehide', alSalir);
     // Un solo oyente reparte los [data-action] sin argumentos.
     document.addEventListener('click', e => {
       if (this._confirmOpen) return;

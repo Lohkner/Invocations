@@ -19,10 +19,10 @@ Object.assign(app, {
     return {
       v: 1, grupo: { nivel: 1, pjs: 4 },
       enc: { nombre: '', items: [] }, combate: null, guardados: [],
-      botinUlt: '', objeto: null, objCfg: { zona: 0, rareza: '', maldito: false }, tesoro: [],
-      riesgo: { nivel: 'normal', ult: '' }, reaccion: { mod: 0, ult: '' },
+      botinUlt: '', objeto: null, objCfg: { zona: 0, rareza: '', maldito: false, imita: false }, tesoro: [],
+      riesgo: { nivel: 'normal', ult: '' }, reaccion: { mod: 0, faccion: '', ult: '' },
       zonas: [], trampaNa: 3, trampaUlt: '',
-      facciones: [], conflicto: { a: '', d: '', attr: 'f', ult: '' }, noticias: '',
+      facciones: [], conflicto: { a: '', d: '', attr: 'f', activo: false, ult: '' }, noticias: '',
     };
   },
 
@@ -55,16 +55,22 @@ Object.assign(app, {
 
   /** Guarda la Mesa en segundo plano, sin interrumpir a quien escribe. */
   guardarMesa() {
-    if (!this._guardarMesaDeb) this._guardarMesaDeb = this._debounce(() => {
-      const ok = STORAGE.saveMesa(this.mesa);
-      const lbl = document.getElementById('last_saved_lbl');
-      if (!lbl || this.modo !== 'mesa') return;
-      if (!ok) { lbl.className = 'last-saved unsaved'; lbl.textContent = 'sin espacio'; return; }
-      const ts = new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', hour12: false });
-      lbl.className = 'last-saved';
-      lbl.textContent = `guardado ${ts}`;
-    }, 350);
+    if (!this._guardarMesaDeb) this._guardarMesaDeb = this._debounce(() => this._guardarMesaYa(), 350);
+    this._mesaPend = true;
     this._guardarMesaDeb();
+  },
+  /** Escribe la Mesa si hay algo sin guardar. También se llama al ocultar o
+      cerrar la app, para no perder el último cambio. */
+  _guardarMesaYa() {
+    if (!this._mesaPend) return;
+    this._mesaPend = false;
+    const ok = STORAGE.saveMesa(this.mesa);
+    const lbl = document.getElementById('last_saved_lbl');
+    if (!lbl || this.modo !== 'mesa') return;
+    if (!ok) { lbl.className = 'last-saved unsaved'; lbl.textContent = 'sin espacio'; return; }
+    const ts = new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', hour12: false });
+    lbl.className = 'last-saved';
+    lbl.textContent = `guardado ${ts}`;
   },
   /** Cambio de estructura: guarda y repinta. */
   mesaCambio() { this.guardarMesa(); this.pintarMesa(); },
@@ -123,14 +129,18 @@ Object.assign(app, {
   },
   /** NA del encuentro que corresponde a cada dificultad para este grupo: la
       fila de su nivel, que es para cuatro personajes, y lo que cambia según
-      cuántos sean. Con uno o dos, el Filo del Protagonista sustituye al ajuste. */
+      cuántos sean. Con el Filo del Protagonista, −1 con dos y −4 con uno (Guía, Cap. 15). */
   umbrales() {
     const g = this.mesa.grupo;
     const f = this._filaEncuentro(g.nivel);
     // Con jugadores que empiezan, la tabla baja un escalón: su Estándar les pesa
     // como un Peligroso (Manual de Monstruos, Cap. 4; entrega del 18-10-2026).
-    const d = (g.pjs <= 2 && g.filo ? 0 : Number(this.DB.grupoAjuste[g.pjs]) || 0) - (g.novatos ? 1 : 0);
+    const d = this._ajusteGrupo(g) - (g.novatos ? 1 : 0);
     return { f: f.f + d, e: f.e + d, p: f.p + d, m: f.m + d, fila: f, ajuste: d };
+  },
+
+  _ajusteGrupo(g) {
+    return g.filo && g.pjs === 1 ? -4 : g.filo && g.pjs === 2 ? -1 : Number(this.DB.grupoAjuste[g.pjs]) || 0;
   },
 
   _pintarGrupo() {
@@ -154,12 +164,12 @@ Object.assign(app, {
       host.appendChild(f);
     };
     interruptor('novatos', 'Jugadores que empiezan', 'La tabla supone jugadores que conocen sus fichas y usan el Esfuerzo; si empiezan, −1 NA en cada dificultad.');
-    if (g.pjs <= 2) interruptor('filo', 'Filo del Protagonista', `${g.pjs === 1 ? 'Todo el daño enemigo se reduce a la mitad' : 'En cada ronda, el primer golpe que recibe cada uno hace la mitad de daño'} (antes de restar la Armadura, hacia arriba), y la tabla queda como para cuatro.`);
-    const aj = Number(this.DB.grupoAjuste[g.pjs]) || 0;
-    if (g.pjs !== 4 && !(g.pjs <= 2 && g.filo)) host.appendChild(this.h('p', g.pjs <= 2 ? 'dir-aviso' : 'dir-nota',
-      `La tabla es para cuatro personajes: con ${g.pjs}, ${this._signo(aj)} NA en cada dificultad` +
-      (g.pjs === 1 ? ' (cálculo de la app: el Manual no lo da). Mejor, con el Filo del Protagonista.' : g.pjs === 2 ? ', salvo que uses el Filo del Protagonista.' : '.')));
-    if (g.pjs <= 2) host.appendChild(this.h('p', 'dir-nota', 'Usa también el Barrido de secuaces: un ataque que impacta derrota a tantos secuaces de NA inferior a su Nivel como su Bono de Competencia.'));
+    if (g.pjs <= 2) interruptor('filo', 'Filo del Protagonista', `${g.pjs === 1 ? 'Todo el daño enemigo se reduce a la mitad' : 'En cada ronda, el primer golpe que recibe cada uno hace la mitad de daño'} (antes de restar la Armadura, hacia arriba).`);
+    const aj = this._ajusteGrupo(g), conFilo = g.pjs <= 2 && g.filo;
+    if (g.pjs !== 4) host.appendChild(this.h('p', g.pjs <= 2 && !conFilo ? 'dir-aviso' : 'dir-nota',
+      `La tabla es para cuatro personajes: con ${g.pjs}${conFilo ? ' y el Filo del Protagonista' : ''}, ${this._signo(aj)} NA en cada dificultad` +
+      (conFilo ? '.' : g.pjs === 1 ? ' (cálculo de la app: el Manual no lo da). Mejor, con el Filo del Protagonista.' : g.pjs === 2 ? ', o −1 con el Filo del Protagonista.' : '.')));
+    if (g.pjs <= 2) host.appendChild(this.h('p', 'dir-nota', 'Usa también el Barrido de secuaces: un ataque que impacta a un esbirro derrota a tantos esbirros a su alcance como su Bono de Competencia.'));
   },
 
   /** NA del encuentro (Manual de Monstruos, Cap. 4). Parte del NA de encuentro
@@ -169,15 +179,13 @@ Object.assign(app, {
       `lineas` = [{ na, cuenta }]: el jefe, la Aptitud de área, el tamaño, los
       Axiomas, la horda y el exceso de Potencial ya vienen en el NA de cada
       criatura (calcCr → naEnc), y el esbirro cuenta ¼.
-      Lo que el Manual no dice: entre 1 y 1½ el NA no sube; y si solo hay
-      esbirros y no llegan a cuatro, el NA baja (dos esbirros, 3 menos; uno, 6). */
+      Por debajo de 1½ no se suma nada, tampoco con menos de cuatro esbirros. */
   _naDeLineas(lineas) {
     if (!lineas.length) return { na: null, max: null, suma: 0, sube: 0 };
     const max = Math.max(...lineas.map(l => l.na));
     const suma = lineas.reduce((a, l) => a + l.cuenta * this._pesoEnc(max - l.na), 0);
-    const sube = suma >= 8 ? 9 : suma >= 6 ? 7 : suma >= 4 ? 6 : suma >= 3 ? 5 : suma >= 2 ? 3 : suma >= 1.5 ? 2
-      : suma >= 1 ? 0 : suma >= .5 ? -3 : -6;
-    return { na: Math.max(0, max + sube), max, suma, sube };
+    const sube = suma >= 8 ? 9 : suma >= 6 ? 7 : suma >= 4 ? 6 : suma >= 3 ? 5 : suma >= 2 ? 3 : suma >= 1.5 ? 2 : 0;
+    return { na: max + sube, max, suma, sube };
   },
   _pesoEnc(porDebajo) { return porDebajo <= 1 ? 1 : porDebajo <= 3 ? .5 : porDebajo === 4 ? .25 : 0; },
   _naEncuentro() {
@@ -254,7 +262,7 @@ Object.assign(app, {
     host.appendChild(caja);
     if (E.na != null) host.appendChild(this.h('p', 'dir-nota dir-centro',
       `La más fuerte es NA ${E.max} y el encuentro suma ${this._fmtSuma(E.suma)}` + (E.sube ? `: ${this._signo(E.sube)} NA.` : '.')));
-    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +5; 4 o 5, +6; 6 o 7, +7; 8 o más, +9. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área o que quita turnos, curarse cada turno, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor. La tabla cuenta con dos o tres encuentros entre Descansos Largos, y como mucho uno Peligroso o Mortal.'));
+    host.appendChild(this.h('p', 'dir-nota', 'NA del encuentro: cada criatura cuenta 1 si está a 0 o 1 NA de la más fuerte; ½ a 2 o 3; ¼ a 4. Si suman 1½, +2 NA; 2, +3; 3, +5; 4 o 5, +6; 6 o 7, +7; 8 o más, +9; por debajo de 1½, nada. Cada criatura entra con su NA de encuentro (jefe, Aptitud de área o que quita turnos, curarse cada turno, tamaño, Axiomas, exceso de Potencial); cuatro esbirros cuentan como una. Lo que pueda invocar, súmalo como si estuviera desde el principio, a mitad de valor. La tabla cuenta con dos o tres encuentros entre Descansos Largos, y como mucho uno Peligroso o Mortal.'));
 
     const acc = this.h('div', 'dir-acc dir-acc-centro');
     acc.append(
@@ -512,19 +520,22 @@ Object.assign(app, {
     const R = this.DB.rarezas;
     let rk = cfg.rareza, tirada = '';
     if (!rk || !R[rk]) {
-      const d = this._d(6), total = d + cfg.zona;
+      // −2 en zonas de NA 0–3, nada en 4–6, +2 desde NA 7; menos de 1 cuenta como 1
+      const d = this._d(6), aj = [-2, 0, 2][cfg.zona] || 0, total = Math.max(1, d + aj);
       rk = Object.keys(R).find(k => {
         const nums = String(R[k].d6).match(/\d+/g).map(Number);
         return total >= nums[0] && total <= nums[nums.length - 1];
       }) || Object.keys(R)[0];
-      tirada = `1d6 = ${d}${cfg.zona ? ' + ' + cfg.zona : ''}`;
+      tirada = `1d6 = ${d}${aj ? (aj > 0 ? ' + 2' : ' − 2') : ''}`;
     }
     const rar = R[rk];
     const tipo = this._azar(this.DB.tablas.objTipo.filas);
     const props = [];
     const claves = Object.keys(this.DB.propiedades);
+    // Si imita un Axioma, eso ocupa una de sus propiedades (decisión de la app)
+    const cuantas = Math.max(0, (rar.props || 0) - (cfg.imita ? 1 : 0));
     let guard = 0;
-    while (props.length < (rar.props || 0) && guard++ < 80) {
+    while (props.length < cuantas && guard++ < 80) {
       const d = this._d(20);
       const k = claves.find(x => d >= this.DB.propiedades[x].min && d <= this.DB.propiedades[x].max);
       if (!k || props.some(p => p.k === k)) continue;
@@ -538,6 +549,7 @@ Object.assign(app, {
     }
     const o = { id: this._uid(), nombre: `${tipo.split(' (')[0]} ${rar.name.toLowerCase()}`, rareza: rk, tipo, tirada, props,
       historia: ['', '', ''], notas: '' };
+    if (cfg.imita) { o.imita = true; o.axioma = ''; }
     if (rk === 'legendario' || rk === 'artefacto_unico') o.props.push({ k: 'unica', name: 'Propiedad única', txt: 'Defínela tú: algo que no aparece en la tabla, propio de la historia del objeto.' });
     if (cfg.maldito) { const m = this._azar(Object.values(this.DB.maldiciones)); o.maldicion = { name: m.name, txt: m.txt, cura: m.cura }; }
     this.mesa.objeto = o;
@@ -553,7 +565,17 @@ Object.assign(app, {
       const p = this.h('div', 'dir-linea'); p.append(this.h('span', 'dir-linea-k', k), this.h('span', 'dir-linea-v', v)); box.appendChild(p);
     });
     host.appendChild(box);
-    if (!o.props.length) host.appendChild(this.h('p', 'dir-nota', 'Sin propiedades: un consumible, una herramienta menor o munición encantada.'));
+    if (o.imita) {
+      const comun = o.rareza === 'comun';
+      const b = this.h('div', 'js-grade-block grade-on');
+      b.append(this.h('strong', null, comun ? 'Hace un Truco. ' : 'Imita un Axioma. '), document.createTextNode(comun ? 'Un objeto Común no llega a un Axioma.'
+        : (rar.imita ? `De ${rar.imita}, con CD ${rar.imitaCd}. ` : 'La tabla del Manual no llega a esta rareza: el Nivel y la CD los decides tú. ') +
+          'Mismos PA que el Axioma, o el mismo tiempo si es un ritual. No pide Fuente ni gasta Reserva ni componentes. Tira su Ud6 tras cada uso; en Agotado no funciona hasta que pase un Descanso Largo.'));
+      host.appendChild(b);
+      const q = comun ? 'Qué Truco' : 'Qué Axioma';
+      host.appendChild(this._campo(q, this._texto(o.axioma || '', v => { o.axioma = v; }, q, 'Elígelo en el Catálogo de Axiomas')));
+    }
+    if (!o.props.length && !o.imita) host.appendChild(this.h('p', 'dir-nota', 'Sin propiedades: un consumible, una herramienta menor o munición encantada.'));
     o.props.forEach(p => { const b = this.h('div', 'js-grade-block grade-on'); b.append(this.h('strong', null, p.name + '. '), document.createTextNode(p.txt)); host.appendChild(b); });
     if (o.maldicion) {
       const b = this.h('div', 'js-grade-block dir-maldito');
@@ -573,14 +595,17 @@ Object.assign(app, {
     host.appendChild(this._campo('NA de la zona', this._seg([[0, 'NA 0–3'], [1, 'NA 4–6'], [2, 'NA 7+']], cfg.zona, v => { cfg.zona = v; this.mesaCambio(); }, 'NA de la zona'), 'ajusta la tirada de rareza'));
     const rarezas = [['', 'Al azar (1d6)']].concat(Object.entries(this.DB.rarezas).map(([k, r]) => [k, r.name]));
     host.appendChild(this._campo('Rareza', this._select(rarezas, cfg.rareza, v => { cfg.rareza = v; this.guardarMesa(); }, 'Rareza')));
-    const fila = this.h('div', 'set-row dir-fila-toggle');
-    const txt = this.h('div', 'set-row-txt');
-    txt.append(this.h('span', 'set-lbl', 'Con maldición'), this.h('span', 'set-hint', 'Funciona, y cobra por hacerlo.'));
-    const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
-    tg.setAttribute('aria-pressed', String(!!cfg.maldito)); tg.setAttribute('aria-label', 'Generar el objeto con una maldición');
-    tg.addEventListener('click', () => { cfg.maldito = !cfg.maldito; this.mesaCambio(); });
-    fila.append(txt, tg);
-    host.appendChild(fila);
+    [['imita', 'Imita un Axioma', 'Hace lo mismo que uno del Catálogo; ocupa una de sus propiedades.', 'Generar un objeto que imita un Axioma'],
+     ['maldito', 'Con maldición', 'Funciona, y cobra por hacerlo.', 'Generar el objeto con una maldición']].forEach(([k, rot, ayuda, aria]) => {
+      const fila = this.h('div', 'set-row dir-fila-toggle');
+      const txt = this.h('div', 'set-row-txt');
+      txt.append(this.h('span', 'set-lbl', rot), this.h('span', 'set-hint', ayuda));
+      const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
+      tg.setAttribute('aria-pressed', String(!!cfg[k])); tg.setAttribute('aria-label', aria);
+      tg.addEventListener('click', () => { cfg[k] = !cfg[k]; this.mesaCambio(); });
+      fila.append(txt, tg);
+      host.appendChild(fila);
+    });
     const acc = this.h('div', 'dir-acc dir-acc-centro');
     acc.appendChild(this._boton(this._ico('i-d20') + (this.mesa.objeto ? 'Generar otro' : 'Generar objeto'), () => this.generarObjeto(), 'btn btn-gold'));
     host.appendChild(acc);
@@ -660,12 +685,13 @@ Object.assign(app, {
   tirarReaccion() {
     const cfg = this.mesa.reaccion;
     const a = this._d(10), b = this._d(10);
-    const total = Math.max(2, Math.min(20, a + b + cfg.mod));
+    const fac = this.mesa.facciones.find(f => f.id === cfg.faccion), mod = cfg.mod + (fac ? fac.rep || 0 : 0);
+    const total = Math.max(2, Math.min(20, a + b + mod));
     const F = this.DB.tablas.reaccion.filas;
     const txt = total <= 5 ? F[0] : total <= 10 ? F[1] : total <= 15 ? F[2] : total <= 19 ? F[3] : F[4];
-    cfg.ult = `${a} + ${b}${cfg.mod ? ' ' + this._signo(cfg.mod) : ''} = ${total} → ${txt}`;
+    cfg.ult = `${fac ? (fac.nombre || 'Facción') + ': ' : ''}${a} + ${b}${mod ? ' ' + this._signo(mod) : ''} = ${total} → ${txt}`;
     this.showDiceRoll({ label: 'Reacción', die: 10, finalFaces: [a, b], isCrit: false, isFail: false,
-      detail: (cfg.mod ? `Modificador ${this._signo(cfg.mod)} · ` : '') + txt, total, totalLabel: 'Daño' });
+      detail: (mod ? `Modificador ${this._signo(mod)} · ` : '') + txt, total, totalLabel: 'Daño' });
     this.mesaCambio();
   },
   _pintarTiradas() {
@@ -680,11 +706,15 @@ Object.assign(app, {
     if (R.ult) host.appendChild(this.h('p', 'dir-resultado u-pre-wrap', R.ult));
     host.appendChild(this._campo('Reacción (2d10)', this._paso(X.mod, -6, 6, n => { X.mod = n; this.mesaCambio(); }, 'el modificador de Reacción', 'Mod. ' + this._signo(X.mod)),
       'actitud inicial de quien aparece'));
+    if (this.mesa.facciones.length) {
+      const ops = [['', '— Ninguna —']].concat(this.mesa.facciones.map(f => [f.id, `${f.nombre || 'Facción sin nombre'} (${this._signo(f.rep || 0)})`]));
+      host.appendChild(this._campo('Su Facción', this._select(ops, this.mesa.facciones.some(f => f.id === X.faccion) ? X.faccion : '', v => { X.faccion = v; this.guardarMesa(); }, 'Facción de quien aparece'), 'suma su Reputación'));
+    }
     const a2 = this.h('div', 'dir-acc dir-acc-centro');
     a2.appendChild(this._boton(this._ico('i-d20') + 'Tirar Reacción', () => this.tirarReaccion()));
     host.appendChild(a2);
     if (X.ult) host.appendChild(this.h('p', 'dir-resultado', X.ult));
-    host.appendChild(this.h('p', 'dir-nota', 'Modificadores: Reputación de Facción ±1 por punto · bandera de tregua +2 · Defecto del Trasfondo −2 · regalo o información valiosa +1 a +3.'));
+    host.appendChild(this.h('p', 'dir-nota', 'Modificadores: Reputación de Facción ±1 por punto (se suma sola si eliges su Facción) · bandera de tregua +2 · Defecto del Trasfondo −2 · regalo o información valiosa +1 a +3.'));
   },
 
   nuevaZona() {
@@ -795,7 +825,7 @@ Object.assign(app, {
   /* ══════════ FACCIONES ══════════ */
   _pgMax(f) { return (f.f + f.a + f.r) * 3; },
   nuevaFaccion(base) {
-    const f = { id: this._uid(), nombre: base?.name || '', f: base?.f ?? 1, a: base?.a ?? 1, r: base?.r ?? 1, objetivo: '', activos: base?.activos || '', notas: '' };
+    const f = { id: this._uid(), nombre: base?.name || '', f: base?.f ?? 1, a: base?.a ?? 1, r: base?.r ?? 1, objetivo: '', activos: base?.activos || '', rep: 0, notas: '' };
     f.pg = this._pgMax(f);
     this.mesa.facciones.unshift(f);
     this._mAbiertos.add('f' + f.id);
@@ -821,7 +851,7 @@ Object.assign(app, {
     }
     const lista = this.h('div', 'dir-lista');
     this.mesa.facciones.forEach((f, i) => {
-      lista.appendChild(this._dc('f' + f.id, f.nombre || 'Facción sin nombre', `PG ${f.pg}/${this._pgMax(f)}`, b => {
+      lista.appendChild(this._dc('f' + f.id, f.nombre || 'Facción sin nombre', `PG ${f.pg}/${this._pgMax(f)}${f.rep ? ' · Rep. ' + this._signo(f.rep) : ''}`, b => {
         b.appendChild(this._campo('Nombre', this._texto(f.nombre, v => { f.nombre = v; }, 'Nombre de la facción', 'ej. Gremio de Mercaderes')));
         const g = this.h('div', 'dir-tres');
         [['f', 'Fuerza'], ['a', 'Astucia'], ['r', 'Riqueza']].forEach(([k, n]) => {
@@ -835,6 +865,8 @@ Object.assign(app, {
         b.appendChild(g);
         b.appendChild(this._campo('Puntos de Golpe', this._paso(f.pg, 0, this._pgMax(f), v => { f.pg = v; this.mesaCambio(); }, 'los Puntos de Golpe', `${f.pg} / ${this._pgMax(f)}`), '(F + A + R) × 3'));
         if (f.pg === 0) b.appendChild(this.h('p', 'dir-aviso', 'A 0 PG no desaparece: se rinde y negocia, se fragmenta o se vuelve desesperada y peligrosa.'));
+        b.appendChild(this._campo('Reputación del grupo', this._paso(f.rep || 0, -5, 5, v => { f.rep = v; this.mesaCambio(); }, 'la Reputación del grupo', this._signo(f.rep || 0)), '±1 por cada hecho importante'));
+        if (f.rep >= 3) b.appendChild(this.h('p', 'dir-nota', 'Con +3 o más, el grupo tiene Ventaja en las escenas sociales con ella.'));
         const obj = this.h('div', 'dir-con-dado');
         const inp = this._texto(f.objetivo, v => { f.objetivo = v; }, 'Objetivo activo', 'Lo que persigue ahora');
         obj.append(inp, this._botonDado('Tirar objetivo (d8)', () => { f.objetivo = this._azar(this.DB.tablas.objFaccion.filas); this.mesaCambio(); }));
@@ -859,7 +891,8 @@ Object.assign(app, {
     const k = C.attr;
     const N = { f: 'Fuerza', a: 'Astucia', r: 'Riqueza' }[k];
     const d1 = this._d(10), d2 = this._d(10);
-    const total = d1 + d2 + A[k], cd = 10 + D[k];
+    const act = C.activo ? 1 : 0;   // un Activo que encaje, y solo uno (Guía, Cap. 11)
+    const total = d1 + d2 + A[k] + act, cd = 10 + D[k];
     let txt;
     if (total >= cd) {
       const dano = this._d(6) + A[k];
@@ -872,9 +905,9 @@ Object.assign(app, {
       txt = `Fallo por ${cd - total}: contraataque. ${A.nombre || 'La atacante'} pierde ${contra} PG y queda en ${A.pg}.`;
     } else txt = `Fallo por ${cd - total}: la defensa aguanta.`;
     if (d1 === 1 && d2 === 1) txt += ' Doble 1: complicación para la atacante.';
-    C.ult = `${A.nombre || 'Atacante'} (${N} ${A[k]}) contra ${D.nombre || 'Defensora'} — ${d1} + ${d2} + ${A[k]} = ${total} frente a CD ${cd}. ${txt}`;
+    C.ult = `${A.nombre || 'Atacante'} (${N} ${A[k]}) contra ${D.nombre || 'Defensora'} — ${d1} + ${d2} + ${A[k]}${act ? ' + 1 (Activo)' : ''} = ${total} frente a CD ${cd}. ${txt}`;
     this.showDiceRoll({ label: `Conflicto · CD ${cd}`, die: 10, finalFaces: [d1, d2], isCrit: d1 === 10 && d2 === 10, isFail: d1 === 1 && d2 === 1,
-      detail: `2d10 ${this._signo(A[k])} (${N}) · ${txt}`, total, totalLabel: 'Daño' });
+      detail: `2d10 ${this._signo(A[k])} (${N})${act ? ' +1 (Activo)' : ''} · ${txt}`, total, totalLabel: 'Daño' });
     this.mesaCambio();
   },
   _pintarConflicto() {
@@ -889,6 +922,12 @@ Object.assign(app, {
     host.appendChild(g);
     host.appendChild(this._campo('Con qué', this._seg([['f', 'Fuerza'], ['a', 'Astucia'], ['r', 'Riqueza']], C.attr, v => { C.attr = v; this.mesaCambio(); }, 'Atributo del conflicto'),
       'combate · sabotaje · compra'));
+    const fa = this.h('div', 'set-row dir-fila-toggle'), ft = this.h('div', 'set-row-txt');
+    ft.append(this.h('span', 'set-lbl', 'Un Activo que encaja'), this.h('span', 'set-hint', '+1 a la tirada de la atacante: una milicia al Atacar, una red de espías al Sabotear. Solo cuenta uno.'));
+    const tg = this.h('button', 'toggle-btn'); tg.type = 'button';
+    tg.setAttribute('aria-pressed', String(!!C.activo)); tg.setAttribute('aria-label', 'La atacante usa un Activo que encaja');
+    tg.addEventListener('click', () => { C.activo = !C.activo; this.mesaCambio(); });
+    fa.append(ft, tg); host.appendChild(fa);
     const acc = this.h('div', 'dir-acc dir-acc-centro');
     acc.appendChild(this._boton(this._ico('i-d20') + 'Resolver', () => this.resolverConflicto(), 'btn btn-gold'));
     host.appendChild(acc);
@@ -898,7 +937,7 @@ Object.assign(app, {
   _pintarTurno() {
     const host = document.getElementById('turno_body'); if (!host) return;
     host.textContent = '';
-    host.appendChild(this.h('p', 'dir-nota', 'Una vez por sesión: cada Facción activa hace 1 acción (2 si suma 12 o más en atributos). Anota el resultado como una o dos líneas de noticias.'));
+    host.appendChild(this.h('p', 'dir-nota', 'Una vez por sesión: cada Facción activa hace 1 acción (2 si suma 12 o más en atributos). Actúa primero la de más Astucia. Anota el resultado como una o dos líneas de noticias.'));
     const box = this.h('div', 'dir-lineas');
     Object.values(this.DB.accionesFaccion).forEach(a => {
       const l = this.h('div', 'dir-linea dir-linea-col');

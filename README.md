@@ -1,8 +1,44 @@
-# S&S Director — v1.8
+# S&S Director — v1.10
 
 La app hermana de **S&S Companion** para quien dirige *Stars & Sorcery*: crea
 amenazas, calibra encuentros y genera botín, zonas y facciones. PWA estática:
 sin build, sin dependencias, funciona sin conexión.
+
+## Novedades v1.10 — Inteligencia, objetos con Axioma y Reputación
+
+`CACHE_VERSION` es `ss-director-v45` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r31`.
+
+- **Inteligencia**: en Notas → Señal y contexto, y en el último paso del
+  asistente. De «Ninguna» a «Genial», con un matiz y cómo se comporta. El
+  bestiario trae la suya.
+- **Objetos que imitan un Axioma**: interruptor en el generador de objetos. Da
+  el Nivel y la CD de su rareza; el Axioma lo eliges tú en el Catálogo.
+- **Reputación**: de −5 a +5 con cada Facción. En la tirada de Reacción eliges
+  la Facción de quien aparece y se suma sola.
+- **Guardado de la Mesa**: también al ocultar o cerrar la app.
+
+## Novedades v1.9 — Manuales del 01-01-2027
+
+`CACHE_VERSION` es `ss-director-v43` y `RULES_DATA_VERSION`,
+`v1-monstruos-guia-r30`. Libros: Monstruos v44, Guía v51, Básico v103 (y, para
+los nombres de Axiomas y Talentos del bestiario, Catálogo v83 y Compendio v100).
+
+- **Bestiario**: 57 criaturas. Nueva, el Cocodrilo de Marisma. El Búho-oso es
+  ahora el Ululante; el Seraph, el Serafín Mayor; y la Colmena Xenomorfa, la
+  Camada Vítrea (Esquirlas en lugar de Sangre Ácida). Las que ya guardaste
+  conservan su nombre y sus datos. La Represión del Exarca cuesta 1 PA y llega
+  a 30 pies.
+- **Encuentros**: el Filo del Protagonista resta 1 NA con dos personajes y 4 con
+  uno. Por debajo de 1½ criaturas equivalentes no se suma ni se resta nada.
+- **Trampas**: la biblioteca de peligros hace más daño (dados de su NA).
+- **Objetos al azar**: −2 a la tirada en zonas de NA 0–3, nada en 4–6 y +2 desde
+  NA 7.
+- **Facciones**: un Activo que encaje suma 1 a la tirada de la atacante
+  (interruptor en Conflicto), y Crecer puede subir un atributo.
+- **Jefes y hordas**: el Turno Doble y la Acción de Jefe no cuentan para el
+  límite de una pieza de Potencial 3 por debajo de NA 5; una horda Paralizada,
+  Aturdida o Inconsciente no pierde el turno.
 
 ## Novedades v1.8 — Manuales del 30-12-2026
 
@@ -568,6 +604,8 @@ cambiar en el Editor de Reglas):
   Manual en la revisión final de la ficha.
 - **Habilidad con dos atributos** (Proeza Física, FUE o DES): se suma el mejor.
   Así salen todos los totales impresos.
+- **Objeto que imita un Axioma**: la Guía no dice si cuenta como propiedad; la
+  app le quita una de las de su rareza. Uno Común solo hace un Truco.
 - **Piezas del bestiario que no están en la Biblioteca** (Garras Paralizantes,
   Toque Paralizante, Mirada Dominante, Hijos de la Noche, Forma de Niebla…):
   se traen como Rasgos propios, con el Potencial que hace cuadrar su línea
@@ -584,8 +622,8 @@ cambiar en el Editor de Reglas):
   antes de buscar «la más fuerte». Lo que puede invocar no se suma solo: la
   Mesa lo recuerda.
 - **Entre 1 y 1½ criaturas equivalentes** el NA no sube (el Manual empieza en
-  1½). **Menos de cuatro esbirros solos**: si no llegan a sumar 1, el NA baja
-  (dos esbirros, 3 menos; uno, 6).
+  1½: «por debajo, no sumes nada»). Desde el 01-01-2027 eso vale también para
+  menos de cuatro esbirros solos; antes la app les bajaba el NA.
 - **Grupo de un solo personaje**: los libros no dan ajuste sin el Filo del
   Protagonista; siguiendo la serie (−1 con tres, −3 con dos), se restan 5 NA.
 - **Anomalías Cósmicas**: aún no tienen ficha propia.

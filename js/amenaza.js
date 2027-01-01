@@ -37,7 +37,7 @@ Object.assign(app, {
       fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '',
       rasgos: [], temple: 13, moralNoTira: false, pvAct: null,
       habs: null, senal: '', contexto: '', proteccion: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
-      plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
+      intel: '', intelNota: '', plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
     this._ponerRasgosDeTipo(cr);
     Object.assign(cr, this._atributosDe(cr));
@@ -71,6 +71,28 @@ Object.assign(app, {
     Object.assign(cr, this._atributosDe(cr));
   },
 
+  /** Por debajo de NA 5, una sola pieza de Potencial 3: las gratuitas, el Turno
+      Doble y la Acción de Jefe no cuentan (Monstruos, Cap. 5; 01-01-2027). */
+  _cuentaP3(S, x) {
+    return x.i.peso === 3 && !S.esGratis(x) && !['turno_doble', 'accion_de_jefe'].includes(x.r.id);
+  },
+
+  /* ── Inteligencia (Monstruos, Cap. 1; 01-01-2027) ─────────────── */
+  _escalonIntel(n) { return n ? Object.values(this.DB.inteligencias || {}).find(x => x.name === n) : null; },
+  _campoIntel(alCambiar) {
+    const cr = this.cr, ops = [['', '— Sin decidir —']].concat(Object.values(this.DB.inteligencias || {}).map(x => [x.name, x.name]));
+    const nota = this.h('p', 'dir-nota');
+    const ver = () => { nota.textContent = this._escalonIntel(cr.intel)?.txt || 'Elígela por su manera de actuar, no por su MOD INT.'; };
+    const matiz = document.createElement('input');
+    matiz.type = 'text'; matiz.value = cr.intelNota || ''; matiz.placeholder = 'Un matiz: pero paciente…';
+    matiz.setAttribute('aria-label', 'Matiz de su Inteligencia');
+    matiz.addEventListener('input', () => { cr.intelNota = matiz.value; alCambiar(); });
+    const c = this._campo('Inteligencia', this._select(ops, cr.intel, v => { cr.intel = v; ver(); alCambiar(); }, 'Inteligencia'), 'cuánto piensa');
+    matiz.style.marginTop = '8px';
+    c.append(matiz, nota); ver();
+    return c;
+  },
+
   /* ── Habilidades (Monstruos, Cap. 1; 30-12-2026) ──────────────── */
   /** Solo las que existen en las reglas, sin repetir. */
   _ordenHabs(l) {
@@ -90,7 +112,7 @@ Object.assign(app, {
       v: 2, nombre: '', idea: '', retrato: '', na: 1, tipo: 'bestia', tam: 'mediano', rol: '', estructura: 'normal',
       miembros: 6, fuertes: [], debiles: [], manual: {}, ataqueNombre: '', danoTipo: '', rasgos: [], temple: 13, moralNoTira: false, pvAct: null,
       senal: '', contexto: '', habitat: '', quiere: '', pelea: '', botin: '', notas: '',
-      plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
+      intel: '', intelNota: '', plan: '', jefe: { guarida: '', victoria: '' }, revision: [false, false, false, false, false],
     };
     d = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
     const txt = v => this._sanitize(typeof v === 'string' ? v : '').slice(0, 6000);
@@ -122,7 +144,13 @@ Object.assign(app, {
     cr.debiles = Array.isArray(d.debiles) ? lista(d.debiles).filter(a => !cr.fuertes.includes(a)) : this._debilesDe(cr, cr.fuertes);
     cr.moralNoTira = !!d.moralNoTira;
     // La ficha del bestiario de la que viene, si viene de él
-    const suya = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === (d.nombre === 'Azotamente' ? 'Uthoggal' : d.nombre));
+    // (con su nombre de hoy, si el Manual se lo ha cambiado)
+    const HOY = { 'Azotamente': 'Uthoggal', 'Búho-oso': 'Ululante', 'Seraph': 'Serafín Mayor', 'Colmena Xenomorfa': 'Camada Vítrea' };
+    const suya = d.fuente && Object.values(this.DB.bestiario || {}).find(x => x.nombre === (HOY[d.nombre] || d.nombre));
+    // Inteligencia (01-01-2027): un escalón de la escala y su matiz
+    const deIntel = d.intel === undefined && suya ? suya : d;
+    cr.intel = this._escalonIntel(deIntel.intel)?.name || '';
+    cr.intelNota = cr.intel ? txt(deIntel.intelNota) : '';
     // Habilidades (30-12-2026): null = las de su tipo y su Rol; las del bestiario, impresas
     const hs = Array.isArray(d.habs) ? d.habs : d.habs === undefined && suya ? suya.habs : null;
     cr.habs = Array.isArray(hs) ? this._ordenHabs(hs) : null;
@@ -635,7 +663,7 @@ Object.assign(app, {
       const H = this._horda(cr.miembros);
       v.appendChild(this._info(H.marea
         ? 'Marea (31 o más): ya es una entidad de registro Planetario (Guía, Cap. 9).'
-        : `${H.n}: se construye como una sola criatura de NA ${S.na} (el de sus miembros + ${H.na}). Un solo turno; el doble de daño de los efectos de área; a mitad de sus PV se divide en dos hordas de NA ${Math.max(0, S.na - 2)}; pierde un dado de daño por cada cuarto de PV perdido.`));
+        : `${H.n}: se construye como una sola criatura de NA ${S.na} (el de sus miembros + ${H.na}). Un solo turno; el doble de daño de los efectos de área; si queda Paralizada, Aturdida o Inconsciente no pierde el turno: hace la mitad de sus dados de daño; a mitad de sus PV se divide en dos hordas de NA ${Math.max(0, S.na - 2)}, que no se dividen más; pierde un dado de daño por cada cuarto de PV perdido.`));
     }
     v.appendChild(this._pieEdicion('identity'));
   },
@@ -681,7 +709,7 @@ Object.assign(app, {
       const ds = this._parseDanos(S.dano);
       const dados = ds ? ds.reduce((a, d) => a + d.n, 0) : 0;
       if (ds && cuartos > 0) t.push(`Ha perdido ${cuartos} cuarto${cuartos > 1 ? 's' : ''} de sus PV: le quedan ${Math.max(1, dados - cuartos)} dados de daño de los ${dados} (nunca menos de uno).`);
-      if (act <= S.pv / 2) t.push(`A mitad de vida: se divide en dos hordas de NA ${Math.max(0, S.na - 2)}, cada una con la mitad de los PV que le queden y la mitad de sus dados de daño, redondeando hacia arriba.`);
+      if (act <= S.pv / 2) t.push(`A mitad de vida: se divide en dos hordas de NA ${Math.max(0, S.na - 2)}, cada una con la mitad de los PV que le queden y la mitad de sus dados de daño, redondeando hacia arriba. Conservan los estados y no se dividen otra vez.`);
     }
     if (S.esbirro) t.push(`Esbirro: a 0 PV queda derrotado (muerto, inconsciente, huido o rendido, a elección de quien lo derribó); no se desangra. Refriega: quien sea de Nivel ${S.na} o más tira cada turno en que ataca su Dado de Refriega (Audaz 1d8, Versátil 1d6, Sagaz 1d4) como daño a un esbirro a su alcance, sin tirada ni Armadura.`);
     if (act === 0) t.push(S.esbirro ? 'A 0 PV: derrotado.' : 'A 0 PV.');
@@ -1247,7 +1275,8 @@ Object.assign(app, {
     const cr = this.cr;
     v.textContent = '';
     const hay = this.CAMPOS_SENAL.filter(([k]) => (cr[k] || '').trim());
-    if (!hay.length) {
+    const esc = this._escalonIntel(cr.intel);
+    if (!hay.length && !esc) {
       v.innerHTML = '<div class="empty-state"><span class="es-rune">✦</span><span class="es-line">Sin señal ni contexto</span><div class="es-hint">Si no sabes escribir el contexto, la criatura aún no está terminada</div></div>';
       return;
     }
@@ -1256,6 +1285,11 @@ Object.assign(app, {
       b.append(this.h('span', 'fl', rot), k === 'plan' ? this._planPorPartes(cr[k]) : this.h('div', 'u-pre-wrap dir-texto', cr[k]));
       v.appendChild(b);
     });
+    if (esc) {
+      const b = this.h('div', 'dir-bloque');
+      b.append(this.h('span', 'fl', 'Inteligencia'), this.h('div', 'dir-texto', `${esc.name}${cr.intelNota ? ', ' + cr.intelNota : ''}. ${esc.txt}`));
+      v.appendChild(b);
+    }
   },
   /** El Plan de combate, una línea por parte (Objetivo, Apertura…): se
       consulta en plena partida. Solo cambia cómo se ve, no el texto. */
@@ -1294,6 +1328,7 @@ Object.assign(app, {
       }));
       v.appendChild(this._campo(rot, caja));
     });
+    v.appendChild(this._campoIntel(() => this._markUnsaved()));
     v.appendChild(this._pieEdicion('senal'));
   },
 
@@ -1379,8 +1414,8 @@ Object.assign(app, {
     const av = [];
     if (S.exceso) av.push(`Potencial ${S.pesoGastado} de ${S.pesoMax}: ${S.exceso >= 2 ? `cuenta como NA ${S.naEnc} al calibrar el encuentro` : 'un punto por encima del presupuesto'}.`);
     if (S.esbirro && S.pesoGastado) av.push('Un esbirro no tiene Rasgos propios, solo los de su tipo.');
-    const p3 = S.infos.filter(x => !S.esGratis(x) && x.i.peso === 3).length;
-    if (S.na < 5 && p3 > 1) av.push('Por debajo de NA 5, una sola pieza de Potencial 3 como máximo.');
+    const p3 = S.infos.filter(x => this._cuentaP3(S, x)).length;
+    if (S.na < 5 && p3 > 1) av.push('Por debajo de NA 5, una sola pieza de Potencial 3 como máximo, sin contar el Turno Doble ni la Acción de Jefe.');
     (S.tipo.exige || []).forEach(id => { if (!ids.includes(id)) av.push(`${S.tipo.name}: debe tener ${this._libIdx()[id]?.e.name || id}.`); });
     if (S.tipo.tamMin && this.ORDEN_TAM.indexOf(cr.tam) < this.ORDEN_TAM.indexOf(S.tipo.tamMin)) av.push(`${S.tipo.name}: tamaño Grande o mayor.`);
     if (S.jefe && !ids.includes('accion_de_jefe') && !ids.includes('turno_doble')) av.push('Jefe sin Acción de Jefe ni Turno Doble: dale un séquito.');
@@ -1474,7 +1509,7 @@ Object.assign(app, {
       if (fam === 'debilidades') { if (S.nDebs >= 2) continue; }
       else {
         if (e.peso > S.pesoMax - S.pesoGastado) continue;
-        if (e.peso === 3 && S.na < 5 && S.infos.some(x => x.i.peso === 3 && !S.esGratis(x))) continue;
+        if (e.peso === 3 && S.na < 5 && S.infos.some(x => this._cuentaP3(S, x))) continue;
       }
       this._ponerEn(cr, e.id);
     }

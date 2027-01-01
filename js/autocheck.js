@@ -140,6 +140,7 @@
       'jefe NA7': [enc(lin({ na: 7, estructura: 'jefe' }, 1)), 11],
       'Enorme NA5': [enc(lin({ na: 5, tam: 'enorme' }, 1)), 6],
       '4 esbirros NA2': [enc(lin({ na: 2, rol: 'esbirro' }, 4)), 2],
+      '2 esbirros NA2': [enc(lin({ na: 2, rol: 'esbirro' }, 2)), 2],
       'grupo de 6 NA1': [enc(lin({ na: 1, estructura: 'horda', miembros: 6 }, 1)), 3],
       'NA6 + 6×NA1': [enc(lin({ na: 6 }, 1), lin({ na: 1 }, 6)), 6],
     };
@@ -156,7 +157,7 @@
     app.mesa.grupo = { nivel: 9, pjs: 2, filo: true }; const pf = app.umbrales();
     app.mesa.grupo = gPrev;
     comprobar('Dificultad por nivel y tamaño del grupo',
-      p4.f === 5 && p4.e === 7 && p4.p === 8 && p4.m === 9 && p6.p === 10 && p2.p === 11 && pf.p === 14 &&
+      p4.f === 5 && p4.e === 7 && p4.p === 8 && p4.m === 9 && p6.p === 10 && p2.p === 11 && pf.p === 13 &&
       app._dificultad(8, p4).k === 'p' && app._dificultad(9, p4).k === 'm' && app._dificultad(4, p4).k === 't',
       `Nv 3 ×4: NA ${p4.f}/${p4.e}/${p4.p}/${p4.m}+ · ×6 Peligroso NA ${p6.p} · Nv 9 ×2 Peligroso NA ${p2.p} (con el Filo, ${pf.p})`);
 
